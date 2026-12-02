@@ -4,7 +4,7 @@
   Each photo needs: src, alt, caption
 {% endcomment %}
 {% include base_path %}
-<div class="pg" id="pg-{{ include.id }}">
+<div class="pg{% if include.photos.size < 4 %} pg-few{% endif %}" id="pg-{{ include.id }}">
   {% for ph in include.photos %}
   <figure class="pg-item{% if forloop.first %} pg-lead{% endif %}" data-i="{{ forloop.index0 }}">
     <img src="{{ base_path }}{{ ph.src }}" alt="{{ ph.alt | escape }}" loading="lazy">
@@ -36,9 +36,12 @@
   .pg-prev { left: 16px; } .pg-next { right: 16px; }
   .pg-close { top: 16px; right: 16px; width: 40px; height: 40px; font-size: 1.6rem; line-height: 1; }
   .pg-nav:hover, .pg-close:hover { background: rgba(255,255,255,0.3); }
+  .pg.pg-few { grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); grid-auto-rows: auto; }
+  .pg.pg-few .pg-item { aspect-ratio: 4 / 3; grid-column: auto; grid-row: auto; }
   @media (max-width: 700px) {
     .pg { grid-template-columns: repeat(2, 1fr); grid-auto-rows: 140px; }
     .pg-item.pg-lead { grid-column: span 2; grid-row: span 2; }
+    .pg.pg-few .pg-item { grid-column: auto; grid-row: auto; }
   }
 </style>
 <script>
