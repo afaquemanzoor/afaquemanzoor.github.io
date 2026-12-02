@@ -85,6 +85,20 @@ redirect_from:
                          font-size: 0.9rem; font-weight: 600; background: linear-gradient(transparent, rgba(0,0,0,0.7)); }
   .hm-teach { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; }
   .hm-teach .cv-card { border-top-width: 3px; }
+  .hm-sp-head { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: 6px; margin: 26px 0 10px; }
+  .hm-sp-head h3 { margin: 0; font-size: 1.05rem; }
+  .hm-sp-head span { font-size: 0.85rem; color: var(--cv-muted); }
+  .hm-sp { display: grid; grid-template-columns: repeat(auto-fill, minmax(165px, 1fr)); gap: 12px; }
+  .hm-sp a { display: flex; flex-direction: column; border: 1px solid var(--cv-line); border-radius: 12px; overflow: hidden; text-decoration: none; color: inherit;
+             transition: transform 0.2s, box-shadow 0.2s; }
+  .hm-sp a:hover { transform: translateY(-3px); box-shadow: 0 8px 20px rgba(0,0,0,0.09); }
+  .hm-sp-pic { position: relative; aspect-ratio: 4 / 3; background: #eee; overflow: hidden; }
+  .hm-sp-pic img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .hm-sp-pic em { position: absolute; top: 8px; left: 8px; background: rgba(0,0,0,0.68); color: #fff; font-style: normal; font-size: 0.7rem; font-weight: 700;
+                  padding: 2px 9px; border-radius: 999px; letter-spacing: 0.03em; }
+  .hm-sp-body { padding: 10px 12px; }
+  .hm-sp-body b { display: block; font-size: 0.95rem; }
+  .hm-sp-body small { color: var(--cv-muted); font-size: 0.8rem; }
 
   .hm-cta { margin: 30px 0 10px; padding: 24px; border-radius: 16px; text-align: center; border: 1px solid var(--cv-line);
             background: linear-gradient(135deg, var(--cv-soft), transparent); }
@@ -160,6 +174,7 @@ redirect_from:
           <li><i class="fas fa-compass" aria-hidden="true"></i><span>Advising the Minor in Robotics and Mechatronics and coordinating the MS in Robotics</span></li>
           <li><i class="fas fa-file-alt" aria-hidden="true"></i><span>Writing my ASEE 2027 paper on a team-based mechatronics project</span></li>
           <li><i class="fas fa-balance-scale" aria-hidden="true"></i><span>Co-chairing the WashU Academic Integrity Board</span></li>
+          <li><i class="fas fa-rocket" aria-hidden="true"></i><span>Mentoring the WURocketry Experimental Team's actively controlled cold-gas thruster rocket as an independent study in Spring 2027</span></li>
         </ul>
       </div>
     </div>
@@ -251,7 +266,21 @@ redirect_from:
       <div class="cv-card"><b>MEMS 5206</b><span>Modern Robotics: Mechanics, Planning and Control</span></div>
       <div class="cv-card"><b>MEMS 5207</b><span>ROS2 Based Robot Design</span></div>
     </div>
-    <p class="hm-more"><a href="{{ base_path }}/teaching/student-projects/">MEMS 2000 student project showcase &rarr;</a> &nbsp;&middot;&nbsp; <a href="{{ base_path }}/teaching/">Teaching philosophy and all courses &rarr;</a></p>
+    {% assign sp_total = 0 %}{% assign sp_courses = "" %}
+    {% for sem in site.data.project_semesters %}{% assign sp_total = sp_total | plus: site.data.student_projects[sem.key].size %}{% unless sp_courses contains sem.course %}{% assign sp_courses = sp_courses | append: sem.course | append: ";" %}{% endunless %}{% endfor %}
+    {% assign sp_ncourses = sp_courses | split: ";" | size %}
+    <div class="hm-sp-head"><h3><i class="fas fa-robot" aria-hidden="true"></i> Student project showcases</h3><span>{{ sp_total }} projects built by my students in {{ sp_ncourses }} courses</span></div>
+    <div class="hm-sp">
+      {% for sem in site.data.project_semesters %}
+      {% assign projs = site.data.student_projects[sem.key] %}{% assign cover = projs.first %}{% assign n_vid = 0 %}
+      {% for p in projs %}{% if p.video %}{% assign n_vid = n_vid | plus: 1 %}{% endif %}{% endfor %}
+      <a href="{{ base_path }}{{ sem.url }}">
+        <div class="hm-sp-pic"><img src="{{ base_path }}{{ cover.thumb }}" alt="{{ cover.title }}, {{ sem.course }} student project" loading="lazy" style="object-position: {{ cover.focus | default: 'center' }};"><em>{{ sem.course }}</em></div>
+        <div class="hm-sp-body"><b>{{ sem.label }}</b><small>{{ projs.size }} projects{% if n_vid > 0 %} &middot; {{ n_vid }} videos{% endif %}</small></div>
+      </a>
+      {% endfor %}
+    </div>
+    <p class="hm-more"><a href="{{ base_path }}/teaching/">Teaching philosophy and all courses &rarr;</a></p>
   </section>
 
   <!-- Contact -->

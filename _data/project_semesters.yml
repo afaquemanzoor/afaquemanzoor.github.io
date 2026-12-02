@@ -1,5 +1,13 @@
-# Semesters shown as tabs on the student project pages, newest first.
+# Semesters shown as tabs on the student project pages and as tiles on the home page, newest first.
 # key: the list name in _data/student_projects.yml
+- label: Summer 2026
+  course: MEMS 5206
+  url: /teaching/student-projects/mems-5206-summer-2026/
+  key: mems5206_summer2026
+- label: Summer 2026
+  course: MEMS 5207
+  url: /teaching/student-projects/mems-5207-summer-2026/
+  key: mems5207_summer2026
 - label: Spring 2026
   course: MEMS 2000
   url: /teaching/student-projects/
@@ -12,11 +20,3 @@
   course: MEMS 2000
   url: /teaching/student-projects/fall-2024/
   key: mems2000_fall2024
-- label: Summer 2026
-  course: MEMS 5207
-  url: /teaching/student-projects/mems-5207-summer-2026/
-  key: mems5207_summer2026
-- label: Summer 2026
-  course: MEMS 5206
-  url: /teaching/student-projects/mems-5206-summer-2026/
-  key: mems5206_summer2026
