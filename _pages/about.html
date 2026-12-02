@@ -135,8 +135,13 @@ redirect_from:
   <div class="cv-stats">
     <div class="cv-stat"><b>{{ site.publications | size }}</b><span>Publications</span></div>
     <div class="cv-stat"><b>11</b><span>Courses taught</span></div>
+    {% if site.data.scholar and site.data.scholar.citations %}
+    <a class="cv-stat" href="{{ site.author.googlescholar }}" target="_blank" rel="noopener" style="text-decoration:none;"><b>{{ site.data.scholar.citations }}</b><span>Citations (Google Scholar)</span></a>
+    <a class="cv-stat" href="{{ site.author.googlescholar }}" target="_blank" rel="noopener" style="text-decoration:none;"><b>{{ site.data.scholar.hindex }}</b><span>h-index &middot; i10-index {{ site.data.scholar.i10index }}</span></a>
+    {% else %}
     <div class="cv-stat"><b>3</b><span>Countries: USA, South Korea, Pakistan</span></div>
     <div class="cv-stat"><b>IEEE</b><span>Senior Member</span></div>
+    {% endif %}
   </div>
 
   <!-- About -->

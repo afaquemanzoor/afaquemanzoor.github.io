@@ -63,6 +63,8 @@ author_profile: true
     <div class="cv-stat"><b>{{ years | first }}</b><span>Latest publication year</span></div>
   </div>
 
+  {% include scholar-stats.html chart=true %}
+
   <div class="pb-tools">
     <input class="cv-search" id="pb-search" type="search" placeholder="Search by title, co-author, or journal" aria-label="Search publications">
     <div class="pb-row" id="pb-topic">

@@ -1,0 +1,44 @@
+{% comment %}
+  Google Scholar citation numbers from _data/scholar.json (updated daily by .github/workflows/scholar.yml).
+  Usage: {% include scholar-stats.html %}            numbers only
+         {% include scholar-stats.html chart=true %} numbers plus citations-per-year chart
+{% endcomment %}
+{% assign gs = site.data.scholar %}
+{% if gs and gs.citations %}
+<style>
+  .gs { border: 1px solid var(--cv-line); border-radius: 12px; padding: 14px 16px; margin: 0 0 22px; }
+  .gs-head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px; align-items: center; margin-bottom: 10px; }
+  .gs-head b { font-size: 0.95rem; }
+  .gs-head small { font-size: 0.75rem; color: var(--cv-muted); }
+  .gs-nums { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; text-align: center; }
+  .gs-nums div b { display: block; font-size: 1.7rem; color: var(--cv-accent); line-height: 1.1; }
+  .gs-nums div span { font-size: 0.8rem; color: var(--cv-muted); }
+  .gs-nums div em { display: block; font-style: normal; font-size: 0.72rem; color: var(--cv-muted); margin-top: 2px; }
+  .gs-chart { display: flex; align-items: flex-end; gap: 6px; height: 110px; margin-top: 16px; padding-top: 6px; border-top: 1px solid var(--cv-line); }
+  .gs-bar { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; height: 100%; min-width: 0; }
+  .gs-bar i { display: block; width: 70%; max-width: 34px; background: var(--cv-accent); border-radius: 4px 4px 0 0; opacity: 0.85; }
+  .gs-bar span { font-size: 0.68rem; color: var(--cv-muted); margin-top: 3px; }
+  .gs-bar small { font-size: 0.66rem; color: var(--cv-muted); margin-bottom: 2px; }
+</style>
+<div class="gs">
+  <div class="gs-head">
+    <b><i class="ai ai-google-scholar" aria-hidden="true"></i> Google Scholar citations</b>
+    <small>Updated {{ gs.updated | date: "%B %-d, %Y" }} &middot; <a href="{{ gs.profile | default: site.author.googlescholar }}" target="_blank" rel="noopener">View profile</a></small>
+  </div>
+  <div class="gs-nums">
+    <div><b>{{ gs.citations }}</b><span>Citations</span>{% if gs.citations_recent %}<em>{{ gs.citations_recent }} in the last 5 years</em>{% endif %}</div>
+    <div><b>{{ gs.hindex }}</b><span>h-index</span>{% if gs.hindex_recent %}<em>{{ gs.hindex_recent }} in the last 5 years</em>{% endif %}</div>
+    <div><b>{{ gs.i10index }}</b><span>i10-index</span>{% if gs.i10index_recent %}<em>{{ gs.i10index_recent }} in the last 5 years</em>{% endif %}</div>
+  </div>
+  {% if include.chart and gs.cites_per_year %}
+    {% assign maxc = 1 %}
+    {% for pair in gs.cites_per_year %}{% if pair[1] > maxc %}{% assign maxc = pair[1] %}{% endif %}{% endfor %}
+    <div class="gs-chart" role="img" aria-label="Citations per year">
+      {% for pair in gs.cites_per_year %}
+        {% assign pct = pair[1] | times: 85 | divided_by: maxc %}
+        <div class="gs-bar"><small>{{ pair[1] }}</small><i style="height: {{ pct }}%"></i><span>{{ pair[0] }}</span></div>
+      {% endfor %}
+    </div>
+  {% endif %}
+</div>
+{% endif %}
