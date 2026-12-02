@@ -5,6 +5,7 @@
   .ft span { color: var(--global-text-color-light, #777); }
   .ft-links { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; }
   .ft-links a { text-decoration: none; display: inline-flex; gap: 6px; align-items: center; }
+  .ft-visits b { color: var(--global-text-color, #444); }
   .ft-copy { width: 100%; text-align: center; font-size: 0.78rem; color: var(--global-text-color-light, #888); border-top: 1px solid var(--global-border-color, #e5e5e5); padding-top: 12px; margin-top: 4px; }
 </style>
 <footer class="ft">
@@ -19,5 +20,21 @@
     <a href="https://www.linkedin.com/in/{{ site.author.linkedin }}" target="_blank" rel="noopener"><i class="fab fa-linkedin" aria-hidden="true"></i> LinkedIn</a>
     <a href="https://github.com/{{ site.author.github }}" target="_blank" rel="noopener"><i class="fab fa-github" aria-hidden="true"></i> GitHub</a>
   </div>
-  <div class="ft-copy">&copy; {{ site.time | date: "%Y" }} Afaque Manzoor &middot; Last updated {{ site.time | date: "%B %Y" }}</div>
+  <div class="ft-copy">&copy; {{ site.time | date: "%Y" }} Afaque Manzoor &middot; Last updated {{ site.time | date: "%B %Y" }}<span id="ft-visits" class="ft-visits" hidden> &middot; <i class="fas fa-eye" aria-hidden="true"></i> <b id="ft-visits-n"></b> visits</span></div>
 </footer>
+{% if site.goatcounter_code and site.goatcounter_code != "" %}
+<script data-goatcounter="https://{{ site.goatcounter_code }}.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+<script>
+  (function () {
+    // Show the total number of visits to the whole site. Stays hidden if the counter is not available.
+    fetch("https://{{ site.goatcounter_code }}.goatcounter.com/counter/TOTAL.json")
+      .then(function (r) { if (!r.ok) throw new Error(); return r.json(); })
+      .then(function (d) {
+        if (!d || !d.count) return;
+        document.getElementById("ft-visits-n").textContent = d.count;
+        document.getElementById("ft-visits").hidden = false;
+      })
+      .catch(function () {});
+  })();
+</script>
+{% endif %}

@@ -134,6 +134,9 @@ social:
   links: # An array of links to social media profiles
 
 
+# Visitor counter (GoatCounter). The code is the part before .goatcounter.com
+goatcounter_code         : "afaquemanzoor"
+
 # Analytics
 analytics:
   provider               :  "false" # false (default), "google", "google-universal", "google-analytics-4", "custom"
