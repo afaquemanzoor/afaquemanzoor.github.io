@@ -22,7 +22,7 @@ mems2000_spring2026:
     parts: [ESP32, IR motion sensor, Microphone, Servo motor, 3D printing]
 
   - title: Remote Controlled Car
-    theme: vehicles
+    theme: robots
     platform: ESP32
     team: [Beau Bureau-Mitchell, Owen Gao, Avi Mahajan, Joseph Dorsey]
     image: /images/projects/mems2000-spring2026/rc-car.jpg
@@ -70,3 +70,151 @@ mems2000_spring2026:
     focus: center 50%
     summary: "A low-cost add-on for dorm washing machines. Vibration and current sensors detect when the machine is running, a peristaltic pump adds detergent automatically, and a color sensor helps sort clothing. Status appears on an OLED screen and on a phone over WiFi."
     parts: [ESP32, WiFi, Vibration and current sensors, Peristaltic pump, OLED display]
+
+mems2000_fall2025:
+  - title: Solar-Powered Charger
+    theme: smart
+    platform: ESP32
+    team: [Aidan Moriarty, Kyler Kosanke, Sam Waggoner, Quinn Close]
+    image: /images/projects/mems2000-fall2025/solar-charger.jpg
+    thumb: /images/thumbs/projects/mems2000-fall2025/solar-charger.jpg
+    summary: "A portable charger that stores energy from two solar panels in a LiPo battery and charges a phone through USB-C. A boost converter holds the output at 5 V, and an ESP32 measures current and battery voltage and shows them on a small OLED screen."
+    parts: [ESP32, Solar panels, LiPo battery, Boost converter, Current sensor, OLED display]
+
+  - title: Cyclone Arcade Game
+    theme: games
+    platform: Arduino Mega
+    team: [Jason Ribatt, Liam Smith, Ian Murphy, Sean Green, Drew Koval, Sam Shiller, Eduardo Luna, Nolan Nester]
+    image: /images/projects/mems2000-fall2025/cyclone-game.jpg
+    thumb: /images/thumbs/projects/mems2000-fall2025/cyclone-game.jpg
+    summary: "A version of the classic arcade game. A light races around a ring of LEDs, and the player must hit the button when it reaches the green LED. Each hit raises the level and the speed. The level is shown on a mechanical seven-segment display whose segments are moved by servo motors."
+    parts: [Arduino Mega, LED ring, Servo motors, Mechanical 7-segment display, 3D printing]
+
+  - title: Flight Data Logger
+    theme: robots
+    platform: Arduino Uno
+    team: [Amanuel Kebebew, Sam Ellenhorn, Peter Essa, Harrison Felipe, Andrew Press, Annie Hlavka, Alec Nieuwenhuizen]
+    image: /images/projects/mems2000-fall2025/flight-logger.jpg
+    thumb: /images/thumbs/projects/mems2000-fall2025/flight-logger.jpg
+    focus: center 60%
+    summary: "A compact altitude recorder for model aircraft and parachute drops. A barometric pressure sensor estimates altitude, and the readings are saved with timestamps to a microSD card. The team tested it in a real parachute drop and recorded the full descent."
+    parts: [Arduino Uno, Barometric pressure sensor, microSD logging, 3D-printed enclosure]
+
+  - title: Arduino Guitar
+    theme: games
+    platform: Arduino Uno R4
+    team: [Camila Aguirre, Mario Alliey, Angela Lim, Sophia Xu, Ruth Yu, Ruby Corzine, Katherine Uzzle, Aleksei Juracsik]
+    image: /images/projects/mems2000-fall2025/arduino-guitar.jpg
+    thumb: /images/thumbs/projects/mems2000-fall2025/arduino-guitar.jpg
+    summary: "A guitar-like instrument with a 3D-printed body. Five colored buttons act as frets and a strum bar presses a switch to play the note. Two knobs adjust the volume and tuning, and the sound comes from piezo speakers."
+    parts: [Arduino Uno R4, Push buttons, Potentiometers, Piezo speakers, 3D printing]
+
+  - title: "FINDER: Star and Location Pointer"
+    theme: robots
+    platform: Arduino Uno
+    team: [Krystal Carranza Armenta]
+    image: /images/projects/mems2000-fall2025/finder-pointer.jpg
+    thumb: /images/thumbs/projects/mems2000-fall2025/finder-pointer.jpg
+    summary: "A desk robot that points an arrow at a chosen place in the sky, such as the Andromeda galaxy, or toward where family and friends live. Two stepper motors turn it in azimuth and elevation. A real-time clock and astronomy calculations work out the direction, and an OLED shows the current target. An individual project."
+    parts: [Arduino Uno, Stepper motors, Real-time clock, OLED display, Astronomy math]
+
+  - title: Clap-Activated Lamp
+    theme: smart
+    platform: Arduino Uno R4 WiFi
+    team: [Leo Abreu, Lani Espinel, Brian Hau, Alex Lee, Miguel Lopez, Joy Luo]
+    image: /images/projects/mems2000-fall2025/clap-lamp.jpg
+    thumb: /images/thumbs/projects/mems2000-fall2025/clap-lamp.jpg
+    summary: "A light that turns on and off with a clap. A microphone module listens for sharp sound peaks above a threshold the team found by testing, so claps are recognized while normal background noise is ignored."
+    parts: [Arduino Uno R4 WiFi, Electret microphone, LED, Soldering]
+
+  - title: Light-Up Memory Game
+    theme: games
+    platform: Arduino Uno
+    team: [Jackson Shurman, Jonathan Young, Romeo Merida Avila]
+    image: /images/projects/mems2000-fall2025/memory-game.jpg
+    thumb: /images/thumbs/projects/mems2000-fall2025/memory-game.jpg
+    summary: "A memory game with five arcade-style buttons and matching lights. The Arduino flashes a random pattern, and the player repeats it. Each correct round adds a step, and a wrong press ends the game and resets it."
+    parts: [Arduino Uno, Arcade buttons, LEDs, 9 V battery]
+
+  - title: Sun-Seeking Plant Robot
+    theme: robots
+    platform: ESP8266
+    team: [Pachie Ackerman-Bennett, Jared Mastillo, Brant Weir, Nazifa Younus, Aisha Bah, Fadhimah Mohamed, Amiel Silbol, Maxwell Fargo]
+    image: /images/projects/mems2000-fall2025/plant-robot.jpg
+    thumb: /images/thumbs/projects/mems2000-fall2025/plant-robot.jpg
+    summary: "A small robot that carries a potted plant to the brightest spot in a room. It drives to four locations, measures the light at each with a light-dependent resistor, and then returns to the brightest one, much like a solar tracker."
+    parts: [ESP8266, Light sensor (LDR), Robot chassis, DC motors, Battery pack]
+
+  - title: Arduino Radar System
+    theme: robots
+    platform: Arduino Uno
+    team: [Sam Calderwood, Merim Malkic, Chase Montgomery, Eli Murphy, Diego Perez, Korie Rodriguez, Austin Suen, Jack Vedova]
+    image: /images/projects/mems2000-fall2025/radar.jpg
+    thumb: /images/thumbs/projects/mems2000-fall2025/radar.jpg
+    summary: "A small radar inspired by air traffic control. An ultrasonic sensor on a servo sweeps back and forth across 180 degrees, and a radar-style screen plots the direction and distance of any nearby object."
+    parts: [Arduino Uno, Ultrasonic sensor, Servo motor, Radar display]
+
+  - title: Arduino FM Radio
+    theme: games
+    platform: Arduino Uno
+    team: [Hattie Bond, Alex Feingold-Black, Matthew Brouillet, Evan Guyer, Levi Moore, Ethan Venable]
+    image: /images/projects/mems2000-fall2025/fm-radio.jpg
+    thumb: /images/thumbs/projects/mems2000-fall2025/fm-radio.jpg
+    summary: "A working FM radio built for under $100. A radio module receives the stations, the Arduino handles tuning and the display, two switches change the station, and an audio amplifier drives a pair of speakers in a compact case."
+    parts: [Arduino Uno, FM radio module, Audio amplifier, LCD display, Speakers]
+
+  - title: Simon Game
+    theme: games
+    platform: Arduino Uno
+    team: [Justin Song, Emily Poltorak, Samyukta Kaushik, Nicholas Magnani, Yael Goldwasser, Theo Sanders, Brenda Bulnes, Will Jenson]
+    image: /images/projects/mems2000-fall2025/simon-game.jpg
+    thumb: /images/thumbs/projects/mems2000-fall2025/simon-game.jpg
+    summary: "A recreation of the classic Simon game with four lit buttons arranged in a circle on a custom-made base. Every button plays its own tone and light, and an OLED screen shows the score as the sequence grows."
+    parts: [Arduino Uno, LED push buttons, Speaker, OLED display, Custom parts]
+
+  - title: Smart Trash Can and Takeout Alert
+    theme: smart
+    platform: Arduino Uno R4 WiFi
+    team: [Hafsa Mohammed, Antonio Morales, Noah Sagum, Azure Manley, Sarah Jimenez, Cole Bricker, Jaqueline Pichardo Rico, Naomi Liang]
+    image: /images/projects/mems2000-fall2025/smart-trash-can.jpg
+    thumb: /images/thumbs/projects/mems2000-fall2025/smart-trash-can.jpg
+    focus: center 40%
+    summary: "A trash can that opens its lid when someone walks up and tells you when it is time to take the trash out. One ultrasonic sensor detects a person, a motor and pulley lift the lid, and a second ultrasonic sensor and a pressure sensor measure how full it is. Alerts appear in a phone app."
+    parts: [Arduino Uno R4 WiFi, Ultrasonic sensors, Pressure sensor, Motor and pulley, Phone app]
+
+  - title: Countdown Timer with Light, Sound, and Motion
+    theme: smart
+    platform: Arduino Mega
+    team: [Rachel Benitez Borrego, Daniel Restrebada, Axel Ponce-Diaz, Jordi Rodriguez, Jesse Koeppel]
+    image: /images/projects/mems2000-fall2025/countdown-timer.jpg
+    thumb: /images/thumbs/projects/mems2000-fall2025/countdown-timer.jpg
+    summary: "A timer set with a keypad that counts down on an LCD screen. When time is up, an RGB LED plays a changing light pattern and a motor spins to strike a bell. A transistor drives the motor, with a flyback diode to protect the circuit."
+    parts: [Arduino Mega, Keypad, LCD display, RGB LED, DC motor and bell, Transistor]
+
+  - title: Voice-Controlled Vehicle
+    theme: robots
+    platform: Arduino Uno
+    team: [Olivia Clemons, Kayla Cooper, Linda De La Cruz, Serafin Juarez, Michelle Lin, Arianna Nelson, Harumi Palomino]
+    image: /images/projects/mems2000-fall2025/voice-vehicle.jpg
+    thumb: /images/thumbs/projects/mems2000-fall2025/voice-vehicle.jpg
+    summary: "A two-level robot car that drives on spoken commands. A speech recognition module with a microphone turns words into driving actions for the two DC motors, An ultrasonic sensor at the front detects objects, and an LCD screen shows messages and the measured distance."
+    parts: [Arduino Uno, Speech recognition module, DC motors, Ultrasonic sensor, LCD display]
+
+  - title: 10 x 10 LED Matrix Display
+    theme: games
+    platform: Arduino Nano Every
+    team: [Luke McCann, Joe Sieracki, Emma Sloan, Nina Woodward, "Nate D'Alesio", Jaden Crocker]
+    image: /images/projects/mems2000-fall2025/led-matrix.jpg
+    thumb: /images/thumbs/projects/mems2000-fall2025/led-matrix.jpg
+    summary: "A grid of 100 individually controlled LEDs, hand-soldered, that works like a tiny screen. Shift registers, transistors, and multiplexing let a small Arduino Nano drive every light. A button switches between three animations: sparkle, wave, and spiral."
+    parts: [Arduino Nano Every, Shift registers, Transistors, Multiplexing, 100 LEDs]
+
+  - title: Voice-Controlled Lamp
+    theme: smart
+    platform: Arduino Uno R4 WiFi
+    team: [Brayan Reyes, Gabriel Campillo, Gemma Lanzillo, Erick Ruiz Labra, Halle Hirschman, Zahid Ordonez]
+    image: /images/projects/mems2000-fall2025/voice-lamp.jpg
+    thumb: /images/thumbs/projects/mems2000-fall2025/voice-lamp.jpg
+    focus: center 40%
+    summary: "A lamp that responds to the words \"on\" and \"sleep\". A voice recognition module sends a signal to the Arduino, which safely switches the mains-powered lamp through a relay, showing how a low-power microcontroller can control a high-power device."
+    parts: [Arduino Uno R4 WiFi, Voice recognition module, Relay switch]

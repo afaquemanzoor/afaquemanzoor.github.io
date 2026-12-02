@@ -1,0 +1,8 @@
+# Semesters shown as tabs on the student project pages, newest first.
+# key: the list name in _data/student_projects.yml
+- label: Spring 2026
+  url: /teaching/student-projects/
+  key: mems2000_spring2026
+- label: Fall 2025
+  url: /teaching/student-projects/fall-2025/
+  key: mems2000_fall2025

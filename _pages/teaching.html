@@ -128,7 +128,7 @@ author_profile: true
           <li>Taught to more than 100 students in each section</li>
           <li>Being redesigned for inclusive teaching through the WashU CEILE faculty learning community (2026 to 2027)</li>
           <li>The team project is the subject of my ASEE 2027 paper (abstract accepted)</li>
-          <li><a href="{{ base_path }}/teaching/student-projects/">See the Spring 2026 student projects &rarr;</a></li>
+          <li>See the student projects: <a href="{{ base_path }}/teaching/student-projects/">Spring 2026</a> and <a href="{{ base_path }}/teaching/student-projects/fall-2025/">Fall 2025</a></li>
         </ul></details>
       </div>
 
@@ -233,13 +233,17 @@ author_profile: true
 
   <section class="cv-section" id="projects">
     <h2><i class="fas fa-tools" aria-hidden="true"></i> Student Projects</h2>
-    <p class="tc-text" style="margin-top:0;">Teams in MEMS 2000 design and build their own working mechatronic systems. Spring 2026 projects included an electronic piano, a smart dorm laundry monitor, a password safe, and a Bluetooth-controlled car.</p>
+    <p class="tc-text" style="margin-top:0;">Teams in MEMS 2000 design and build their own working mechatronic systems on a budget of about $100. Recent projects include a radar, an FM radio, an Arduino guitar, a plant-carrying robot, a smart laundry monitor, and a voice-controlled car.</p>
+    {% assign s26 = site.data.student_projects.mems2000_spring2026 %}{% assign f25 = site.data.student_projects.mems2000_fall2025 %}
     <a class="tc-strip" href="{{ base_path }}/teaching/student-projects/">
-      {% for p in site.data.student_projects.mems2000_spring2026 limit: 4 %}
-      <span class="tc-strip-item"><img src="{{ base_path }}{{ p.thumb }}" alt="{{ p.title }}" loading="lazy" style="object-position: {{ p.focus | default: 'center' }};"><em>{{ p.title }}</em></span>
-      {% endfor %}
+      {% for p in s26 limit: 2 offset: 1 %}<span class="tc-strip-item"><img src="{{ base_path }}{{ p.thumb }}" alt="{{ p.title }}" loading="lazy" style="object-position: {{ p.focus | default: 'center' }};"><em>{{ p.title }}</em></span>{% endfor %}
+      {% for p in f25 limit: 2 offset: 7 %}<span class="tc-strip-item"><img src="{{ base_path }}{{ p.thumb }}" alt="{{ p.title }}" loading="lazy" style="object-position: {{ p.focus | default: 'center' }};"><em>{{ p.title }}</em></span>{% endfor %}
     </a>
-    <p style="margin-top: 12px;"><a class="cv-btn" style="background: var(--cv-accent); color: var(--global-bg-color, #fff) !important;" href="{{ base_path }}/teaching/student-projects/"><i class="fas fa-th-large" aria-hidden="true"></i> See all {{ site.data.student_projects.mems2000_spring2026 | size }} projects</a></p>
+    <p style="margin-top: 12px; display: flex; flex-wrap: wrap; gap: 8px;">
+      {% for sem in site.data.project_semesters %}
+      <a class="cv-btn" {% if forloop.first %}style="background: var(--cv-accent); color: var(--global-bg-color, #fff) !important;"{% endif %} href="{{ base_path }}{{ sem.url }}"><i class="fas fa-th-large" aria-hidden="true"></i> {{ sem.label }}: {{ site.data.student_projects[sem.key] | size }} projects</a>
+      {% endfor %}
+    </p>
   </section>
 
   <section class="cv-section" id="advising">

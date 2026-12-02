@@ -1,0 +1,127 @@
+{% comment %}
+  Student project showcase for one semester.
+  Usage: {% include project-showcase.html key="mems2000_fall2025" semester="Fall 2025" %}
+  Projects come from _data/student_projects.yml, semester tabs from _data/project_semesters.yml.
+{% endcomment %}
+
+
+{% assign projects = site.data.student_projects[include.key] %}
+{% assign n_students = 0 %}{% for p in projects %}{% assign n_students = n_students | plus: p.team.size %}{% endfor %}
+{% assign n_boards = projects | map: "platform" | uniq | size %}
+{% assign themes = "games|Games and music;smart|Smart home and everyday life;robots|Robots, vehicles and sensing" | split: ";" %}
+
+<style>
+  .archive > .page__title { display: none; }
+  .sp-hero { border-radius: 16px; padding: 22px 24px; margin-bottom: 20px; border: 1px solid var(--cv-line);
+             background: linear-gradient(135deg, var(--cv-soft), transparent 70%); }
+  .sp-hero .sp-kicker { font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.12em; color: var(--cv-accent); font-weight: 700; }
+  .sp-hero h1 { font-size: 1.7rem; margin: 6px 0 10px; line-height: 1.2; }
+  .sp-hero p { font-size: 0.95rem; line-height: 1.65; margin: 0; max-width: 760px; }
+  .sp-tabs { display: flex; gap: 0; margin: 12px 0 16px; border-bottom: 2px solid var(--cv-line); }
+  .sp-tabs a { padding: 10px 18px; font-weight: 700; font-size: 0.95rem; text-decoration: none !important; color: var(--cv-muted) !important;
+               border-bottom: 3px solid transparent; margin-bottom: -2px; }
+  .sp-tabs a small { font-weight: 400; font-size: 0.75rem; margin-left: 4px; }
+  .sp-tabs a.is-on { color: var(--cv-accent) !important; border-bottom-color: var(--cv-accent); }
+  .sp-tabs a:hover { color: var(--cv-accent) !important; }
+  .sp-filters .cv-btn small { opacity: 0.7; margin-left: 3px; }
+  .sp-filters { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 16px; }
+  .sp-filters .cv-btn { padding: 4px 12px; font-size: 0.8rem; }
+  .sp-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 18px; }
+  .sp-card { border: 1px solid var(--cv-line); border-radius: 14px; overflow: hidden; display: flex; flex-direction: column;
+             transition: transform 0.2s, box-shadow 0.2s; }
+  .sp-card:hover { transform: translateY(-3px); box-shadow: 0 10px 24px rgba(0,0,0,0.09); }
+  .sp-photo { position: relative; aspect-ratio: 4 / 3; overflow: hidden; cursor: zoom-in; background: #eee; }
+  .sp-photo img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.4s; }
+  .sp-card:hover .sp-photo img { transform: scale(1.04); }
+  .sp-badge { position: absolute; top: 10px; left: 10px; background: rgba(0,0,0,0.65); color: #fff; font-size: 0.72rem; font-weight: 700;
+              padding: 3px 10px; border-radius: 999px; letter-spacing: 0.03em; }
+  .sp-body { padding: 16px; display: flex; flex-direction: column; flex: 1; }
+  .sp-body h2 { font-size: 1.1rem; margin: 0 0 8px; border: none; padding: 0; }
+  .sp-team { display: flex; gap: 8px; align-items: flex-start; font-size: 0.84rem; color: var(--cv-muted); margin-bottom: 10px; line-height: 1.45; }
+  .sp-team i { color: var(--cv-accent); margin-top: 3px; }
+  .sp-sum { font-size: 0.9rem; line-height: 1.6; margin: 0 0 12px; flex: 1; }
+  .sp-parts { display: flex; flex-wrap: wrap; gap: 6px; }
+  .sp-parts .cv-chip { font-size: 0.72rem; padding: 2px 9px; }
+  .sp-note { margin-top: 26px; padding: 16px 18px; border-radius: 12px; border: 1px solid var(--cv-line); font-size: 0.9rem; line-height: 1.6; }
+  .sp-zoom { position: fixed; inset: 0; z-index: 9999; background: rgba(0,0,0,0.9); display: none; align-items: center; justify-content: center;
+             flex-direction: column; gap: 10px; cursor: zoom-out; padding: 20px; }
+  .sp-zoom.is-open { display: flex; }
+  .sp-zoom img { width: auto !important; height: auto !important; max-width: 92vw; max-height: 82vh; border-radius: 8px; }
+  .sp-zoom p { color: #fff; margin: 0; font-size: 0.95rem; text-align: center; }
+</style>
+
+<div class="cv">
+
+  <a href="{{ base_path }}/teaching/" style="font-size: 0.85rem;">&larr; Teaching</a>
+
+  <nav class="sp-tabs" aria-label="Semesters">
+    {% for sem in site.data.project_semesters %}
+    <a href="{{ base_path }}{{ sem.url }}" class="{% if sem.key == include.key %}is-on{% endif %}">{{ sem.label }} <small>{{ site.data.student_projects[sem.key] | size }} projects</small></a>
+    {% endfor %}
+  </nav>
+
+  <section class="sp-hero">
+    <div class="sp-kicker">MEMS 2000 &middot; {{ include.semester }}</div>
+    <h1>Student Project Showcase</h1>
+    <p>In the final project of <b>MEMS 2000: Introduction to Electrical and Electronic Circuits for Mechanical Engineers</b>, student teams design, build, and demonstrate a working mechatronic system on a budget of about $100. They choose the idea, select sensors and actuators, write the microcontroller code, build the enclosure, and present a working device. Here are the {{ include.semester }} projects.</p>
+  </section>
+
+  <div class="cv-stats">
+    <div class="cv-stat"><b>{{ projects | size }}</b><span>Team projects</span></div>
+    <div class="cv-stat"><b>{{ n_students }}</b><span>Students</span></div>
+    <div class="cv-stat"><b>{{ n_boards }}</b><span>Types of microcontroller boards</span></div>
+    <div class="cv-stat"><b>$100</b><span>Approximate budget per team</span></div>
+  </div>
+
+  <div class="sp-filters" id="sp-filters">
+    <button class="cv-btn is-on" type="button" data-v="all">All projects <small>{{ projects | size }}</small></button>
+    {% for t in themes %}{% assign tk = t | split: "|" %}{% assign tn = projects | where: "theme", tk[0] | size %}{% if tn > 0 %}<button class="cv-btn" type="button" data-v="{{ tk[0] }}">{{ tk[1] }} <small>{{ tn }}</small></button>{% endif %}{% endfor %}
+  </div>
+
+  <div class="sp-grid">
+    {% for p in projects %}
+    <article class="sp-card" data-theme="{{ p.theme }}">
+      <div class="sp-photo" data-full="{{ base_path }}{{ p.image }}" data-cap="{{ p.title }} by {{ p.team | join: ', ' }}">
+        <img src="{{ base_path }}{{ p.thumb }}" alt="{{ p.title }}, MEMS 2000 student project" loading="lazy" style="object-position: {{ p.focus | default: 'center' }};">
+        <span class="sp-badge">{{ p.platform }}</span>
+      </div>
+      <div class="sp-body">
+        <h2>{{ p.title }}</h2>
+        <div class="sp-team"><i class="fas fa-users" aria-hidden="true"></i><span>{{ p.team | join: ", " }}</span></div>
+        <p class="sp-sum">{{ p.summary }}</p>
+        <div class="sp-parts">{% for part in p.parts %}<span class="cv-chip">{{ part }}</span>{% endfor %}</div>
+      </div>
+    </article>
+    {% endfor %}
+  </div>
+
+  <div class="sp-note">
+    <b>About the course.</b> MEMS 2000 is a gateway course for mechanical engineering students at Washington University in St. Louis. Students move from circuit basics and lab instruments to sensors and microcontrollers, and the final team project brings it all together. The project is also the subject of my ASEE 2027 conference paper, <i>"Material Response and Mechanical Action: A Team-Based Mechatronics Project for Mechanical Engineering Students."</i>
+    <br><a href="{{ base_path }}/teaching/">More about my teaching &rarr;</a>
+  </div>
+
+</div>
+
+<div class="sp-zoom" id="sp-zoom" role="dialog" aria-label="Enlarged project photo"><img alt=""><p></p></div>
+
+<script>
+(function () {
+  var btns = Array.prototype.slice.call(document.querySelectorAll("#sp-filters .cv-btn"));
+  var cards = Array.prototype.slice.call(document.querySelectorAll(".sp-card"));
+  btns.forEach(function (b) {
+    b.addEventListener("click", function () {
+      btns.forEach(function (x) { x.classList.toggle("is-on", x === b); });
+      cards.forEach(function (c) { c.classList.toggle("cv-hide", b.dataset.v !== "all" && c.dataset.theme !== b.dataset.v); });
+    });
+  });
+  var zoom = document.getElementById("sp-zoom"); document.body.appendChild(zoom);
+  document.querySelectorAll(".sp-photo").forEach(function (ph) {
+    ph.addEventListener("click", function () {
+      zoom.querySelector("img").src = ph.dataset.full; zoom.querySelector("p").textContent = ph.dataset.cap;
+      zoom.classList.add("is-open");
+    });
+  });
+  zoom.addEventListener("click", function () { zoom.classList.remove("is-open"); });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape") zoom.classList.remove("is-open"); });
+})();
+</script>
