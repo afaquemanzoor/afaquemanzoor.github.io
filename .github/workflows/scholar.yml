@@ -24,9 +24,6 @@ jobs:
         with:
           python-version: "3.11"
 
-      - name: Install scholarly
-        run: pip install "bibtexparser<2" scholarly
-
       - name: Fetch citation numbers
         env:
           SERPAPI_KEY: ${{ secrets.SERPAPI_KEY }}

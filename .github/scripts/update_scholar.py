@@ -1,15 +1,13 @@
 """Fetch citation statistics from Google Scholar and save them to _data/scholar.json.
 
 Runs daily from .github/workflows/scholar.yml.
-1. If a SERPAPI_KEY secret is set, it uses SerpApi (reliable, free plan is enough).
-2. Otherwise it tries the scholarly library directly, with a time limit,
-   because Google Scholar often blocks automated requests from GitHub.
-If nothing works, it exits without changes, so the website keeps the last good numbers.
+It uses SerpApi (free plan is enough), because Google Scholar blocks direct
+automated requests from GitHub. The API key is stored as the SERPAPI_KEY repository secret.
+If the key is missing or the request fails, it exits without changes, so the website keeps the last good numbers.
 """
 import datetime
 import json
 import os
-import signal
 import sys
 import urllib.parse
 import urllib.request
@@ -36,20 +34,6 @@ def from_serpapi(key):
     return c, c5, h, h5, i, i5, per_year
 
 
-def from_scholarly():
-    def stop(signum, frame):
-        raise TimeoutError("Google Scholar did not answer in time")
-    signal.signal(signal.SIGALRM, stop)
-    signal.alarm(180)
-    from scholarly import scholarly
-    a = scholarly.search_author_id(AUTHOR_ID)
-    a = scholarly.fill(a, sections=["basics", "indices", "counts"])
-    signal.alarm(0)
-    per_year = {str(k): v for k, v in sorted(a.get("cites_per_year", {}).items())}
-    return (a.get("citedby", 0), a.get("citedby5y", 0), a.get("hindex", 0), a.get("hindex5y", 0),
-            a.get("i10index", 0), a.get("i10index5y", 0), per_year)
-
-
 result = None
 key = os.environ.get("SERPAPI_KEY", "").strip()
 if key:
@@ -58,12 +42,8 @@ if key:
         print("Got numbers from SerpApi.")
     except Exception as exc:
         print(f"SerpApi did not work: {exc}")
-if result is None:
-    try:
-        result = from_scholarly()
-        print("Got numbers directly from Google Scholar.")
-    except Exception as exc:
-        print(f"Could not reach Google Scholar this time: {exc}")
+else:
+    print("No SERPAPI_KEY secret is set yet, so the numbers cannot be fetched automatically.")
 
 if not result or not result[0]:
     print("No new numbers; keeping the previous ones.")
