@@ -156,6 +156,7 @@ author_profile: true
           <li>Robot dynamics with Lagrange-Euler and Newton-Euler methods</li>
           <li>Trajectory generation and motion and path planning, including potential fields</li>
           <li>Hands-on labs with a mobile robot and robot arm: teleoperation, SLAM mapping, navigation, and path planning</li>
+          <li><a href="{{ base_path }}/teaching/student-projects/mems-5206-summer-2026/">See the Summer 2026 student robots &rarr;</a></li>
         </ul></details>
       </div>
 
@@ -234,7 +235,7 @@ author_profile: true
 
   <section class="cv-section" id="projects">
     <h2><i class="fas fa-tools" aria-hidden="true"></i> Student Projects</h2>
-    <p class="tc-text" style="margin-top:0;">Teams in MEMS 2000 design and build their own working mechatronic systems on a budget of about $100, with recent projects including a radar, an FM radio, an Arduino guitar, a plant-carrying robot, and a voice-controlled car. Graduate students in MEMS 5207 design and simulate complete robots in ROS 2, from a self-driving inspection rover to a drone swarm.</p>
+    <p class="tc-text" style="margin-top:0;">Teams in MEMS 2000 design and build their own working mechatronic systems on a budget of about $100, with recent projects including a radar, an FM radio, an Arduino guitar, a plant-carrying robot, and a voice-controlled car. Graduate students in MEMS 5206 and MEMS 5207 program complete robots, from a walking Stanford Pupper and a KUKA youBot to a self-driving inspection rover and a drone swarm.</p>
     {% assign s26 = site.data.student_projects.mems2000_spring2026 %}{% assign f25 = site.data.student_projects.mems2000_fall2025 %}
     <a class="tc-strip" href="{{ base_path }}/teaching/student-projects/">
       {% for p in s26 limit: 2 offset: 1 %}<span class="tc-strip-item"><img src="{{ base_path }}{{ p.thumb }}" alt="{{ p.title }}" loading="lazy" style="object-position: {{ p.focus | default: 'center' }};"><em>{{ p.title }}</em></span>{% endfor %}

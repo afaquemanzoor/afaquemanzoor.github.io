@@ -385,3 +385,55 @@ mems5207_summer2026:
     video: /videos/projects/mems5207-summer2026/drone-swarm.mp4
     summary: "Three quadrotors that share their positions over ROS 2 topics and avoid each other with ORCA (Optimal Reciprocal Collision Avoidance), implemented from scratch with no central coordinator. A downward rangefinder lets a drone follow the terrain over a ridge, and in the final demo each drone inspects its own pipeline, pausing at every junction to take a photo while the swarm safely crosses paths at the center."
     parts: [ROS 2 Jazzy, Gazebo Harmonic, Multi-robot, ORCA collision avoidance, Rangefinder, Camera]
+
+# MEMS 5206 Modern Robotics, Summer 2026 final projects (CoppeliaSim simulations and one hardware build).
+mems5206_summer2026:
+  - title: Stanford Pupper v3 Walking Robot
+    theme: legged
+    platform: Real robot
+    team: [Jay Kraft, Nicholas Nufer, Hannah Bickham, Grant Coffey]
+    image: /images/projects/mems5206-summer2026/pupper.jpg
+    thumb: /images/thumbs/projects/mems5206-summer2026/pupper.jpg
+    focus: center 30%
+    summary: "The team built a real Stanford Pupper v3 four-legged robot from its kit: a Raspberry Pi 5 brain with a Hailo-8 AI accelerator, camera, touchscreen face and speaker, twelve leg motors, and a 3D-printed body. They tested each subsystem before moving on, calibrated the robot, paired an Xbox controller over Bluetooth, and had it walk, spin in place, strafe, and walk on three legs. They also gave it a new face. Each leg works as a three-joint serial manipulator, which ties the build directly to the kinematics covered in class."
+    parts: [Raspberry Pi 5, Hailo-8 AI accelerator, 12 leg motors, Bluetooth controller, Forward kinematics]
+
+  - title: KUKA youBot Block Delivery
+    theme: manip
+    platform: CoppeliaSim
+    team: [Ryan MacDougall]
+    image: /images/projects/mems5206-summer2026/youbot.jpg
+    thumb: /images/thumbs/projects/mems5206-summer2026/youbot.jpg
+    video: /videos/projects/mems5206-summer2026/youbot.mp4
+    summary: "A KUKA youBot mobile manipulator with mecanum wheels that can drive in any direction and a five-joint arm. It follows a chain of waypoints around the obstacles on the floor, picks up red, yellow, and green blocks using inverse kinematics, delivers them to their drop spots, and loads a block onto its own back deck to carry it."
+    parts: [CoppeliaSim, KUKA youBot, Mecanum wheels, Inverse kinematics, Waypoint navigation, Lua script]
+
+  - title: Pyramid-Building Mobile Manipulator
+    theme: manip
+    platform: CoppeliaSim
+    team: [Jeddrick Gamilla, Daniel Verdico]
+    image: /images/projects/mems5206-summer2026/pyramid-builder.jpg
+    thumb: /images/thumbs/projects/mems5206-summer2026/pyramid-builder.jpg
+    video: /videos/projects/mems5206-summer2026/pyramid-builder.mp4
+    summary: "A UR5 robot arm with a suction gripper, mounted on a Pioneer P3-DX wheeled base and controlled from an external Python program through CoppeliaSim's remote API. Its mission is to carry six blocks, one at a time, from a home area to a goal area and stack them into a three-level pyramid. The team worked out each block's pyramid position and used damped least squares inverse kinematics, which copes better with singularities, to keep the suction pad pointing straight down."
+    parts: [CoppeliaSim, UR5 arm, Pioneer P3-DX, Suction gripper, Inverse kinematics, Python remote API]
+
+  - title: Autonomous Course Car
+    theme: mobile
+    platform: CoppeliaSim
+    team: [Elijah Weddle]
+    image: /images/projects/mems5206-summer2026/course-car.jpg
+    thumb: /images/thumbs/projects/mems5206-summer2026/course-car.jpg
+    video: /videos/projects/mems5206-summer2026/course-car.mp4
+    summary: "A small car made from custom 3D models of a car body and wheels that drives itself through a walled course with red barriers. The Lua controller steers it like a real car using the bicycle kinematic model: it aims at each blue waypoint in turn, turns the front wheels in proportion to the heading error, slows down in sharp turns, and stops on the green finish marker."
+    parts: [CoppeliaSim, Custom 3D model, Bicycle kinematics, Waypoint following, Lua script]
+
+  - title: Robot Batter
+    theme: arms
+    platform: CoppeliaSim
+    team: [Ronnie Cordsiemon]
+    image: /images/projects/mems5206-summer2026/robot-batter.jpg
+    thumb: /images/thumbs/projects/mems5206-summer2026/robot-batter.jpg
+    video: /videos/projects/mems5206-summer2026/robot-batter.mp4
+    summary: "A robot arm with an extra swing joint that holds a baseball bat. Inverse kinematics moves the center of the bat to the ball, and then the swing joint whips the bat around (the clip is shown at half speed). The original plan was to hit a simulated 90 mph fastball thrown from 60 feet 6 inches away. The final version swings at a ball that is not moving, and the write-up carefully documents the timing and contact problems found in the physics engine along the way."
+    parts: [CoppeliaSim, Inverse kinematics, Swing joint, Physics simulation, Lua script]

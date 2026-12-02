@@ -12,3 +12,9 @@
   intro: "In the final project, students work alone or in teams of up to three to design and simulate their own robot in ROS 2. Each robot is modeled in URDF, simulated in Gazebo, visualized in RViz, and must carry at least one sensor and run a custom Python node that makes it complete a task."
   themes: "mobile|Mobile robots;arms|Robot arms;aerial|Aerial robots"
   note: "MEMS 5207 is a graduate course on designing robots with ROS 2. Students learn robot modeling, simulation in Gazebo, sensors, and ROS 2 programming, and work hands-on with real mobile robots and robot arms during the semester. The final project lets each student or team build a complete simulated robot of their own design."
+
+"MEMS 5206":
+  name: "MEMS 5206: Modern Robotics: Mechanics, Planning, and Control"
+  intro: "In the final project, students pick a robot and a task of their own and make the robot carry it out. Most build and program their robot in the CoppeliaSim simulator, either from their own CAD models or by adapting robots that come with the software, and some build and program real robot hardware."
+  themes: "legged|Legged robots;manip|Mobile manipulators;mobile|Mobile robots;arms|Robot arms"
+  note: "MEMS 5206 is a graduate course on the mathematics of robot motion: rigid-body rotations and transforms, forward and inverse kinematics, dynamics, and trajectory and path planning, with hands-on labs on a mobile robot and a robot arm. The final project puts these ideas to work on a robot that each student or team chooses."
