@@ -250,7 +250,7 @@ redirect_from:
   });
   render();
 
-  // Highlight the current section in the sticky menu
+  /* Highlight the current section in the sticky menu */
   var links = Array.prototype.slice.call(document.querySelectorAll(".cv-nav a"));
   var sections = links.map(function (a) { return document.querySelector(a.getAttribute("href")); });
   function spy() {
@@ -261,7 +261,7 @@ redirect_from:
   window.addEventListener("scroll", spy, { passive: true });
   spy();
 
-  // Open everything before printing so the PDF has the full CV
+  /* Open everything before printing so the PDF has the full CV */
   window.cvPrint = function () {
     document.querySelectorAll(".cv details").forEach(function (d) { d.open = true; });
     window.print();

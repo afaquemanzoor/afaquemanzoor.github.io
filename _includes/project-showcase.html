@@ -149,14 +149,14 @@
   var zImg = zoom.querySelector("img"), zVid = zoom.querySelector("video");
   function closeZoom() { zoom.classList.remove("is-open"); zVid.pause(); }
   function showImage(src) { zVid.pause(); zVid.removeAttribute("src"); zVid.hidden = true; zImg.hidden = false; zImg.src = src; }
-  // If the enlarged video cannot load, show the project photo instead of a black box.
+  /* If the enlarged video cannot load, show the project photo instead of a black box. */
   zVid.addEventListener("error", function () { if (zoom.classList.contains("is-open") && zoom.dataset.full) showImage(zoom.dataset.full); });
   function openZoom(ph) {
     zoom.dataset.full = ph.dataset.full;
     if (ph.dataset.video) {
       zImg.hidden = true; zVid.hidden = false;
       zVid.src = ph.dataset.video; zVid.load();
-      var pr = zVid.play(); if (pr && pr.catch) pr.catch(function () {}); // if the browser blocks playback, the controls let the visitor press play
+      var pr = zVid.play(); if (pr && pr.catch) pr.catch(function () {}); /* if the browser blocks playback, the controls let the visitor press play */
     } else { showImage(ph.dataset.full); }
     zoom.querySelector("p").textContent = ph.dataset.cap;
     zoom.classList.add("is-open");
@@ -170,7 +170,7 @@
   zoom.addEventListener("click", function (e) { if (e.target !== zVid) closeZoom(); });
   document.addEventListener("keydown", function (e) { if (e.key === "Escape") closeZoom(); });
 
-  // Play each short clip silently while its card is on screen; pause it when scrolled away.
+  /* Play each short clip silently while its card is on screen; pause it when scrolled away. */
   var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var vids = Array.prototype.slice.call(document.querySelectorAll(".sp-video"));
   function play(v) { v.play().then(function () { v.parentNode.classList.add("is-playing"); }).catch(function () {}); }

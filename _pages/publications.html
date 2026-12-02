@@ -148,7 +148,7 @@ author_profile: true
     });
   });
   search.addEventListener("input", render);
-  // Allow links like /publications/?topic=robotics from the home page
+  /* Allow links like /publications/?topic=robotics from the home page */
   var params = new URLSearchParams(location.search);
   if (params.get("topic")) { var b = document.querySelector('#pb-topic .cv-btn[data-v="' + params.get("topic") + '"]'); if (b) b.click(); }
   render();
