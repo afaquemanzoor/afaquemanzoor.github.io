@@ -1,0 +1,297 @@
+---
+layout: archive
+title: "Teaching"
+permalink: /teaching/
+author_profile: true
+---
+
+{% include base_path %}
+{% include cv-style.html %}
+
+<style>
+  .tc-pillars { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; margin: 14px 0; }
+  .tc-pillar { border: 1px solid var(--cv-line); border-radius: 10px; padding: 14px; }
+  .tc-pillar i { color: var(--cv-accent); font-size: 1.2rem; }
+  .tc-pillar b { display: block; margin: 6px 0 4px; font-size: 0.95rem; }
+  .tc-pillar span { font-size: 0.85rem; color: var(--cv-muted); }
+  .tc-text { font-size: 0.92rem; line-height: 1.6; }
+  .tc-filters { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-bottom: 8px; }
+  .tc-filters label { font-size: 0.8rem; color: var(--cv-muted); margin-right: 4px; min-width: 70px; }
+  .tc-filters .cv-btn { padding: 3px 11px; font-size: 0.78rem; }
+  .tc-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 14px; margin-top: 14px; }
+  .tc-course { border: 1px solid var(--cv-line); border-radius: 10px; padding: 16px; display: flex; flex-direction: column; border-top: 3px solid var(--cv-accent); }
+  .tc-course-top { display: flex; justify-content: space-between; gap: 8px; align-items: flex-start; }
+  .tc-code { font-weight: 700; color: var(--cv-accent); font-size: 0.9rem; }
+  .tc-level { font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.04em; padding: 2px 8px; border-radius: 999px; background: var(--cv-soft); white-space: nowrap; }
+  .tc-title { font-weight: 700; font-size: 1rem; margin: 4px 0 2px; line-height: 1.3; }
+  .tc-inst { font-size: 0.8rem; color: var(--cv-muted); margin-bottom: 8px; }
+  .tc-desc { font-size: 0.88rem; line-height: 1.5; margin: 0 0 10px; }
+  .tc-tools { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+  .tc-tools .cv-chip { font-size: 0.75rem; padding: 2px 9px; }
+  .tc-course details { border: none; border-top: 1px solid var(--cv-line); border-radius: 0; margin: auto 0 0; }
+  .tc-course summary { padding: 10px 0 0; font-size: 0.85rem; color: var(--cv-accent); }
+  .tc-course details ul { padding: 8px 0 0 18px; font-size: 0.86rem; }
+  .tc-empty { display: none; font-size: 0.9rem; color: var(--cv-muted); margin-top: 10px; }
+</style>
+
+<div class="cv">
+
+  <div class="cv-intro">
+    <p>I teach robotics, mechatronics, circuits, and control with a focus on hands-on, project-based learning. Below are my teaching approach, the courses I have taught at three universities, and my advising and outreach work.</p>
+  </div>
+
+  <div class="cv-stats">
+    <div class="cv-stat"><b>11</b><span>Courses taught</span></div>
+    <div class="cv-stat"><b>3</b><span>Universities, 3 countries</span></div>
+    <div class="cv-stat"><b>100+</b><span>Students per MEMS 2000 section</span></div>
+    <div class="cv-stat"><b>2018</b><span>Teaching since</span></div>
+  </div>
+
+  <nav class="cv-nav" aria-label="Teaching sections">
+    <a href="#philosophy">Philosophy</a>
+    <a href="#courses">Courses</a>
+    <a href="#advising">Advising and Mentoring</a>
+    <a href="#development">Teaching Development</a>
+    <a href="#outreach">Outreach</a>
+    <a href="#interests">Interests</a>
+  </nav>
+
+  <section class="cv-section" id="philosophy">
+    <h2><i class="fas fa-lightbulb" aria-hidden="true"></i> Teaching Philosophy</h2>
+    <div class="tc-pillars">
+      <div class="tc-pillar"><i class="fas fa-tools" aria-hidden="true"></i><b>Learning by doing</b><span>Students learn robotics, sensors, and mechatronics by building and testing real systems.</span></div>
+      <div class="tc-pillar"><i class="fas fa-users" aria-hidden="true"></i><b>Active and inclusive classrooms</b><span>Continuous engagement so every student gains lasting skills, whatever their background.</span></div>
+      <div class="tc-pillar"><i class="fas fa-tasks" aria-hidden="true"></i><b>Varied assessment</b><span>Reading assignments, mini-quizzes, problem sets, and open-ended design projects.</span></div>
+      <div class="tc-pillar"><i class="fas fa-sync-alt" aria-hidden="true"></i><b>Always improving</b><span>Courses updated with current research, industry trends, and student feedback.</span></div>
+    </div>
+    <details>
+      <summary>Read my full teaching statement</summary>
+      <div class="tc-text" style="padding: 0 14px 12px;">
+        <p>My lifelong mission is to equip students with robotics, sensors, and mechatronics education through <b>experiential learning</b>. I am committed to creating an active learning environment that requires continuous engagement, so that students gain lasting skills regardless of their background or identity. To support this, I develop well-organized curricula with clear expectations and rewards.</p>
+        <p>Students have different learning styles and preferences, so I use a range of assessment methods, including reading assignments, mini-quizzes, problem sets, and open-ended projects that address complex engineering problems. I regularly update my courses with the latest research and industrial trends. I reflect on my teaching through student feedback and use modern teaching methods, such as <b>flipped classrooms</b>, to improve the learning experience.</p>
+      </div>
+    </details>
+  </section>
+
+  <section class="cv-section" id="courses">
+    <h2><i class="fas fa-chalkboard-teacher" aria-hidden="true"></i> Courses</h2>
+
+    <div class="tc-filters" id="tc-inst">
+      <label>University</label>
+      <button class="cv-btn is-on" type="button" data-v="all">All</button>
+      <button class="cv-btn" type="button" data-v="washu">WashU</button>
+      <button class="cv-btn" type="button" data-v="iba">Sukkur IBA</button>
+      <button class="cv-btn" type="button" data-v="jeju">Jeju National</button>
+    </div>
+    <div class="tc-filters" id="tc-level">
+      <label>Level</label>
+      <button class="cv-btn is-on" type="button" data-v="all">All</button>
+      <button class="cv-btn" type="button" data-v="ug">Undergraduate</button>
+      <button class="cv-btn" type="button" data-v="grad">Graduate</button>
+    </div>
+
+    <div class="tc-grid" id="tc-grid">
+
+      <div class="tc-course" data-inst="washu" data-level="ug">
+        <div class="tc-course-top"><span class="tc-code">MEMS 2000</span><span class="tc-level">Undergraduate</span></div>
+        <div class="tc-title">Introduction to Electrical and Electronic Circuits for Mechanical Engineers</div>
+        <div class="tc-inst">Washington University in St. Louis</div>
+        <p class="tc-desc">A gateway course for mechanical engineering students. It moves from circuit basics and lab measurements to sensors, microcontrollers, and a team-built mechatronic system.</p>
+        <div class="tc-tools"><span class="cv-chip">Arduino</span><span class="cv-chip">Bench instruments</span><span class="cv-chip">Breadboarding</span></div>
+        <details><summary>What students do</summary><ul>
+          <li>Weekly labs on DC measurements and lab instruments: bench and handheld multimeters, DC power supplies, and breadboards</li>
+          <li>Short lab reports in a standard format</li>
+          <li>A final team project: propose, build, and demonstrate a working mechatronic system on a budget of about $100</li>
+          <li>Taught to more than 100 students in each section</li>
+          <li>Being redesigned for inclusive teaching through the WashU CEILE faculty learning community (2026 to 2027)</li>
+          <li>The team project is the subject of my ASEE 2027 paper (abstract accepted)</li>
+        </ul></details>
+      </div>
+
+      <div class="tc-course" data-inst="washu" data-level="ug">
+        <div class="tc-course-top"><span class="tc-code">MEMS 4301</span><span class="tc-level">Undergraduate</span></div>
+        <div class="tc-title">Modeling, Simulation and Control</div>
+        <div class="tc-inst">Washington University in St. Louis</div>
+        <p class="tc-desc">Modeling of dynamic systems, simulation techniques, and the design of feedback and multi-loop control systems.</p>
+        <div class="tc-tools"><span class="cv-chip">System modeling</span><span class="cv-chip">Simulation</span><span class="cv-chip">Control design</span></div>
+        <details><summary>What students do</summary><ul>
+          <li>Build mathematical models of mechanical and electrical systems</li>
+          <li>Simulate system response and study stability and performance</li>
+          <li>Design single-loop and multi-loop controllers</li>
+        </ul></details>
+      </div>
+
+      <div class="tc-course" data-inst="washu" data-level="grad">
+        <div class="tc-course-top"><span class="tc-code">MEMS 5206</span><span class="tc-level">Graduate</span></div>
+        <div class="tc-title">Modern Robotics: Mechanics, Planning and Control</div>
+        <div class="tc-inst">Washington University in St. Louis</div>
+        <p class="tc-desc">The mathematics of robot motion, from rigid-body motion and kinematics to dynamics, motion planning, and control. Based on Lynch and Park, <i>Modern Robotics</i>.</p>
+        <div class="tc-tools"><span class="cv-chip">CoppeliaSim</span><span class="cv-chip">ROS</span><span class="cv-chip">myAGV</span><span class="cv-chip">MechArm 270</span></div>
+        <details><summary>What students do</summary><ul>
+          <li>Configuration space, rigid-body rotations and transforms, forward and inverse kinematics</li>
+          <li>Robot dynamics with Lagrange-Euler and Newton-Euler methods</li>
+          <li>Trajectory generation and motion and path planning, including potential fields</li>
+          <li>Hands-on labs with a mobile robot and robot arm: teleoperation, SLAM mapping, navigation, and path planning</li>
+        </ul></details>
+      </div>
+
+      <div class="tc-course" data-inst="washu" data-level="grad">
+        <div class="tc-course-top"><span class="tc-code">MEMS 5207</span><span class="tc-level">Graduate</span></div>
+        <div class="tc-title">ROS2 Based Robot Design</div>
+        <div class="tc-inst">Washington University in St. Louis</div>
+        <p class="tc-desc">A project-based course on designing, simulating, and programming robots with ROS2, covering perception, SLAM, and autonomous navigation.</p>
+        <div class="tc-tools"><span class="cv-chip">ROS2</span><span class="cv-chip">Gazebo</span><span class="cv-chip">RViz</span><span class="cv-chip">Python</span><span class="cv-chip">myAGV</span><span class="cv-chip">MechArm 270</span></div>
+        <details><summary>What students do</summary><ul>
+          <li>Visualize and simulate a mobile robot with an arm in RViz and Gazebo</li>
+          <li>Map a room with SLAM and run single-point and multi-point navigation on a real robot</li>
+          <li>Camera calibration, image processing, and ArUco marker detection</li>
+          <li>Pick and place with a robot arm and suction gripper</li>
+          <li>Final project: design and simulate their own ROS2 robot with a sensor, a custom Python node, and a launch file</li>
+        </ul></details>
+      </div>
+
+      <div class="tc-course" data-inst="iba" data-level="ug">
+        <div class="tc-course-top"><span class="tc-code">TEL-413</span><span class="tc-level">Undergraduate</span></div>
+        <div class="tc-title">Robotics</div>
+        <div class="tc-inst">Sukkur IBA University, Pakistan</div>
+        <p class="tc-desc">Undergraduate robotics with ROS-based projects and scenario-based system design.</p>
+        <div class="tc-tools"><span class="cv-chip">ROS</span></div>
+      </div>
+
+      <div class="tc-course" data-inst="iba" data-level="grad">
+        <div class="tc-course-top"><span class="tc-code">EE-572</span><span class="tc-level">Graduate</span></div>
+        <div class="tc-title">Swarm Robotics and Bio-inspired Robotics</div>
+        <div class="tc-inst">Sukkur IBA University, Pakistan</div>
+        <p class="tc-desc">Collective behavior in robot swarms and the design of robots inspired by nature.</p>
+        <div class="tc-tools"><span class="cv-chip">Webots</span><span class="cv-chip">ARGoS</span><span class="cv-chip">Unity3D</span></div>
+      </div>
+
+      <div class="tc-course" data-inst="iba" data-level="grad">
+        <div class="tc-course-top"><span class="tc-code">EE-567</span><span class="tc-level">Graduate</span></div>
+        <div class="tc-title">Biomedical Robotics</div>
+        <div class="tc-inst">Sukkur IBA University, Pakistan</div>
+        <p class="tc-desc">Robotics in healthcare, including surgical systems and rehabilitation devices.</p>
+      </div>
+
+      <div class="tc-course" data-inst="iba" data-level="ug">
+        <div class="tc-course-top"><span class="tc-code">CSC-101</span><span class="tc-level">Undergraduate</span></div>
+        <div class="tc-title">Internet of Things</div>
+        <div class="tc-inst">Sukkur IBA University, Pakistan</div>
+        <p class="tc-desc">IoT system architectures with microcontrollers and cloud platforms.</p>
+        <div class="tc-tools"><span class="cv-chip">Arduino</span><span class="cv-chip">ESP32</span><span class="cv-chip">Cloud platforms</span></div>
+      </div>
+
+      <div class="tc-course" data-inst="iba" data-level="ug">
+        <div class="tc-course-top"><span class="tc-code">ESE-312</span><span class="tc-level">Undergraduate</span></div>
+        <div class="tc-title">Signals and Systems</div>
+        <div class="tc-inst">Sukkur IBA University, Pakistan</div>
+        <p class="tc-desc">Signal analysis and system modeling.</p>
+        <div class="tc-tools"><span class="cv-chip">MATLAB</span><span class="cv-chip">LabVIEW</span></div>
+      </div>
+
+      <div class="tc-course" data-inst="jeju" data-level="grad">
+        <div class="tc-course-top"><span class="tc-code"></span><span class="tc-level">Graduate</span></div>
+        <div class="tc-title">Advanced Printed Electronics</div>
+        <div class="tc-inst">Jeju National University, South Korea</div>
+        <p class="tc-desc">Printed electronic materials and the fabrication of flexible electronics.</p>
+      </div>
+
+      <div class="tc-course" data-inst="jeju" data-level="ug">
+        <div class="tc-course-top"><span class="tc-code"></span><span class="tc-level">Undergraduate</span></div>
+        <div class="tc-title">Mechatronics I and II</div>
+        <div class="tc-inst">Jeju National University, South Korea</div>
+        <p class="tc-desc">Foundations of electromechanical systems, sensors, and robotic control.</p>
+      </div>
+
+    </div>
+    <p class="tc-empty" id="tc-empty">No courses match these filters.</p>
+  </section>
+
+  <section class="cv-section" id="advising">
+    <h2><i class="fas fa-user-graduate" aria-hidden="true"></i> Advising and Mentoring</h2>
+    <div class="cv-cards">
+      <div class="cv-card"><b>Advisor, Minor in Robotics and Mechatronics</b><span>Washington University in St. Louis, 2026 to present. I help undergraduates plan their path through the minor.</span></div>
+      <div class="cv-card"><b>Coordinator, MS in Robotics</b><span>Washington University in St. Louis</span></div>
+      <div class="cv-card"><b>Independent Study Mentor</b><span>WURocketry Experimental Team: an actively controlled cold-gas thruster rocket (MEMS 4999), Spring 2027</span></div>
+    </div>
+  </section>
+
+  <section class="cv-section" id="development">
+    <h2><i class="fas fa-seedling" aria-hidden="true"></i> Teaching Development</h2>
+    <div class="cv-timeline">
+      <div class="cv-item">
+        <div class="cv-item-head"><span class="cv-item-title">CEILE Faculty Learning Community, 2026 to 2027 cohort</span><span class="cv-when">2026</span></div>
+        <div class="cv-where">WashU Center for Teaching and Learning and Office of the Provost. A year-long program on inclusive teaching, applied to redesigning MEMS 2000.</div>
+      </div>
+      <div class="cv-item">
+        <div class="cv-item-head"><span class="cv-item-title">ASEE 2027 paper: "Material Response and Mechanical Action: A Team-Based Mechatronics Project for Mechanical Engineering Students"</span><span class="cv-when">2026</span></div>
+        <div class="cv-where">Abstract accepted at the 2027 ASEE Annual Conference, Toronto</div>
+      </div>
+      <div class="cv-item">
+        <div class="cv-item-head"><span class="cv-item-title">Mentorship Workshop</span><span class="cv-when">2025</span></div>
+        <div class="cv-where">Office of the Provost, Washington University in St. Louis</div>
+      </div>
+      <div class="cv-item">
+        <div class="cv-item-head"><span class="cv-item-title">Training of Trainers Program (8 days)</span><span class="cv-when">2024</span></div>
+        <div class="cv-where">Sindh Higher Education Commission, Pakistan. Teaching methods, gamification, and faculty training.</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cv-section" id="outreach">
+    <h2><i class="fas fa-robot" aria-hidden="true"></i> Outreach</h2>
+    <div class="cv-cards">
+      <div class="cv-card"><b>STEM Robotics Workshops for K-12 Students</b><span>McKelvey School of Engineering. Students aged 7 to 17 build and control their own robots with STEM kits. Held every year.</span></div>
+      <div class="cv-card"><b>IEEE St. Louis Section Events</b><span>Organized student and member events, including the Black Box Competition.</span></div>
+    </div>
+  </section>
+
+  <section class="cv-section" id="interests">
+    <h2><i class="fas fa-star" aria-hidden="true"></i> Teaching Interests</h2>
+    <div class="cv-chips">
+      <span class="cv-chip">Robotics</span><span class="cv-chip">Soft Robotics</span><span class="cv-chip">Bio-inspired Robotics</span>
+      <span class="cv-chip">Mechatronics</span><span class="cv-chip">Control Systems</span><span class="cv-chip">Embedded Systems</span>
+      <span class="cv-chip">Flexible Electronics</span><span class="cv-chip">ROS2</span>
+    </div>
+  </section>
+
+</div>
+
+<script>
+(function () {
+  var inst = "all", level = "all";
+  var cards = Array.prototype.slice.call(document.querySelectorAll(".tc-course"));
+  var empty = document.getElementById("tc-empty");
+  function render() {
+    var shown = 0;
+    cards.forEach(function (c) {
+      var ok = (inst === "all" || c.dataset.inst === inst) && (level === "all" || c.dataset.level === level);
+      c.classList.toggle("cv-hide", !ok); if (ok) shown++;
+    });
+    empty.style.display = shown ? "none" : "block";
+  }
+  function wire(id, set) {
+    var btns = Array.prototype.slice.call(document.querySelectorAll("#" + id + " .cv-btn"));
+    btns.forEach(function (b) {
+      b.addEventListener("click", function () {
+        set(b.dataset.v);
+        btns.forEach(function (x) { x.classList.toggle("is-on", x === b); });
+        render();
+      });
+    });
+  }
+  wire("tc-inst", function (v) { inst = v; });
+  wire("tc-level", function (v) { level = v; });
+  render();
+
+  var links = Array.prototype.slice.call(document.querySelectorAll(".cv-nav a"));
+  var sections = links.map(function (a) { return document.querySelector(a.getAttribute("href")); });
+  function spy() {
+    var current = 0;
+    sections.forEach(function (s, i) { if (s && s.getBoundingClientRect().top < 120) current = i; });
+    links.forEach(function (a, i) { a.classList.toggle("is-active", i === current); });
+  }
+  window.addEventListener("scroll", spy, { passive: true });
+  spy();
+})();
+</script>
