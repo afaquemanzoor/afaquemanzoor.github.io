@@ -343,3 +343,45 @@ mems2000_fall2024:
     video: /videos/projects/mems2000-fall2024/mecanum-car.mp4
     summary: "A four-wheel robot car with mecanum wheels, special wheels with angled rollers that let a vehicle move in any direction. The team programmed it in the Arduino IDE and tested it driving across an open floor."
     parts: [Arduino, Mecanum wheels, DC motors, Motor drivers]
+
+# MEMS 5207 ROS2 Based Robot Design, Summer 2026 final projects (simulated robots in ROS 2 and Gazebo).
+mems5207_summer2026:
+  - title: Autonomous Inspection Rover
+    theme: mobile
+    platform: ROS 2
+    team: [Abylay Aitkazy]
+    image: /images/projects/mems5207-summer2026/inspection-rover.jpg
+    thumb: /images/thumbs/projects/mems5207-summer2026/inspection-rover.jpg
+    video: /videos/projects/mems5207-summer2026/inspection-rover.mp4
+    summary: "A differential-drive rover with a sensor mast, camera head, and 2D lidar that drives itself to an inspection station. Its Python node uses odometry to head for the goal and splits the lidar scan into sectors to spot obstacles. A small state machine (go to goal, turn, bypass) lets it steer around construction cones, barrels, and boxes in a walled Gazebo course."
+    parts: [ROS 2, Gazebo, Lidar, Odometry, State machine, Python node]
+
+  - title: Pick-and-Place Robotic Arm
+    theme: arms
+    platform: ROS 2
+    team: [Sam Aremu, TK Muro]
+    image: /images/projects/mems5207-summer2026/robotic-arm.jpg
+    thumb: /images/thumbs/projects/mems5207-summer2026/robotic-arm.jpg
+    video: /videos/projects/mems5207-summer2026/robotic-arm.mp4
+    summary: "An eight-link arm with a turntable, shoulder, elbow, a sliding joint, a wrist, and a two-finger gripper. It picks up two objects, carries each to its color-coded drop zone, and returns home, using closed-form inverse kinematics the team derived by hand with the law of cosines. A camera on the gripper streams live images. The design evolved from a Cartesian gantry, to a SCARA-style arm, to the final vertical multi-link arm."
+    parts: [ROS 2, Gazebo, Inverse kinematics, Gripper camera, Control GUI]
+
+  - title: Ball-Seeking Mobile Manipulator
+    theme: mobile
+    platform: ROS 2
+    team: [Nick Jarmusz]
+    image: /images/projects/mems5207-summer2026/mobile-manipulator.jpg
+    thumb: /images/thumbs/projects/mems5207-summer2026/mobile-manipulator.jpg
+    video: /videos/projects/mems5207-summer2026/mobile-manipulator.mp4
+    summary: "A mobile robot with a camera and a two-joint arm. It drives forward while its camera looks for a ball using OpenCV circle detection (the Hough transform). Once the ball looks large enough in the image, it uses odometry to close the last 0.85 meters precisely. The arm then rotates, lowers to ball height, and sweeps through 180 degrees. A desktop app with Start and Stop buttons controls the robot through a ROS 2 service and shows the live camera view."
+    parts: [ROS 2, Gazebo, OpenCV circle detection, Odometry, ROS 2 service, Tkinter GUI]
+
+  - title: Drone Swarm for Pipeline Inspection
+    theme: aerial
+    platform: ROS 2
+    team: [Shubham Natraj]
+    image: /images/projects/mems5207-summer2026/drone-swarm.jpg
+    thumb: /images/thumbs/projects/mems5207-summer2026/drone-swarm.jpg
+    video: /videos/projects/mems5207-summer2026/drone-swarm.mp4
+    summary: "Three quadrotors that share their positions over ROS 2 topics and avoid each other with ORCA (Optimal Reciprocal Collision Avoidance), implemented from scratch with no central coordinator. A downward rangefinder lets a drone follow the terrain over a ridge, and in the final demo each drone inspects its own pipeline, pausing at every junction to take a photo while the swarm safely crosses paths at the center."
+    parts: [ROS 2 Jazzy, Gazebo Harmonic, Multi-robot, ORCA collision avoidance, Rangefinder, Camera]

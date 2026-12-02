@@ -171,6 +171,7 @@ author_profile: true
           <li>Camera calibration, image processing, and ArUco marker detection</li>
           <li>Pick and place with a robot arm and suction gripper</li>
           <li>Final project: design and simulate their own ROS2 robot with a sensor, a custom Python node, and a launch file</li>
+          <li><a href="{{ base_path }}/teaching/student-projects/mems-5207-summer-2026/">See the Summer 2026 student robots &rarr;</a></li>
         </ul></details>
       </div>
 
@@ -233,7 +234,7 @@ author_profile: true
 
   <section class="cv-section" id="projects">
     <h2><i class="fas fa-tools" aria-hidden="true"></i> Student Projects</h2>
-    <p class="tc-text" style="margin-top:0;">Teams in MEMS 2000 design and build their own working mechatronic systems on a budget of about $100. Recent projects include a radar, an FM radio, an Arduino guitar, a plant-carrying robot, a smart laundry monitor, and a voice-controlled car.</p>
+    <p class="tc-text" style="margin-top:0;">Teams in MEMS 2000 design and build their own working mechatronic systems on a budget of about $100, with recent projects including a radar, an FM radio, an Arduino guitar, a plant-carrying robot, and a voice-controlled car. Graduate students in MEMS 5207 design and simulate complete robots in ROS 2, from a self-driving inspection rover to a drone swarm.</p>
     {% assign s26 = site.data.student_projects.mems2000_spring2026 %}{% assign f25 = site.data.student_projects.mems2000_fall2025 %}
     <a class="tc-strip" href="{{ base_path }}/teaching/student-projects/">
       {% for p in s26 limit: 2 offset: 1 %}<span class="tc-strip-item"><img src="{{ base_path }}{{ p.thumb }}" alt="{{ p.title }}" loading="lazy" style="object-position: {{ p.focus | default: 'center' }};"><em>{{ p.title }}</em></span>{% endfor %}
@@ -241,7 +242,7 @@ author_profile: true
     </a>
     <p style="margin-top: 12px; display: flex; flex-wrap: wrap; gap: 8px;">
       {% for sem in site.data.project_semesters %}
-      <a class="cv-btn" {% if forloop.first %}style="background: var(--cv-accent); color: var(--global-bg-color, #fff) !important;"{% endif %} href="{{ base_path }}{{ sem.url }}"><i class="fas fa-th-large" aria-hidden="true"></i> {{ sem.label }}: {{ site.data.student_projects[sem.key] | size }} projects</a>
+      <a class="cv-btn" {% if forloop.first %}style="background: var(--cv-accent); color: var(--global-bg-color, #fff) !important;"{% endif %} href="{{ base_path }}{{ sem.url }}"><i class="fas fa-th-large" aria-hidden="true"></i> {{ sem.course | default: "MEMS 2000" }}, {{ sem.label }}: {{ site.data.student_projects[sem.key] | size }} projects</a>
       {% endfor %}
     </p>
   </section>

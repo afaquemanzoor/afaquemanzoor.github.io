@@ -1,15 +1,18 @@
 {% comment %}
   Student project showcase for one semester.
-  Usage: {% include project-showcase.html key="mems2000_fall2025" semester="Fall 2025" %}
-  Projects come from _data/student_projects.yml, semester tabs from _data/project_semesters.yml.
+  Usage: {% include project-showcase.html key="mems2000_fall2025" semester="Fall 2025" course="MEMS 2000" %}
+  Projects come from _data/student_projects.yml, semester tabs from _data/project_semesters.yml,
+  and course text and filter themes from _data/project_courses.yml.
 {% endcomment %}
 
 
 {% assign projects = site.data.student_projects[include.key] %}
 {% assign n_clips = 0 %}{% for p in projects %}{% if p.video %}{% assign n_clips = n_clips | plus: 1 %}{% endif %}{% endfor %}
-{% assign n_students = 0 %}{% for p in projects %}{% assign n_students = n_students | plus: p.team.size %}{% endfor %}
-{% assign n_boards = projects | map: "platform" | uniq | size %}
-{% assign themes = "games|Games and music;smart|Smart home and everyday life;robots|Robots, vehicles and sensing" | split: ";" %}
+{% assign course_key = include.course | default: "MEMS 2000" %}
+{% assign course = site.data.project_courses[course_key] %}
+{% assign n_students = 0 %}{% assign n_teamed = 0 %}{% for p in projects %}{% if p.team %}{% assign n_students = n_students | plus: p.team.size %}{% assign n_teamed = n_teamed | plus: 1 %}{% endif %}{% endfor %}
+{% assign n_boards = 0 %}{% assign boards = "" %}{% for p in projects %}{% if p.platform %}{% unless boards contains p.platform %}{% assign boards = boards | append: p.platform | append: ";" %}{% assign n_boards = n_boards | plus: 1 %}{% endunless %}{% endif %}{% endfor %}
+{% assign themes = course.themes | split: ";" %}
 
 <style>
   .archive > .page__title { display: none; }
@@ -21,7 +24,9 @@
   .sp-tabs { display: flex; gap: 0; margin: 12px 0 16px; border-bottom: 2px solid var(--cv-line); }
   .sp-tabs a { padding: 10px 18px; font-weight: 700; font-size: 0.95rem; text-decoration: none !important; color: var(--cv-muted) !important;
                border-bottom: 3px solid transparent; margin-bottom: -2px; }
+  .sp-tabs { flex-wrap: wrap; }
   .sp-tabs a small { font-weight: 400; font-size: 0.75rem; margin-left: 4px; }
+  .sp-tab-course { display: block; font-size: 0.66rem; letter-spacing: 0.08em; text-transform: uppercase; font-weight: 700; opacity: 0.75; }
   .sp-tabs a.is-on { color: var(--cv-accent) !important; border-bottom-color: var(--cv-accent); }
   .sp-tabs a:hover { color: var(--cv-accent) !important; }
   .sp-filters .cv-btn small { opacity: 0.7; margin-left: 3px; }
@@ -62,25 +67,22 @@
 
   <nav class="sp-tabs" aria-label="Semesters">
     {% for sem in site.data.project_semesters %}
-    <a href="{{ base_path }}{{ sem.url }}" class="{% if sem.key == include.key %}is-on{% endif %}">{{ sem.label }} <small>{{ site.data.student_projects[sem.key] | size }} projects</small></a>
+    <a href="{{ base_path }}{{ sem.url }}" class="{% if sem.key == include.key %}is-on{% endif %}"><span class="sp-tab-course">{{ sem.course | default: "MEMS 2000" }}</span>{{ sem.label }} <small>{{ site.data.student_projects[sem.key] | size }} projects</small></a>
     {% endfor %}
   </nav>
 
   <section class="sp-hero">
-    <div class="sp-kicker">MEMS 2000 &middot; {{ include.semester }}</div>
+    <div class="sp-kicker">{{ course_key }} &middot; {{ include.semester }}</div>
     <h1>Student Project Showcase</h1>
-    <p>In the final project of <b>MEMS 2000: Introduction to Electrical and Electronic Circuits for Mechanical Engineers</b>, student teams design, build, and demonstrate a working mechatronic system on a budget of about $100. They choose the idea, select sensors and actuators, write the microcontroller code, build the enclosure, and present a working device. Here are the {{ include.semester }} projects.</p>
+    <p><b>{{ course.name }}.</b> {{ course.intro }} Here are the {{ include.semester }} projects.</p>
   </section>
 
   <div class="cv-stats">
-    <div class="cv-stat"><b>{{ projects | size }}</b><span>Team projects</span></div>
-    {% if n_clips > 0 %}
-    <div class="cv-stat"><b>{{ n_clips }}</b><span>Short project videos</span></div>
-    {% else %}
-    <div class="cv-stat"><b>{{ n_students }}</b><span>Students</span></div>
-    <div class="cv-stat"><b>{{ n_boards }}</b><span>Types of microcontroller boards</span></div>
-    {% endif %}
-    <div class="cv-stat"><b>$100</b><span>Approximate budget per team</span></div>
+    <div class="cv-stat"><b>{{ projects | size }}</b><span>{% if course_key == "MEMS 2000" %}Team projects{% else %}Projects{% endif %}</span></div>
+    {% if n_teamed == projects.size %}<div class="cv-stat"><b>{{ n_students }}</b><span>Students</span></div>{% endif %}
+    {% if n_clips > 0 %}<div class="cv-stat"><b>{{ n_clips }}</b><span>Short project videos</span></div>{% endif %}
+    {% if n_boards > 1 and n_clips == 0 %}<div class="cv-stat"><b>{{ n_boards }}</b><span>Types of microcontroller boards</span></div>{% endif %}
+    {% if course.budget %}<div class="cv-stat"><b>{{ course.budget }}</b><span>Approximate budget per team</span></div>{% endif %}
   </div>
 
   <div class="sp-filters" id="sp-filters">
@@ -112,7 +114,7 @@
   </div>
 
   <div class="sp-note">
-    <b>About the course.</b> MEMS 2000 is a gateway course for mechanical engineering students at Washington University in St. Louis. Students move from circuit basics and lab instruments to sensors and microcontrollers, and the final team project brings it all together. The project is also the subject of my ASEE 2027 conference paper, <i>"Material Response and Mechanical Action: A Team-Based Mechatronics Project for Mechanical Engineering Students."</i>
+    <b>About the course.</b> {{ course.note }}
     <br><a href="{{ base_path }}/teaching/">More about my teaching &rarr;</a>
   </div>
 

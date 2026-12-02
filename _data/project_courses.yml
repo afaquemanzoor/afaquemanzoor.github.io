@@ -1,0 +1,14 @@
+# Course information for the student project pages.
+# themes: filter buttons shown on that course's pages, as key|Label separated by ;
+"MEMS 2000":
+  name: "MEMS 2000: Introduction to Electrical and Electronic Circuits for Mechanical Engineers"
+  intro: "In the final project, student teams design, build, and demonstrate a working mechatronic system on a budget of about $100. They choose the idea, select sensors and actuators, write the microcontroller code, build the enclosure, and present a working device."
+  budget: "$100"
+  themes: "games|Games and music;smart|Smart home and everyday life;robots|Robots, vehicles and sensing"
+  note: "MEMS 2000 is a gateway course for mechanical engineering students at Washington University in St. Louis. Students move from circuit basics and lab instruments to sensors and microcontrollers, and the final team project brings it all together. The project is also the subject of my ASEE 2027 conference paper, <i>\"Material Response and Mechanical Action: A Team-Based Mechatronics Project for Mechanical Engineering Students.\"</i>"
+
+"MEMS 5207":
+  name: "MEMS 5207: ROS2 Based Robot Design"
+  intro: "In the final project, students work alone or in teams of up to three to design and simulate their own robot in ROS 2. Each robot is modeled in URDF, simulated in Gazebo, visualized in RViz, and must carry at least one sensor and run a custom Python node that makes it complete a task."
+  themes: "mobile|Mobile robots;arms|Robot arms;aerial|Aerial robots"
+  note: "MEMS 5207 is a graduate course on designing robots with ROS 2. Students learn robot modeling, simulation in Gazebo, sensors, and ROS 2 programming, and work hands-on with real mobile robots and robot arms during the semester. The final project lets each student or team build a complete simulated robot of their own design."
