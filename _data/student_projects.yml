@@ -1,0 +1,72 @@
+# MEMS 2000 student final projects. Each project needs: title, theme, platform, team (list),
+# image (full size), thumb (small copy), focus (which part of the photo to keep in the card), summary, parts (list).
+mems2000_spring2026:
+  - title: Electronic Piano Keyboard
+    theme: games
+    platform: Arduino Uno
+    team: [Thomas Wang, Andrew Marquez, Sylvain Wang, Siyuan Bi]
+    image: /images/projects/mems2000-spring2026/piano-keyboard.jpg
+    thumb: /images/thumbs/projects/mems2000-spring2026/piano-keyboard.jpg
+    focus: center 30%
+    summary: "A one-octave keyboard with 13 keys (8 white and 5 black) made from limit switches in a wooden case. The Arduino reads the keys as a matrix, so 13 keys need only a few input pins, and plays each note through buzzers tuned to the right frequencies."
+    parts: [Arduino Uno, Key matrix, Limit switches, Buzzers, Woodworking]
+
+  - title: Automatic Light Switch
+    theme: smart
+    platform: ESP32
+    team: [Jessica Erwin, Drew Smersfelt, Thanuwat Kraiwan]
+    image: /images/projects/mems2000-spring2026/automatic-light-switch.jpg
+    thumb: /images/thumbs/projects/mems2000-spring2026/automatic-light-switch.jpg
+    focus: center 45%
+    summary: "Built to stop the lights from being left on overnight in the WashU rocketry team's room. An infrared motion sensor and a microphone check whether anyone is there. After a long quiet period, a servo motor flips the wall switch off. Everything fits in a 3D-printed housing mounted over the switch."
+    parts: [ESP32, IR motion sensor, Microphone, Servo motor, 3D printing]
+
+  - title: Remote Controlled Car
+    theme: vehicles
+    platform: ESP32
+    team: [Beau Bureau-Mitchell, Owen Gao, Avi Mahajan, Joseph Dorsey]
+    image: /images/projects/mems2000-spring2026/rc-car.jpg
+    thumb: /images/thumbs/projects/mems2000-spring2026/rc-car.jpg
+    focus: center 40%
+    summary: "A 3D-printed car driven with an Xbox game controller over Bluetooth. The ESP32 reads the controller and drives two DC motors through motor drivers, with tank-style steering forward and in reverse. All the wiring is packed inside the body."
+    parts: [ESP32, Bluetooth, Motor drivers, DC motors, 3D printing]
+
+  - title: Simon Says Memory Game
+    theme: games
+    platform: Arduino Uno
+    team: [Anja Rauscher, Eleanor Palmer, Miles LaTourrette-Ghez, Jaelin Hensley, Baxter Harrington]
+    image: /images/projects/mems2000-spring2026/simon-says.jpg
+    thumb: /images/thumbs/projects/mems2000-spring2026/simon-says.jpg
+    focus: center 50%
+    summary: "A memory game with five light-up arcade buttons in a handmade wooden box. The Arduino flashes a random pattern that grows by one step every round, and the player repeats it. Transistors let the 5 V Arduino switch the 24 V button lights safely."
+    parts: [Arduino Uno, Transistors, 24 V light-up buttons, Woodworking]
+
+  - title: Basketball Shot Tracker
+    theme: games
+    platform: Arduino Uno
+    team: [Jordan Rodino, Sarah Guild, Zacharya Abraham]
+    image: /images/projects/mems2000-spring2026/basketball-tracker.jpg
+    thumb: /images/thumbs/projects/mems2000-spring2026/basketball-tracker.jpg
+    focus: center 50%
+    summary: "A mini basketball hoop that keeps score by itself. An ultrasonic sensor at the rim detects every made shot, and an LCD screen shows the number of baskets and a 60-second countdown, started with a push button."
+    parts: [Arduino Uno, Ultrasonic sensor, LCD display, Custom mounts]
+
+  - title: Password Safe
+    theme: smart
+    platform: Arduino Uno
+    team: [Curtis Schnieders, Jeslyn Gao, Victoria Wiecko]
+    image: /images/projects/mems2000-spring2026/password-safe.jpg
+    thumb: /images/thumbs/projects/mems2000-spring2026/password-safe.jpg
+    focus: center 55%
+    summary: "A 3D-printed safe that opens only when the correct button sequence is entered. The Arduino reads six buttons, gives feedback with LEDs and a buzzer, and moves a servo latch. A separate power module keeps the servo from overloading the Arduino."
+    parts: [Arduino Uno, Servo latch, Buttons and LEDs, Buzzer, 3D printing]
+
+  - title: Smart Dorm Laundry Monitor
+    theme: smart
+    platform: ESP32
+    team: [Jackson DiBease, Jasmin Wu, Zhanqi Su, Emily Rodriguez]
+    image: /images/projects/mems2000-spring2026/smart-laundry.jpg
+    thumb: /images/thumbs/projects/mems2000-spring2026/smart-laundry.jpg
+    focus: center 50%
+    summary: "A low-cost add-on for dorm washing machines. Vibration and current sensors detect when the machine is running, a peristaltic pump adds detergent automatically, and a color sensor helps sort clothing. Status appears on an OLED screen and on a phone over WiFi."
+    parts: [ESP32, WiFi, Vibration and current sensors, Peristaltic pump, OLED display]
