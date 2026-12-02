@@ -69,8 +69,6 @@ Dr. Manzoor’s lifelong mission is to equip students with robotics, sensors, an
 
 Recognizing that students possess various learning styles and preferences, Dr. Manzoor incorporates diverse assessment methods, including reading assignments, mini-quizzes, problem sets, and open-ended projects addressing complex engineering problems. Furthermore, he maintains an active learning mindset by regularly updating his curriculum with the latest research and industrial trends. Dr. Manzoor proactively reflects on his performance through student feedback and implements modern pedagogical techniques, such as **flipped classrooms**, to enhance the educational experience.
 
--
-
 ---
 
 <div class="timeline-container">
@@ -85,13 +83,13 @@ Recognizing that students possess various learning styles and preferences, Dr. M
     </div>
 
     <div class="course-card">
-      <span class="course-code">MEMS 2507 – ROS2 Based Robot Design</span>
+      <span class="course-code">MEMS 5207 – ROS2 Based Robot Design</span>
       <div class="course-desc">Project-based course focused on perception, control, SLAM, and autonomous navigation. Tools: <b>ROS2, Gazebo, RViz</b>.</div>
     </div>
 
     <div class="course-card">
-      <span class="course-code">MEMS 2000 – Mechatronics</span>
-      <div class="course-desc">Integration of sensors, actuators, and embedded systems for hardware/software synergy.</div>
+      <span class="course-code">MEMS 2000 – Introduction to Electrical and Electronic Circuits for Mechanical Engineers</span>
+      <div class="course-desc">Circuit fundamentals, lab instrumentation, sensors, and microcontrollers, ending in a team-based mechatronics project. Tools: <b>Arduino</b>.</div>
     </div>
 
     <div class="course-card">
