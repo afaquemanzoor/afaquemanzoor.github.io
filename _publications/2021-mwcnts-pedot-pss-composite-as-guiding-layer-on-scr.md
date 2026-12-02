@@ -3,7 +3,10 @@ title: "MWCNTs/PEDOT: PSS composite as guiding layer on screen-printed carbon el
 collection: publications
 permalink: /publication/2021-mwcnts-pedot-pss-composite-as-guiding-layer-on-scr
 date: 2021-01-01
-venue: "Journal of the Electrochemical Society"
+topic: "biomedical"
+pubtype: "journal"
+thumb: "/images/papers/web/2021-mwcnts-pedot-pss-composite-as-guiding-layer-on-scr.jpg"
+venue: "Journal of The Electrochemical Society"
 authors: "Muhsin Ali, Muhammad Asad Ullah Khalid, Young Su Kim, Afaque Manzoor Soomro, Saddam Hussain, Yang Hoi Doh, Kyung Hyung Choi"
 paperurl: "https://iopscience.iop.org/article/10.1149/1945-7111/abeaee"
 teaser: "/images/papers/2021-mwcnts-pedot-pss-composite-as-guiding-layer-on-scr.png"

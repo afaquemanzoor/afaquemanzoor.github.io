@@ -3,6 +3,9 @@ title: "A highly efficient surface modified separator fabricated with atmospheri
 collection: publications
 permalink: /publication/2020-a-highly-efficient-surface-modified-separator-fabr
 date: 2020-01-01
+topic: "energy"
+pubtype: "journal"
+thumb: "/images/papers/web/2020-a-highly-efficient-surface-modified-separator-fabr.jpg"
 venue: "International Journal of Energy Research"
 authors: "Jae-Wook Lee, Afaque Manzoor Soomro, Muhammad Waqas, Muhammad AU Khalid, Kyung H Choi"
 paperurl: "https://onlinelibrary.wiley.com/doi/10.1002/er.5371"

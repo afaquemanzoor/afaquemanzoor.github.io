@@ -3,6 +3,9 @@ title: "Highly sensitive mechano-optical strain sensors based on 2D materials fo
 collection: publications
 permalink: /publication/2022-highly-sensitive-mechano-optical-strain-sensors-ba
 date: 2022-01-01
+topic: "sensors"
+pubtype: "journal"
+thumb: "/images/papers/web/2022-highly-sensitive-mechano-optical-strain-sensors-ba.jpg"
 venue: "Journal of Materials Chemistry C"
 authors: "Haris Khan, Afaque Manzoor Soomro, Abdul Samad, Muhammad Waqas, Hina Ashraf, Saeed Ahmed Khan, Kyung Hyun Choi"
 paperurl: "https://pubs.rsc.org/en/content/articlelanding/2022/tc/d1tc03519c"

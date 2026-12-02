@@ -3,6 +3,9 @@ title: "Multifunctional Cathodic Interlayer with Polysulfide Immobilization Mech
 collection: publications
 permalink: /publication/2020-multifunctional-cathodic-interlayer-with-polysulfi
 date: 2020-01-01
+topic: "energy"
+pubtype: "journal"
+thumb: "/images/papers/web/2020-multifunctional-cathodic-interlayer-with-polysulfi.jpg"
 venue: "ChemistrySelect"
 authors: "Muhammad Waqas, Afaque Manzoor Soomro, Shamshad Ali, Suresh Kumar, Sattar Chan, Kashif Hussain, Fida Hussain Memon, Shoaib Ahmed Shaikh"
 paperurl: "https://chemistry-europe.onlinelibrary.wiley.com/doi/abs/10.1002/slct.202003381"

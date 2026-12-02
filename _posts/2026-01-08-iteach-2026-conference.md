@@ -1,7 +1,6 @@
 ---
 title: "Participated in iTeach 2026"
 date: 2026-01-08
-layout: post
 categories: [talks]
 image: /images/talks/iteach-2026.jpg
 excerpt: "Joined about 220 WashU faculty at iTeach, the university's biennial conference on teaching and learning."

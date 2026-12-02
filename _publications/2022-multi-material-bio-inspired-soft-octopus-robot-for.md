@@ -3,6 +3,9 @@ title: "Multi-material bio-inspired soft octopus robot for underwater synchronou
 collection: publications
 permalink: /publication/2022-multi-material-bio-inspired-soft-octopus-robot-for
 date: 2022-01-01
+topic: "robotics"
+pubtype: "journal"
+thumb: "/images/papers/web/2022-multi-material-bio-inspired-soft-octopus-robot-for.jpg"
 venue: "Journal of Bionic Engineering"
 authors: "Faheem Ahmed, Muhammad Waqas, Bushra Shaikh, Umair Khan, Afaque Manzoor Soomro, Suresh Kumar, Hina Ashraf, Fida Hussain Memon, Kyung Hyun Choi"
 paperurl: "https://link.springer.com/article/10.1007/s42235-022-00208-x"

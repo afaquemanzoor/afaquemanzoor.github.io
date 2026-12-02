@@ -3,6 +3,9 @@ title: "Design and Fabrication of Nanofibrous membrane and Microelectrodes for h
 collection: publications
 permalink: /publication/2023-design-and-fabrication-of-nanofibrous-membrane-and
 date: 2023-01-01
+topic: "sensors"
+pubtype: "conference"
+thumb: "/images/papers/web/2023-design-and-fabrication-of-nanofibrous-membrane-and.jpg"
 venue: "2023 International Conference on Microelectronics (ICM)"
 authors: "Afaque Manzoor Soomro, Faheem Ahmed, Muhammad Waqas"
 paperurl: "https://ieeexplore.ieee.org/document/10378918"

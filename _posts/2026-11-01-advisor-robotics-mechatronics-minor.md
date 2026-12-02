@@ -1,8 +1,8 @@
 ---
 title: "Advisor for the Minor in Robotics and Mechatronics"
 date: 2026-11-01
-layout: post
 categories: [talks]
+image: /images/teaching/mems-design-expo.jpg
 excerpt: "Now serving as the advisor for the Minor in Robotics and Mechatronics at WashU."
 ---
 

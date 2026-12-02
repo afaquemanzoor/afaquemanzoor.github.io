@@ -1,7 +1,6 @@
 ---
 title: "Joined Washington University in St. Louis"
 date: 2024-09-01
-layout: post
 categories: [talks]
 image: /images/talks/joinedWashU.jpg
 excerpt: "Started a new position as Senior Lecturer at Washington University in St. Louis."

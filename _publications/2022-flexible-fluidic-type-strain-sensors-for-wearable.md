@@ -3,6 +3,9 @@ title: "Flexible fluidic-type strain sensors for wearable and robotic applicatio
 collection: publications
 permalink: /publication/2022-flexible-fluidic-type-strain-sensors-for-wearable
 date: 2022-01-01
+topic: "sensors"
+pubtype: "review"
+thumb: "/images/papers/web/2022-flexible-fluidic-type-strain-sensors-for-wearable.jpg"
 venue: "Electronics"
 authors: "Afaque Manzoor Soomro, Bushra Jawed, Jahangeer Badar Soomro, Jamshed Ahmed Ansari, Faheem Ahmed, Muhammad Waqas, Hina Ashraf, Suhail Almani"
 paperurl: "https://www.mdpi.com/2079-9292/11/18/2903"

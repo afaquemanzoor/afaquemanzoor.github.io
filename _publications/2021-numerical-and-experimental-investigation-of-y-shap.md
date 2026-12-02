@@ -3,6 +3,9 @@ title: "Numerical and experimental investigation of Y-shaped micromixers with mi
 collection: publications
 permalink: /publication/2021-numerical-and-experimental-investigation-of-y-shap
 date: 2021-01-01
+topic: "energy"
+pubtype: "journal"
+thumb: "/images/papers/web/2021-numerical-and-experimental-investigation-of-y-shap.jpg"
 venue: "Microsystem Technologies"
 authors: "Imran Shah, Shahid Aziz, Afaque Manzoor Soomro, Kyunghwan Kim, Soo Wan Kim, Kyung Hyun Choi"
 paperurl: "https://link.springer.com/article/10.1007/s00542-020-05036-9"

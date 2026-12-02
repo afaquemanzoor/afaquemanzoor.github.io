@@ -3,6 +3,9 @@ title: "A highly sensitive biodegradable pressure sensor based on nanofibrous di
 collection: publications
 permalink: /publication/2019-a-highly-sensitive-biodegradable-pressure-sensor-b
 date: 2019-01-01
+topic: "sensors"
+pubtype: "journal"
+thumb: "/images/papers/web/2019-a-highly-sensitive-biodegradable-pressure-sensor-b.jpg"
 venue: "Sensors and Actuators A: Physical"
 authors: "Muhammad Asad Ullah Khalid, Muhsin Ali, Afaque Manzoor Soomro, Soo Wan Kim, Hyun Bum Kim, Byung-Gul Lee, Kyung Hyun Choi"
 paperurl: "https://www.sciencedirect.com/science/article/abs/pii/S0924424719303905"

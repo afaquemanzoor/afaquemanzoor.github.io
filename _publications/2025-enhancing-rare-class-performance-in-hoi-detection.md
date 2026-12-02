@@ -3,6 +3,9 @@ title: "Enhancing Rare Class Performance in HOI Detection with Re-Splitting and 
 collection: publications
 permalink: /publication/2025-enhancing-rare-class-performance-in-hoi-detection
 date: 2025-01-01
+topic: "ai"
+pubtype: "journal"
+thumb: "/images/papers/web/2025-enhancing-rare-class-performance-in-hoi-detection.jpg"
 venue: "Information"
 authors: "Gyubin Park, Afaque Manzoor Soomro"
 paperurl: "https://www.mdpi.com/2078-2489/16/6/474"

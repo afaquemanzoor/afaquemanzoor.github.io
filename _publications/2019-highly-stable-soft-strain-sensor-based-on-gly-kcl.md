@@ -3,6 +3,9 @@ title: "Highly stable soft strain sensor based on Gly-KCl filled sinusoidal flui
 collection: publications
 permalink: /publication/2019-highly-stable-soft-strain-sensor-based-on-gly-kcl
 date: 2019-01-01
+topic: "sensors"
+pubtype: "journal"
+thumb: "/images/papers/web/2019-highly-stable-soft-strain-sensor-based-on-gly-kcl.jpg"
 venue: "Smart Materials and Structures"
 authors: "Afaque Manzoor Soomro, Muhammad Asad Ullah Khalid, Imran Shah, Kyung Hyun Choi"
 paperurl: "https://iopscience.iop.org/article/10.1088/1361-665X/ab4869"

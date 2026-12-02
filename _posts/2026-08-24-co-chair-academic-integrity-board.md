@@ -1,7 +1,6 @@
 ---
 title: "Co-chair of the WashU Academic Integrity Board"
 date: 2026-08-24
-layout: post
 categories: [talks]
 excerpt: "Now serving as co-chair of the Academic Integrity Board at Washington University in St. Louis."
 ---

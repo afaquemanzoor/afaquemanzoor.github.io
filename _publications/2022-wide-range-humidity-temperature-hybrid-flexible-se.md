@@ -3,6 +3,9 @@ title: "Wide-Range Humidity–Temperature hybrid flexible sensor based on stront
 collection: publications
 permalink: /publication/2022-wide-range-humidity-temperature-hybrid-flexible-se
 date: 2022-01-01
+topic: "sensors"
+pubtype: "journal"
+thumb: "/images/papers/web/2022-wide-range-humidity-temperature-hybrid-flexible-se.jpg"
 venue: "Sensors"
 authors: "Adnan Ahmed, Afaque Manzoor Soomro, Darshan Kumar, Muhammad Waqas, Kashif Hussain Memon, Faheem Ahmed, Suresh Kumar, Hina Ashraf, Kyung Hyun Choi"
 paperurl: "https://www.mdpi.com/1424-8220/23/1/401"

@@ -1,0 +1,119 @@
+---
+layout: default
+---
+{% include base_path %}
+{% assign y = page.date | date: "%Y" %}
+{% case page.topic %}
+  {% when "robotics" %}{% assign tname = "Soft Robotics" %}
+  {% when "sensors" %}{% assign tname = "Flexible Sensors" %}
+  {% when "biomedical" %}{% assign tname = "Biomedical Microsystems" %}
+  {% when "energy" %}{% assign tname = "Energy Materials" %}
+  {% when "ai" %}{% assign tname = "AI and Data" %}
+{% endcase %}
+{% assign full_img = page.teaser | default: page.thumb %}
+{% capture citation %}{{ page.authors }} ({{ y }}). {{ page.title }}. {{ page.venue }}.{% endcapture %}
+
+<div id="main" role="main">
+  {% include sidebar.html %}
+  <div class="archive">
+    {% include cv-style.html %}
+    <style>
+      .pd-back { font-size: 0.85rem; display: inline-block; margin-bottom: 10px; }
+      .pd-meta { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-bottom: 8px; }
+      .pd-year { font-weight: 700; color: var(--cv-accent); }
+      .pd-tag { text-decoration: none !important; font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.04em; padding: 2px 9px; border-radius: 999px; background: var(--cv-soft); }
+      .pd-title { font-size: 1.55rem; line-height: 1.25; margin: 0 0 10px; }
+      .pd-authors { font-size: 0.95rem; margin-bottom: 4px; }
+      .pd-venue { font-style: italic; color: var(--cv-muted); margin-bottom: 16px; }
+      .pd-fig { margin: 0 0 18px; border: 1px solid var(--cv-line); border-radius: 12px; overflow: hidden; background: #fff; cursor: zoom-in; }
+      .pd-fig img { width: 100%; display: block; max-height: 520px; object-fit: contain; }
+      .pd-fig figcaption { font-size: 0.8rem; color: #555; padding: 8px 12px; background: #f7f8fa; font-family: inherit; }
+      .pd-box { border: 1px solid var(--cv-line); border-radius: 12px; padding: 16px; margin-bottom: 16px; }
+      .pd-box h2 { font-size: 1.05rem; margin: 0 0 8px; border: none; }
+      .pd-box p { font-size: 0.93rem; line-height: 1.65; margin: 0; }
+      .pd-cite { font-family: inherit; font-size: 0.88rem; line-height: 1.55; background: var(--cv-soft); border-radius: 8px; padding: 12px; margin: 0 0 10px; white-space: normal; }
+      .pd-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
+      .pd-related { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; }
+      .pd-related a { border: 1px solid var(--cv-line); border-radius: 10px; overflow: hidden; text-decoration: none !important; color: inherit !important; }
+      .pd-related img { width: 100%; aspect-ratio: 4 / 3; object-fit: contain; background: #fff; display: block; }
+      .pd-related span { display: block; padding: 8px 10px; font-size: 0.82rem; line-height: 1.35; font-weight: 600; }
+      .pd-zoom { position: fixed; inset: 0; z-index: 9999; background: rgba(0,0,0,0.88); display: none; align-items: center; justify-content: center; cursor: zoom-out; }
+      .pd-zoom.is-open { display: flex; }
+      .pd-zoom img { width: auto !important; height: auto !important; max-width: 94vw; max-height: 90vh; background: #fff; border-radius: 8px; }
+    </style>
+
+    <div class="cv">
+      <a class="pd-back" href="{{ base_path }}/publications/">&larr; All publications</a>
+      <div class="pd-meta">
+        <span class="pd-year">{{ y }}</span>
+        {% if tname %}<a class="pd-tag" href="{{ base_path }}/publications/?topic={{ page.topic }}">{{ tname }}</a>{% endif %}
+        {% if page.pubtype and page.pubtype != "journal" %}<span class="pd-tag">{{ page.pubtype }}</span>{% endif %}
+      </div>
+      <h1 class="pd-title">{{ page.title }}</h1>
+      <div class="pd-authors">{{ page.authors | replace: "Afaque Manzoor Soomro", "<strong>Afaque Manzoor Soomro</strong>" }}</div>
+      <div class="pd-venue">{{ page.venue }}, {{ y }}</div>
+
+      <div class="pd-actions">
+        {% if page.paperurl %}<a class="cv-btn" style="background: var(--cv-accent); color: var(--global-bg-color, #fff) !important;" href="{{ page.paperurl }}" target="_blank" rel="noopener"><i class="fas fa-external-link-alt" aria-hidden="true"></i> Read the paper</a>{% endif %}
+        <button class="cv-btn" type="button" id="pd-copy"><i class="fas fa-copy" aria-hidden="true"></i> Copy citation</button>
+        <a class="cv-btn" href="https://scholar.google.com/scholar?q={{ page.title | url_encode }}" target="_blank" rel="noopener"><i class="ai ai-google-scholar" aria-hidden="true"></i> Find on Google Scholar</a>
+      </div>
+
+      {% if full_img %}
+      <figure class="pd-fig" id="pd-fig">
+        <img src="{{ base_path }}{{ page.thumb | default: full_img }}" data-full="{{ base_path }}{{ full_img }}" alt="Figure from: {{ page.title | escape }}">
+        <figcaption>Figure from the paper. Click to view at full resolution.</figcaption>
+      </figure>
+      {% endif %}
+
+      {% if page.excerpt %}
+      <div class="pd-box">
+        <h2>Summary</h2>
+        <p>{{ page.excerpt | strip_html }}</p>
+      </div>
+      {% endif %}
+
+      {{ content }}
+
+      <div class="pd-box">
+        <h2>How to cite</h2>
+        <p class="pd-cite" id="pd-cite">{{ citation | strip_newlines }}</p>
+        <span class="cv-count" id="pd-copied" aria-live="polite"></span>
+      </div>
+
+      {% assign related = site.publications | where: "topic", page.topic | sort: "date" | reverse %}
+      {% if related.size > 1 %}
+      <section class="cv-section">
+        <h2><i class="fas fa-layer-group" aria-hidden="true"></i> More in {{ tname }}</h2>
+        <div class="pd-related">
+          {% assign shown = 0 %}
+          {% for r in related %}{% if r.url != page.url and shown < 3 %}{% assign shown = shown | plus: 1 %}
+          <a href="{{ base_path }}{{ r.url }}"><img src="{{ base_path }}{{ r.thumb }}" alt="" loading="lazy"><span>{{ r.title }}</span></a>
+          {% endif %}{% endfor %}
+        </div>
+      </section>
+      {% endif %}
+    </div>
+
+    <div class="pd-zoom" id="pd-zoom"><img alt=""></div>
+    <script>
+    (function () {
+      var btn = document.getElementById("pd-copy"), cite = document.getElementById("pd-cite"), msg = document.getElementById("pd-copied");
+      btn.addEventListener("click", function () {
+        var text = cite.textContent.trim();
+        function done() { msg.textContent = "Citation copied."; setTimeout(function () { msg.textContent = ""; }, 2500); }
+        if (navigator.clipboard) { navigator.clipboard.writeText(text).then(done, function () { msg.textContent = "Select the text above to copy it."; }); }
+        else { msg.textContent = "Select the text above to copy it."; }
+        cite.scrollIntoView({ behavior: "smooth", block: "center" });
+      });
+      var fig = document.getElementById("pd-fig"), zoom = document.getElementById("pd-zoom");
+      if (fig) {
+        document.body.appendChild(zoom);
+        fig.addEventListener("click", function () { var i = fig.querySelector("img"); zoom.querySelector("img").src = i.dataset.full; zoom.classList.add("is-open"); });
+        zoom.addEventListener("click", function () { zoom.classList.remove("is-open"); });
+        document.addEventListener("keydown", function (e) { if (e.key === "Escape") zoom.classList.remove("is-open"); });
+      }
+    })();
+    </script>
+  </div>
+</div>

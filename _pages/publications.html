@@ -5,22 +5,149 @@ permalink: /publications/
 author_profile: true
 ---
 
-{% if site.author.googlescholar %}
-<div class="wordwrap">
-You can also find my articles on <a href="{{site.author.googlescholar}}">my Google Scholar profile</a>.
-</div>
-{% endif %}
-
 {% include base_path %}
+{% include cv-style.html %}
+{% assign pubs = site.publications | sort: "date" | reverse %}
+{% assign years = "" %}
+{% for p in pubs %}{% assign y = p.date | date: "%Y" %}{% unless years contains y %}{% assign years = years | append: y | append: "," %}{% endunless %}{% endfor %}
+{% assign years = years | split: "," %}
+{% assign n_rob = site.publications | where: "topic", "robotics" | size %}
+{% assign n_sen = site.publications | where: "topic", "sensors" | size %}
+{% assign n_bio = site.publications | where: "topic", "biomedical" | size %}
+{% assign n_ene = site.publications | where: "topic", "energy" | size %}
+{% assign n_ai = site.publications | where: "topic", "ai" | size %}
+{% assign n_rev = site.publications | where: "pubtype", "review" | size %}
 
-{% assign pubsByYear = site.publications | group_by_exp:"post","post.date | date: '%Y'" %}
+<style>
+  .pb-tools { display: flex; flex-direction: column; gap: 8px; margin-bottom: 14px; }
+  .pb-tools .cv-search { flex: none; width: 100%; }
+  .pb-row { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+  .pb-row label { font-size: 0.8rem; color: var(--cv-muted); min-width: 56px; }
+  .pb-row .cv-btn { padding: 3px 11px; font-size: 0.78rem; }
+  .pb-row .cv-btn small { opacity: 0.7; margin-left: 3px; }
+  .pb-list { display: flex; flex-direction: column; gap: 14px; }
+  .pb-item { display: grid; grid-template-columns: 190px 1fr; gap: 18px; border: 1px solid var(--cv-line); border-radius: 12px; padding: 14px; transition: box-shadow 0.2s; }
+  .pb-item:hover { box-shadow: 0 6px 18px rgba(0,0,0,0.07); }
+  .pb-img { border-radius: 8px; overflow: hidden; background: #fff; aspect-ratio: 4 / 3; border: 1px solid var(--cv-line); }
+  .pb-img img { width: 100%; height: 100%; object-fit: contain; display: block; }
+  .pb-meta { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-bottom: 6px; }
+  .pb-year { font-weight: 700; color: var(--cv-accent); font-size: 0.85rem; }
+  .pb-tag { font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.04em; padding: 2px 8px; border-radius: 999px; background: var(--cv-soft); }
+  .pb-title { font-size: 1.02rem; font-weight: 700; line-height: 1.35; margin: 0 0 6px; }
+  .pb-title a { text-decoration: none; color: inherit !important; }
+  .pb-title a:hover { color: var(--cv-accent) !important; }
+  .pb-authors { font-size: 0.85rem; color: var(--cv-muted); margin-bottom: 4px; }
+  .pb-venue { font-size: 0.85rem; font-style: italic; margin-bottom: 8px; }
+  .pb-sum { font-size: 0.86rem; line-height: 1.5; margin: 0 0 10px; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+  .pb-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+  .pb-actions .cv-btn { padding: 4px 12px; font-size: 0.8rem; }
+  .pb-empty { display: none; color: var(--cv-muted); }
+  @media (max-width: 700px) { .pb-item { grid-template-columns: 1fr; } .pb-img { max-width: 320px; } }
+</style>
 
-{% for year in pubsByYear %}
-<h2>{{ year.name }}</h2>
-<hr />
+<div class="cv">
 
-{% for post in year.items %}
-  {% include archive-single.html %}
-{% endfor %}
+  <div class="cv-intro">
+    <p>Peer-reviewed journal articles, reviews, conference papers, and preprints on soft robotics, flexible sensors, biomedical microsystems, energy materials, and AI. Search or filter below, or open a paper for details and a ready-to-copy citation.</p>
+    <div class="cv-actions">
+      <a class="cv-btn" href="{{ site.author.googlescholar }}" target="_blank" rel="noopener"><i class="ai ai-google-scholar" aria-hidden="true"></i> Google Scholar</a>
+      <a class="cv-btn" href="{{ site.author.orcid }}" target="_blank" rel="noopener"><i class="ai ai-orcid" aria-hidden="true"></i> ORCID</a>
+    </div>
+  </div>
 
-{% endfor %}
+  <div class="cv-stats">
+    <div class="cv-stat"><b>{{ pubs | size }}</b><span>Publications</span></div>
+    <div class="cv-stat"><b>{{ n_rev }}</b><span>Review articles</span></div>
+    <div class="cv-stat"><b>{{ n_rob | plus: n_sen }}</b><span>On soft robots and sensors</span></div>
+    <div class="cv-stat"><b>{{ years | first }}</b><span>Latest publication year</span></div>
+  </div>
+
+  <div class="pb-tools">
+    <input class="cv-search" id="pb-search" type="search" placeholder="Search by title, co-author, or journal" aria-label="Search publications">
+    <div class="pb-row" id="pb-topic">
+      <label>Topic</label>
+      <button class="cv-btn is-on" type="button" data-v="all">All</button>
+      <button class="cv-btn" type="button" data-v="robotics">Soft Robotics<small>{{ n_rob }}</small></button>
+      <button class="cv-btn" type="button" data-v="sensors">Flexible Sensors<small>{{ n_sen }}</small></button>
+      <button class="cv-btn" type="button" data-v="biomedical">Biomedical Microsystems<small>{{ n_bio }}</small></button>
+      <button class="cv-btn" type="button" data-v="energy">Energy Materials<small>{{ n_ene }}</small></button>
+      <button class="cv-btn" type="button" data-v="ai">AI and Data<small>{{ n_ai }}</small></button>
+    </div>
+    <div class="pb-row" id="pb-type">
+      <label>Type</label>
+      <button class="cv-btn is-on" type="button" data-v="all">All</button>
+      <button class="cv-btn" type="button" data-v="journal">Journal article</button>
+      <button class="cv-btn" type="button" data-v="review">Review</button>
+      <button class="cv-btn" type="button" data-v="conference">Conference</button>
+      <button class="cv-btn" type="button" data-v="preprint">Preprint</button>
+    </div>
+    <div class="pb-row" id="pb-year">
+      <label>Year</label>
+      <button class="cv-btn is-on" type="button" data-v="all">All</button>
+      {% for y in years %}<button class="cv-btn" type="button" data-v="{{ y }}">{{ y }}</button>{% endfor %}
+    </div>
+  </div>
+
+  <div class="cv-count" id="pb-count"></div>
+
+  <div class="pb-list">
+    {% for p in pubs %}
+    {% assign y = p.date | date: "%Y" %}
+    {% case p.topic %}
+      {% when "robotics" %}{% assign tname = "Soft Robotics" %}
+      {% when "sensors" %}{% assign tname = "Flexible Sensors" %}
+      {% when "biomedical" %}{% assign tname = "Biomedical Microsystems" %}
+      {% when "energy" %}{% assign tname = "Energy Materials" %}
+      {% when "ai" %}{% assign tname = "AI and Data" %}
+    {% endcase %}
+    <article class="pb-item" data-year="{{ y }}" data-topic="{{ p.topic }}" data-type="{{ p.pubtype }}"
+             data-text="{{ p.title | append: ' ' | append: p.authors | append: ' ' | append: p.venue | downcase | escape }}">
+      <a class="pb-img" href="{{ base_path }}{{ p.url }}"><img src="{{ base_path }}{{ p.thumb }}" alt="Figure from: {{ p.title | escape }}" loading="lazy"></a>
+      <div>
+        <div class="pb-meta"><span class="pb-year">{{ y }}</span><span class="pb-tag">{{ tname }}</span>{% if p.pubtype != "journal" %}<span class="pb-tag">{{ p.pubtype }}</span>{% endif %}</div>
+        <h2 class="pb-title"><a href="{{ base_path }}{{ p.url }}">{{ p.title }}</a></h2>
+        <div class="pb-authors">{{ p.authors | replace: "Afaque Manzoor Soomro", "<strong>Afaque Manzoor Soomro</strong>" }}</div>
+        <div class="pb-venue">{{ p.venue }}</div>
+        {% if p.excerpt %}<p class="pb-sum">{{ p.excerpt | strip_html }}</p>{% endif %}
+        <div class="pb-actions">
+          {% if p.paperurl %}<a class="cv-btn hm-primary" style="background: var(--cv-accent); color: var(--global-bg-color, #fff) !important;" href="{{ p.paperurl }}" target="_blank" rel="noopener"><i class="fas fa-external-link-alt" aria-hidden="true"></i> Read paper</a>{% endif %}
+          <a class="cv-btn" href="{{ base_path }}{{ p.url }}"><i class="fas fa-info-circle" aria-hidden="true"></i> Details and citation</a>
+        </div>
+      </div>
+    </article>
+    {% endfor %}
+  </div>
+  <p class="pb-empty" id="pb-empty">No publications match these filters. Try clearing the search box or choosing "All".</p>
+
+</div>
+
+<script>
+(function () {
+  var f = { topic: "all", type: "all", year: "all" };
+  var items = Array.prototype.slice.call(document.querySelectorAll(".pb-item"));
+  var search = document.getElementById("pb-search"), count = document.getElementById("pb-count"), empty = document.getElementById("pb-empty");
+  function render() {
+    var q = (search.value || "").toLowerCase().trim(), shown = 0;
+    items.forEach(function (el) {
+      var ok = (f.topic === "all" || el.dataset.topic === f.topic) && (f.type === "all" || el.dataset.type === f.type) &&
+               (f.year === "all" || el.dataset.year === f.year) && (!q || el.dataset.text.indexOf(q) !== -1);
+      el.classList.toggle("cv-hide", !ok); if (ok) shown++;
+    });
+    count.textContent = shown === items.length ? items.length + " publications, newest first" : "Showing " + shown + " of " + items.length + " publications";
+    empty.style.display = shown ? "none" : "block";
+  }
+  ["topic", "type", "year"].forEach(function (k) {
+    var btns = Array.prototype.slice.call(document.querySelectorAll("#pb-" + k + " .cv-btn"));
+    btns.forEach(function (b) {
+      b.addEventListener("click", function () {
+        f[k] = b.dataset.v; btns.forEach(function (x) { x.classList.toggle("is-on", x === b); }); render();
+      });
+    });
+  });
+  search.addEventListener("input", render);
+  // Allow links like /publications/?topic=robotics from the home page
+  var params = new URLSearchParams(location.search);
+  if (params.get("topic")) { var b = document.querySelector('#pb-topic .cv-btn[data-v="' + params.get("topic") + '"]'); if (b) b.click(); }
+  render();
+})();
+</script>

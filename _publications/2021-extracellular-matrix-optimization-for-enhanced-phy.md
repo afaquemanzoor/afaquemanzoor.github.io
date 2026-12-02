@@ -3,6 +3,9 @@ title: "Extracellular matrix optimization for enhanced physiological relevance i
 collection: publications
 permalink: /publication/2021-extracellular-matrix-optimization-for-enhanced-phy
 date: 2021-01-01
+topic: "biomedical"
+pubtype: "journal"
+thumb: "/images/papers/web/2021-extracellular-matrix-optimization-for-enhanced-phy.jpg"
 venue: "Polymers"
 authors: "Abdul Rahim Chethikkattuveli Salih, Kinam Hyun, Arun Asif, Afaque Manzoor Soomro, Hafiz Muhammad Umer Farooqi, Young Su Kim, Kyung Hwan Kim, Jae Wook Lee, Dongeun Huh, Kyung Hyun Choi"
 paperurl: "https://www.mdpi.com/2073-4360/13/17/3016"

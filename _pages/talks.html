@@ -2,28 +2,94 @@
 layout: archive
 title: "News"
 permalink: /talks/
+redirect_from:
+  - /year-archive/
+  - /portfolio/
 author_profile: true
 ---
 
 {% include base_path %}
+{% include cv-style.html %}
+{% assign news = site.categories.talks %}
+{% assign years = "" %}
+{% for post in news %}{% assign y = post.date | date: "%Y" %}{% unless years contains y %}{% assign years = years | append: y | append: "," %}{% endunless %}{% endfor %}
+{% assign years = years | split: "," %}
 
-<div class="talks-wrapper">
-  <div class="talk-grid">
-  {% for post in site.categories.talks %}
-    <a href="{{ post.url }}" class="talk-card">
+<style>
+  .nw-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 16px; }
+  .nw-card { border: 1px solid var(--cv-line); border-radius: 12px; overflow: hidden; display: flex; flex-direction: column;
+             text-decoration: none !important; color: inherit !important; transition: transform 0.2s, box-shadow 0.2s; }
+  .nw-card:hover { transform: translateY(-3px); box-shadow: 0 8px 20px rgba(0,0,0,0.08); }
+  .nw-thumb { aspect-ratio: 16 / 10; overflow: hidden; background: var(--cv-soft); }
+  .nw-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.4s; }
+  .nw-card:hover .nw-thumb img { transform: scale(1.04); }
+  .nw-noimg { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; color: #fff;
+              background: linear-gradient(135deg, var(--cv-accent), #1d4f7c); }
+  .nw-noimg i { font-size: 1.5rem; opacity: 0.9; }
+  .nw-noimg b { font-size: 1.4rem; }
+  .nw-body { padding: 14px; display: flex; flex-direction: column; flex: 1; }
+  .nw-date { font-size: 0.75rem; font-weight: 700; color: var(--cv-accent); text-transform: uppercase; letter-spacing: 0.05em; }
+  .nw-title { font-size: 1rem; font-weight: 700; line-height: 1.35; margin: 6px 0; }
+  .nw-ex { font-size: 0.85rem; color: var(--cv-muted); line-height: 1.5; margin: 0 0 10px; flex: 1;
+           display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+  .nw-more { font-size: 0.82rem; color: var(--cv-accent); font-weight: 600; }
+  .nw-year-head { grid-column: 1 / -1; font-size: 1.1rem; font-weight: 700; margin: 10px 0 -4px; padding-bottom: 4px; border-bottom: 2px solid var(--cv-accent); }
+</style>
 
-      {% if post.image %}
-      <img src="{{ post.image }}" class="talk-img">
-      {% endif %}
+<div class="cv">
+  <div class="cv-intro">
+    <p>Talks, awards, teaching and outreach events, and other updates. Choose a year to narrow the list, or open a story to read more and see the photos.</p>
+  </div>
 
-      <h3>{{ post.title }}</h3>
-      <p>{{ post.excerpt }}</p>
+  <div class="cv-years" id="nw-years">
+    <button class="cv-btn is-on" type="button" data-year="all">All years</button>
+    {% for y in years %}<button class="cv-btn" type="button" data-year="{{ y }}">{{ y }}</button>{% endfor %}
+  </div>
+  <div class="cv-count" id="nw-count"></div>
 
-      <span class="talk-date">
-        {{ post.date | date: "%B %d, %Y" }}
-      </span>
-
-    </a>
-  {% endfor %}
+  <div class="nw-grid">
+    {% assign last_year = "" %}
+    {% for post in news %}
+      {% assign y = post.date | date: "%Y" %}
+      {% if y != last_year %}<div class="nw-year-head" data-year="{{ y }}">{{ y }}</div>{% assign last_year = y %}{% endif %}
+      <a class="nw-card" href="{{ base_path }}{{ post.url }}" data-year="{{ y }}">
+        {% if post.image %}
+          {% assign th = post.image | replace_first: "/images/", "/images/thumbs/" %}
+          {% assign th_found = site.static_files | where: "path", th | size %}
+          <div class="nw-thumb"><img src="{{ base_path }}{% if th_found > 0 %}{{ th }}{% else %}{{ post.image }}{% endif %}" alt="" loading="lazy"></div>
+        {% else %}
+          <div class="nw-thumb nw-noimg"><i class="fas fa-bullhorn" aria-hidden="true"></i><b>{{ post.date | date: "%b %Y" }}</b></div>
+        {% endif %}
+        <div class="nw-body">
+          <span class="nw-date">{{ post.date | date: "%B %-d, %Y" }}</span>
+          <span class="nw-title">{{ post.title }}</span>
+          {% if post.excerpt %}<p class="nw-ex">{{ post.excerpt | strip_html | strip_newlines }}</p>{% endif %}
+          <span class="nw-more">Read more &rarr;</span>
+        </div>
+      </a>
+    {% endfor %}
   </div>
 </div>
+
+<script>
+(function () {
+  var cards = Array.prototype.slice.call(document.querySelectorAll(".nw-card, .nw-year-head"));
+  var btns = Array.prototype.slice.call(document.querySelectorAll("#nw-years .cv-btn"));
+  var count = document.getElementById("nw-count");
+  function render(year) {
+    var n = 0;
+    cards.forEach(function (c) {
+      var ok = year === "all" || c.dataset.year === year;
+      c.classList.toggle("cv-hide", !ok);
+      if (ok && c.classList.contains("nw-card")) n++;
+    });
+    count.textContent = n + (n === 1 ? " story" : " stories") + (year === "all" ? ", newest first" : " in " + year);
+  }
+  btns.forEach(function (b) {
+    b.addEventListener("click", function () {
+      btns.forEach(function (x) { x.classList.toggle("is-on", x === b); }); render(b.dataset.year);
+    });
+  });
+  render("all");
+})();
+</script>

@@ -3,6 +3,9 @@ title: "A systematic review of computational approaches to understand cancer bio
 collection: publications
 permalink: /publication/2023-a-systematic-review-of-computational-approaches-to
 date: 2023-01-01
+topic: "ai"
+pubtype: "review"
+thumb: "/images/papers/web/2023-a-systematic-review-of-computational-approaches-to.jpg"
 venue: "Journal of Biomedical Informatics"
 authors: "Faheem Ahmed, Anupama Samantasinghar, Afaque Manzoor Soomro, Sejong Kim, Kyung Hyun Choi"
 paperurl: "https://www.sciencedirect.com/science/article/pii/S1532046423000941"

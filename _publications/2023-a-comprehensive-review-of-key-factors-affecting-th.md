@@ -3,6 +3,9 @@ title: "A comprehensive review of key factors affecting the efficacy of antibody
 collection: publications
 permalink: /publication/2023-a-comprehensive-review-of-key-factors-affecting-th
 date: 2023-01-01
+topic: "biomedical"
+pubtype: "review"
+thumb: "/images/papers/web/2023-a-comprehensive-review-of-key-factors-affecting-th.jpg"
 venue: "Biomedicine & Pharmacotherapy"
 authors: "Anupama Samantasinghar, Naina Pullarkat Sunildutt, Faheem Ahmed, Afaque Manzoor Soomro, Abdul Rahim Chethikkattuveli Salih, Pratibha Parihar, Fida Hussain Memon, Kyung Hwan Kim, In Suk Kang, Kyung Hyun Choi"
 paperurl: "https://pubmed.ncbi.nlm.nih.gov/36841027/"

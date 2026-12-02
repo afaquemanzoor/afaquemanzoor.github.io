@@ -3,7 +3,10 @@ title: "Development of Manta Ray Inspired Fish Robot With Embodied Sensing for E
 collection: publications
 permalink: /publication/2024-development-of-manta-ray-inspired-fish-robot-with
 date: 2024-01-01
-venue: "Am. J. Eng. Technol."
+topic: "robotics"
+pubtype: "journal"
+thumb: "/images/papers/web/2024-development-of-manta-ray-inspired-fish-robot-with.jpg"
+venue: "The American Journal of Engineering and Technology"
 authors: "TR Aali, H Adnan, Afaque Manzoor Soomro"
 paperurl: "https://www.theamericanjournals.com/index.php/tajet/article/view/5712/5285"
 teaser: "/images/papers/2024-development-of-manta-ray-inspired-fish-robot-with.png"

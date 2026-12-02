@@ -1,7 +1,6 @@
 ---
 title: "Teaching MEMS2000 – Classroom Experience"
 date: 2025-03-15
-layout: post
 categories: [talks]
 image: /images/talks/FirstSemesterCompleted.jpg
 excerpt: "Teaching experience and student engagement in MEMS2000 at Washington University in St. Louis."

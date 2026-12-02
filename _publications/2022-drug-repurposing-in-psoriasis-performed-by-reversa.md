@@ -3,6 +3,9 @@ title: "Drug repurposing in psoriasis, performed by reversal of disease-associat
 collection: publications
 permalink: /publication/2022-drug-repurposing-in-psoriasis-performed-by-reversa
 date: 2022-01-01
+topic: "ai"
+pubtype: "journal"
+thumb: "/images/papers/web/2022-drug-repurposing-in-psoriasis-performed-by-reversa.jpg"
 venue: "Computational and Structural Biotechnology Journal"
 authors: "Faheem Ahmed, Son Gi Ho, Anupama Samantasinghar, Fida Hussain Memon, Abdul Rahim Chethikkattuveli Salih, Afaque Manzoor Soomro, Naina Sunildutt, Kyung Hwan Kim, Kyung Hyun Choi"
 paperurl: "https://pubmed.ncbi.nlm.nih.gov/36420161/"

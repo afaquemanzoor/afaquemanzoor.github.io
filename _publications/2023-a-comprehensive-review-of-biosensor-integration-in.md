@@ -3,6 +3,9 @@ title: "A Comprehensive review of biosensor integration in microphysiological sy
 collection: publications
 permalink: /publication/2023-a-comprehensive-review-of-biosensor-integration-in
 date: 2023-01-01
+topic: "biomedical"
+pubtype: "review"
+thumb: "/images/papers/web/2023-a-comprehensive-review-of-biosensor-integration-in.jpg"
 venue: "ChemBioEng Reviews"
 authors: "Fida Hussain Memon, Inseok Kang, Faheem Ahmed, Wajid Ali, Afaque Manzoor Soomro, Saleem Raza Memon, Kashif Hussain Memon, Kyung Hyun Choi"
 paperurl: "https://onlinelibrary.wiley.com/doi/abs/10.1002/cben.202200066"

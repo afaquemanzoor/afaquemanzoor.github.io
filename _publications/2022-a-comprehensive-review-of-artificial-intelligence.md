@@ -3,7 +3,10 @@ title: "A comprehensive review of artificial intelligence and network based appr
 collection: publications
 permalink: /publication/2022-a-comprehensive-review-of-artificial-intelligence
 date: 2022-01-01
-venue: "Biomedicine and Pharmacotherapy"
+topic: "ai"
+pubtype: "review"
+thumb: "/images/papers/web/2022-a-comprehensive-review-of-artificial-intelligence.jpg"
+venue: "Biomedicine & Pharmacotherapy"
 authors: "Faheem Ahmed, Afaque Manzoor Soomro, Abdul Rahim Chethikkattuveli Salih, Anupama Samantasinghar, Arun Asif, In Suk Kang, Kyung Hyun Choi"
 paperurl: "https://www.sciencedirect.com/science/article/pii/S0753332222007399"
 teaser: "/images/papers/2022-a-comprehensive-review-of-artificial-intelligence.png"

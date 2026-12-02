@@ -1,7 +1,6 @@
 ---
 title: "STEM Robotics Workshop for K–12 Students"
 date: 2025-07-22
-layout: post
 categories: [talks]
 image: /images/talks/RoboWorkshop.jpg
 excerpt: "Conducted hands-on robotics workshops for K–12 students at Washington University in St. Louis."

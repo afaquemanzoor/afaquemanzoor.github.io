@@ -1,7 +1,6 @@
 ---
 title: "IEEE Senior Member Recognition"
 date: 2025-08-22
-layout: post
 categories: [talks]
 image: /images/talks/SeniorMemberIEEE.jpg
 excerpt: "Received IEEE Senior Member recognition for professional contributions in engineering."

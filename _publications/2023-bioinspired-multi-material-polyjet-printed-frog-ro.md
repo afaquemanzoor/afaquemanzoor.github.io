@@ -3,6 +3,9 @@ title: "Bioinspired multi-material polyjet-printed frog robot for synchronous an
 collection: publications
 permalink: /publication/2023-bioinspired-multi-material-polyjet-printed-frog-ro
 date: 2023-01-01
+topic: "robotics"
+pubtype: "journal"
+thumb: "/images/papers/web/2023-bioinspired-multi-material-polyjet-printed-frog-ro.jpg"
 venue: "Journal of Bionic Engineering"
 authors: "Afaque Manzoor Soomro, Jae-Wook Lee, Fida Hussain Memon, Faheem Ahmed, Kashif Hussain, Kyung Hyun Choi"
 paperurl: "https://link.springer.com/article/10.1007/s42235-022-00321-x"

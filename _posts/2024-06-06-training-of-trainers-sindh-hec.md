@@ -1,7 +1,6 @@
 ---
 title: "Training of Trainers Program – Sindh HEC"
 date: 2024-06-06
-layout: post
 categories: [talks]
 image: /images/talks/sindh_hec_training.jpg
 excerpt: "Completed an 8 day Training of Trainers program organized by Sindh Higher Education Commission."

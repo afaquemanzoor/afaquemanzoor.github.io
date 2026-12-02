@@ -3,6 +3,9 @@ title: "Nitrogen-enriched mesoporous carbon spheres as efficient anode material 
 collection: publications
 permalink: /publication/2022-nitrogen-enriched-mesoporous-carbon-spheres-as-eff
 date: 2022-01-01
+topic: "energy"
+pubtype: "journal"
+thumb: "/images/papers/web/2022-nitrogen-enriched-mesoporous-carbon-spheres-as-eff.jpg"
 venue: "physica status solidi (a)"
 authors: "Shamshad Ali, Muhammad Waqas, Imdadullah Thaheem, Ayaz Hussain, Afaque Manzoor Soomro, Zuhaibuddin Bhutto, Wazir Muhammad, Syed Ali Raza Shah, Jalal Shah"
 paperurl: "https://onlinelibrary.wiley.com/doi/10.1002/pssa.202100714"

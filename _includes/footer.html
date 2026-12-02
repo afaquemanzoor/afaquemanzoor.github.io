@@ -1,5 +1,23 @@
-<footer class="page__footer">
-  <div style="text-align:center; font-size:0.9em; color:#777; padding:1rem 0;">
-    © {{ site.time | date: "%Y" }} Afaque Manzoor
+{% include base_path %}
+<style>
+  .ft { max-width: 1100px; margin: 0 auto; padding: 22px 16px 14px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; font-size: 0.85rem; }
+  .ft b { display: block; font-size: 0.95rem; margin-bottom: 4px; }
+  .ft span { color: var(--global-text-color-light, #777); }
+  .ft-links { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; }
+  .ft-links a { text-decoration: none; display: inline-flex; gap: 6px; align-items: center; }
+  .ft-copy { width: 100%; text-align: center; font-size: 0.78rem; color: var(--global-text-color-light, #888); border-top: 1px solid var(--global-border-color, #e5e5e5); padding-top: 12px; margin-top: 4px; }
+</style>
+<footer class="ft">
+  <div>
+    <b>Dr. Afaque Manzoor</b>
+    <span>Senior Lecturer, Mechanical Engineering and Materials Science<br>McKelvey School of Engineering, Washington University in St. Louis</span>
   </div>
+  <div class="ft-links">
+    <a href="mailto:{{ site.author.email }}"><i class="fas fa-envelope" aria-hidden="true"></i> Email</a>
+    <a href="{{ site.author.googlescholar }}" target="_blank" rel="noopener"><i class="ai ai-google-scholar" aria-hidden="true"></i> Scholar</a>
+    <a href="{{ site.author.orcid }}" target="_blank" rel="noopener"><i class="ai ai-orcid" aria-hidden="true"></i> ORCID</a>
+    <a href="https://www.linkedin.com/in/{{ site.author.linkedin }}" target="_blank" rel="noopener"><i class="fab fa-linkedin" aria-hidden="true"></i> LinkedIn</a>
+    <a href="https://github.com/{{ site.author.github }}" target="_blank" rel="noopener"><i class="fab fa-github" aria-hidden="true"></i> GitHub</a>
+  </div>
+  <div class="ft-copy">&copy; {{ site.time | date: "%Y" }} Afaque Manzoor &middot; Last updated {{ site.time | date: "%B %Y" }}</div>
 </footer>

@@ -224,7 +224,7 @@ redirect_from:
     <div class="hm-news">
       {% for post in site.categories.talks limit: 3 %}
       <a href="{{ base_path }}{{ post.url }}">
-        {% if post.image %}<div class="hm-thumb"><img src="{{ base_path }}{{ post.image }}" alt="" loading="lazy"></div>{% else %}<div class="hm-thumb hm-noimg"><i class="fas fa-bullhorn" aria-hidden="true"></i><b>{{ post.date | date: "%b %Y" }}</b><span>News</span></div>{% endif %}
+        {% if post.image %}{% assign th = post.image | replace_first: "/images/", "/images/thumbs/" %}{% assign th_found = site.static_files | where: "path", th | size %}<div class="hm-thumb"><img src="{{ base_path }}{% if th_found > 0 %}{{ th }}{% else %}{{ post.image }}{% endif %}" alt="" loading="lazy"></div>{% else %}<div class="hm-thumb hm-noimg"><i class="fas fa-bullhorn" aria-hidden="true"></i><b>{{ post.date | date: "%b %Y" }}</b><span>News</span></div>{% endif %}
         <div class="hm-news-body"><small>{{ post.date | date: "%B %-d, %Y" }}</small><div>{{ post.title }}</div></div>
       </a>
       {% endfor %}

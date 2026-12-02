@@ -3,7 +3,10 @@ title: "Fabrication of Soft and Comfortable Pressure-Sensing Shoe Sole for Intui
 collection: publications
 permalink: /publication/2025-fabrication-of-soft-and-comfortable-pressure-sensi
 date: 2025-01-01
-venue: "arXiv preprint arXiv:2501.14193"
+topic: "sensors"
+pubtype: "preprint"
+thumb: "/images/papers/web/2025-fabrication-of-soft-and-comfortable-pressure-sensi.jpg"
+venue: "arXiv preprint (arXiv:2501.14193)"
 authors: "Muhammad Adeel, Hasnain Ali, Afaque Manzoor Soomro, Muhammad Waqas"
 paperurl: "https://arxiv.org/abs/2501.14193"
 teaser: "/images/papers/2025-fabrication-of-soft-and-comfortable-pressure-sensi.png"

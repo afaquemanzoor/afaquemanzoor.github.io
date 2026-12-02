@@ -1,8 +1,8 @@
 ---
 title: "Abstract Accepted at ASEE 2027"
 date: 2026-12-01
-layout: post
 categories: [talks]
+image: /images/talks/FirstSemesterCompleted.jpg
 excerpt: "Our abstract on a team-based mechatronics project for mechanical engineering students was accepted at the 2027 ASEE Annual Conference in Toronto."
 ---
 

@@ -3,6 +3,9 @@ title: "Design and fabrication of a robust chitosan/polyvinyl alcohol-based humi
 collection: publications
 permalink: /publication/2022-design-and-fabrication-of-a-robust-chitosan-polyvi
 date: 2022-01-01
+topic: "sensors"
+pubtype: "journal"
+thumb: "/images/papers/web/2022-design-and-fabrication-of-a-robust-chitosan-polyvi.jpg"
 venue: "Energies"
 authors: "Zeeshan, Afaque Manzoor Soomro, Sungbo Cho"
 paperurl: "https://www.mdpi.com/1996-1073/15/20/7609"

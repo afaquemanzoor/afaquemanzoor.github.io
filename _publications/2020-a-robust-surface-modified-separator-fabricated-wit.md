@@ -3,6 +3,9 @@ title: "A robust surface-modified separator fabricated with roll-to-roll atomic 
 collection: publications
 permalink: /publication/2020-a-robust-surface-modified-separator-fabricated-wit
 date: 2020-01-01
+topic: "energy"
+pubtype: "journal"
+thumb: "/images/papers/web/2020-a-robust-surface-modified-separator-fabricated-wit.jpg"
 venue: "Journal of The Electrochemical Society"
 authors: "Afaque Manzoor Soomro, Jae-Wook Lee, Muhammad Waqas, Young Su Kim, Muhsin Ali, Muhammad Assad Ullah Khalid, Kyung Hyun Choi"
 paperurl: "https://iopscience.iop.org/article/10.1149/1945-7111/abca71"

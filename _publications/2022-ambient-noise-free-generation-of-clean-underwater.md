@@ -3,6 +3,9 @@ title: "Ambient-noise free generation of clean underwater ship engine audios fro
 collection: publications
 permalink: /publication/2022-ambient-noise-free-generation-of-clean-underwater
 date: 2022-01-01
+topic: "ai"
+pubtype: "journal"
+thumb: "/images/papers/web/2022-ambient-noise-free-generation-of-clean-underwater.jpg"
 venue: "Computers and Electrical Engineering"
 authors: "Hina Ashraf, Babar Shah, Afaque Manzoor Soomro, Qurat-ul-Ain Safdar, Zahid Halim, Said Khalid Shah"
 paperurl: "https://www.sciencedirect.com/science/article/pii/S0045790622002452"

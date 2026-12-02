@@ -3,6 +3,9 @@ title: "On-chip real-time detection and quantification of reactive oxygen specie
 collection: publications
 permalink: /publication/2020-on-chip-real-time-detection-and-quantification-of
 date: 2020-01-01
+topic: "biomedical"
+pubtype: "journal"
+thumb: "/images/papers/web/2020-on-chip-real-time-detection-and-quantification-of.jpg"
 venue: "Microelectronic Engineering"
 authors: "Muhsin Ali, Young Su Kim, Muhammad Asad Ullah Khalid, Afaque Manzoor Soomro, Jae-Wook Lee, Jong-Hwan Lim, Kyung Hyun Choi, Lee Sang Ho"
 paperurl: "https://www.sciencedirect.com/science/article/abs/pii/S0167931720302203"

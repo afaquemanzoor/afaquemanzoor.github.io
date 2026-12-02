@@ -3,6 +3,9 @@ title: "Resistive switching device based on SrTiO3/PVA hybrid composite thin fil
 collection: publications
 permalink: /publication/2020-resistive-switching-device-based-on-srtio3-pva-hyb
 date: 2020-01-01
+topic: "sensors"
+pubtype: "journal"
+thumb: "/images/papers/web/2020-resistive-switching-device-based-on-srtio3-pva-hyb.jpg"
 venue: "Polymer"
 authors: "Muhammad Asad Ullah Khalid, Soo Wan Kim, Jaewook Lee, Afaque Manzoor Soomro, Muhammad Muqeet Rehman, Byung-Gul Lee, Kyung Hyun Choi"
 paperurl: "https://www.sciencedirect.com/science/article/pii/S0032386120300288"

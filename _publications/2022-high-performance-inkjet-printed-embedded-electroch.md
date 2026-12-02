@@ -3,6 +3,9 @@ title: "High performance inkjet printed embedded electrochemical sensors for mon
 collection: publications
 permalink: /publication/2022-high-performance-inkjet-printed-embedded-electroch
 date: 2022-01-01
+topic: "biomedical"
+pubtype: "journal"
+thumb: "/images/papers/web/2022-high-performance-inkjet-printed-embedded-electroch.jpg"
 venue: "Lab on a Chip"
 authors: "Muhammad Asad Ullah Khalid, Kyung Hwan Kim, Abdul Rahim Chethikkattuveli Salih, Kinam Hyun, Sung Hyuk Park, Bohye Kang, Afaque Manzoor Soomro, Muhsin Ali, Yesl Jun, Dongeun Huh, Kyung Hyun Choi"
 paperurl: "https://pubs.rsc.org/en/content/articlelanding/2022/lc/d1lc01079d"
