@@ -1,0 +1,358 @@
+---
+layout: archive
+title: "Curriculum Vitae"
+permalink: /cv/
+author_profile: true
+redirect_from:
+  - /resume
+---
+
+{% include base_path %}
+{% assign pubs = site.publications | sort: "date" | reverse %}
+{% assign pub_years = "" %}
+{% for p in pubs %}{% assign y = p.date | date: "%Y" %}{% unless pub_years contains y %}{% assign pub_years = pub_years | append: y | append: "," %}{% endunless %}{% endfor %}
+{% assign pub_years = pub_years | split: "," %}
+
+<style>
+  .cv { --cv-accent: #2f80c9; --cv-soft: rgba(47,128,201,0.09); --cv-line: var(--global-border-color, #e3e6ea); --cv-muted: color-mix(in srgb, var(--global-text-color, #333) 72%, transparent); }
+  html[data-theme="dark"] .cv { --cv-accent: #6cb8ea; --cv-soft: rgba(108,184,234,0.14); }
+  .cv * { box-sizing: border-box; }
+  .cv-intro { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; margin: 0 0 18px; }
+  .cv-intro p { margin: 0; color: var(--cv-muted); font-size: 0.95rem; max-width: 520px; }
+  .cv-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+  .cv-btn { display: inline-flex; align-items: center; gap: 6px; padding: 7px 14px; border-radius: 999px; border: 1px solid var(--cv-accent);
+            color: var(--cv-accent) !important; background: transparent; font-size: 0.85rem; cursor: pointer; text-decoration: none !important; font-family: inherit; }
+  .cv-btn:hover, .cv-btn.is-on { background: var(--cv-accent); color: var(--global-bg-color, #fff) !important; }
+
+  .cv-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 12px; margin-bottom: 22px; }
+  .cv-stat { border: 1px solid var(--cv-line); border-radius: 10px; padding: 14px; text-align: center; }
+  .cv-stat b { display: block; font-size: 1.7rem; color: var(--cv-accent); line-height: 1.1; }
+  .cv-stat span { font-size: 0.8rem; color: var(--cv-muted); }
+
+  .cv-nav { position: sticky; top: 0; z-index: 5; display: flex; gap: 6px; overflow-x: auto; padding: 10px 0; margin-bottom: 10px;
+            background: var(--global-bg-color, #fff); border-bottom: 1px solid var(--cv-line); }
+  .cv-nav a { white-space: nowrap; padding: 5px 12px; border-radius: 999px; font-size: 0.82rem; text-decoration: none !important;
+              color: var(--global-text-color, #333) !important; border: 1px solid transparent; }
+  .cv-nav a:hover { border-color: var(--cv-line); }
+  .cv-nav a.is-active { background: var(--cv-accent); color: var(--global-bg-color, #fff) !important; }
+
+  .cv-section { margin: 26px 0 8px; scroll-margin-top: 60px; }
+  .cv-section > h2 { display: flex; align-items: center; gap: 10px; font-size: 1.3rem; margin: 0 0 14px; padding-bottom: 6px; border-bottom: 2px solid var(--cv-accent); }
+  .cv-section > h2 i { color: var(--cv-accent); font-size: 1.05rem; }
+
+  .cv-timeline { border-left: 2px solid var(--cv-line); margin-left: 8px; padding-left: 22px; }
+  .cv-item { position: relative; margin-bottom: 18px; }
+  .cv-item::before { content: ""; position: absolute; left: -29px; top: 6px; width: 12px; height: 12px; border-radius: 50%;
+                     background: var(--global-bg-color, #fff); border: 3px solid var(--cv-accent); }
+  .cv-item-head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 12px; }
+  .cv-item-title { font-weight: 700; font-size: 1rem; }
+  .cv-when { font-size: 0.8rem; color: var(--cv-accent); background: var(--cv-soft); padding: 2px 10px; border-radius: 999px; white-space: nowrap; align-self: flex-start; }
+  .cv-where { color: var(--cv-muted); font-size: 0.9rem; }
+  .cv-item ul { margin: 6px 0 0; padding-left: 18px; font-size: 0.9rem; }
+  .cv-item li { margin: 2px 0; }
+
+  .cv-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .cv-chip { padding: 4px 12px; border-radius: 999px; background: var(--cv-soft); font-size: 0.85rem; }
+  .cv-skill-row { margin-bottom: 12px; }
+  .cv-skill-row h4 { margin: 0 0 6px; font-size: 0.9rem; }
+
+  .cv-pub-tools { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 12px; }
+  .cv-search { flex: 1 1 220px; padding: 8px 12px; border-radius: 8px; border: 1px solid var(--cv-line); font-size: 0.9rem;
+               background: var(--global-bg-color, #fff); color: var(--global-text-color, #333); font-family: inherit; }
+  .cv-years { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+  .cv-years .cv-btn { padding: 3px 11px; font-size: 0.78rem; }
+  .cv-count { font-size: 0.82rem; color: var(--cv-muted); margin-bottom: 8px; }
+  .cv-pub { display: grid; grid-template-columns: 52px 1fr; gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--cv-line); }
+  .cv-pub-year { font-weight: 700; color: var(--cv-accent); font-size: 0.9rem; padding-top: 2px; }
+  .cv-pub-title { font-weight: 600; font-size: 0.95rem; line-height: 1.35; }
+  .cv-pub-title a { text-decoration: none; }
+  .cv-pub-authors { font-size: 0.83rem; color: var(--cv-muted); margin-top: 3px; }
+  .cv-pub-venue { font-size: 0.83rem; font-style: italic; margin-top: 2px; }
+  .cv-tag { display: inline-block; font-size: 0.68rem; font-style: normal; text-transform: uppercase; letter-spacing: 0.04em;
+            padding: 1px 7px; border-radius: 4px; margin-left: 6px; border: 1px solid var(--cv-line); color: var(--cv-muted); }
+  .cv-more { margin-top: 12px; }
+
+  .cv-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; }
+  .cv-card { border: 1px solid var(--cv-line); border-radius: 10px; padding: 14px; border-top: 3px solid var(--cv-accent); }
+  .cv-card b { display: block; font-size: 0.95rem; }
+  .cv-card span { font-size: 0.85rem; color: var(--cv-muted); }
+
+  .cv details { border: 1px solid var(--cv-line); border-radius: 10px; margin-bottom: 10px; }
+  .cv summary { cursor: pointer; padding: 12px 14px; font-weight: 700; list-style: none; display: flex; justify-content: space-between; gap: 10px; }
+  .cv summary::-webkit-details-marker { display: none; }
+  .cv summary::after { content: "+"; color: var(--cv-accent); font-size: 1.2rem; line-height: 1; }
+  .cv details[open] summary::after { content: "\2212"; }
+  .cv summary small { font-weight: 400; color: var(--cv-muted); margin-left: auto; margin-right: 10px; }
+  .cv details ul { margin: 0; padding: 0 14px 12px 32px; font-size: 0.9rem; }
+  .cv details li { margin: 4px 0; }
+  .cv-code { font-weight: 700; color: var(--cv-accent); }
+
+  .cv-hide { display: none !important; }
+
+  @media print {
+    .masthead, .sidebar, .page__footer, .cv-nav, .cv-actions, .cv-pub-tools, .cv-years, .cv-more, .cv-count { display: none !important; }
+    .page { width: 100% !important; padding: 0 !important; float: none !important; }
+    .cv-pub.cv-hide { display: grid !important; }
+    .cv details { border: none; }
+    .cv details > ul { display: block !important; }
+    .cv-section { break-inside: avoid-page; }
+  }
+</style>
+
+<div class="cv">
+
+  <div class="cv-intro">
+    <p>Senior Lecturer, Department of Mechanical Engineering and Materials Science, Washington University in St. Louis. Soft robotics, flexible sensors, and wearable electronics.</p>
+    <div class="cv-actions">
+      <button class="cv-btn" type="button" onclick="cvPrint()"><i class="fas fa-file-pdf" aria-hidden="true"></i> Print / Save as PDF</button>
+      <a class="cv-btn" href="{{ site.author.googlescholar }}" target="_blank" rel="noopener"><i class="ai ai-google-scholar" aria-hidden="true"></i> Google Scholar</a>
+      <a class="cv-btn" href="mailto:{{ site.author.email }}"><i class="fas fa-envelope" aria-hidden="true"></i> Contact</a>
+    </div>
+  </div>
+
+  <div class="cv-stats">
+    <div class="cv-stat"><b>{{ pubs | size }}</b><span>Publications</span></div>
+    <div class="cv-stat"><b>11</b><span>Courses taught</span></div>
+    <div class="cv-stat"><b>3</b><span>Universities, 3 countries</span></div>
+    <div class="cv-stat"><b>2</b><span>Invited keynotes</span></div>
+  </div>
+
+  <nav class="cv-nav" aria-label="CV sections">
+    <a href="#education">Education</a>
+    <a href="#experience">Experience</a>
+    <a href="#publications">Publications</a>
+    <a href="#teaching">Teaching</a>
+    <a href="#talks">Talks</a>
+    <a href="#service">Service</a>
+    <a href="#skills">Skills</a>
+    <a href="#awards">Awards</a>
+  </nav>
+
+  <section class="cv-section" id="education">
+    <h2><i class="fas fa-graduation-cap" aria-hidden="true"></i> Education</h2>
+    <div class="cv-timeline">
+      <div class="cv-item">
+        <div class="cv-item-head"><span class="cv-item-title">Ph.D. in Mechatronics Engineering</span><span class="cv-when">2021</span></div>
+        <div class="cv-where">Jeju National University, South Korea</div>
+        <ul><li>Thesis: Design and fabrication of soft sensors for wearable electronics and robotics applications</li></ul>
+      </div>
+      <div class="cv-item">
+        <div class="cv-item-head"><span class="cv-item-title">Master of Engineering, Power Engineering</span><span class="cv-when">2018</span></div>
+        <div class="cv-where">Quaid-e-Awam University of Engineering, Science and Technology, Pakistan</div>
+      </div>
+      <div class="cv-item">
+        <div class="cv-item-head"><span class="cv-item-title">Bachelor of Engineering, Electrical Engineering</span><span class="cv-when">2014</span></div>
+        <div class="cv-where">Sukkur IBA University, Pakistan</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cv-section" id="experience">
+    <h2><i class="fas fa-briefcase" aria-hidden="true"></i> Experience</h2>
+    <div class="cv-timeline">
+      <div class="cv-item">
+        <div class="cv-item-head"><span class="cv-item-title">Senior Lecturer</span><span class="cv-when">2024 to present</span></div>
+        <div class="cv-where">Washington University in St. Louis, McKelvey School of Engineering, USA</div>
+        <ul>
+          <li>Teaches Modern Robotics, ROS2 Robot Design, Circuits for Mechanical Engineers, and Modeling, Simulation and Control</li>
+          <li>Advisor, Minor in Robotics and Mechatronics; coordinates the MS in Robotics program</li>
+          <li>Research in soft robotics and flexible sensors</li>
+        </ul>
+      </div>
+      <div class="cv-item">
+        <div class="cv-item-head"><span class="cv-item-title">Assistant Professor</span><span class="cv-when">2021 to 2024</span></div>
+        <div class="cv-where">Sukkur IBA University, Department of Electrical Engineering, Pakistan</div>
+        <ul>
+          <li>Established the Advanced Micro-Mechatronics and Energy (AMME) Lab</li>
+          <li>Taught Robotics, Swarm and Bio-inspired Robotics, and Biomedical Robotics</li>
+          <li>Focused on hardware and software integration and autonomous navigation</li>
+        </ul>
+      </div>
+      <div class="cv-item">
+        <div class="cv-item-head"><span class="cv-item-title">Researcher / Instructor</span><span class="cv-when">2018 to 2021</span></div>
+        <div class="cv-where">Jeju National University, South Korea</div>
+        <ul>
+          <li>Developed soft sensors and flexible electronics for wearable applications</li>
+          <li>Developed bio-inspired soft robots</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="cv-section" id="publications">
+    <h2><i class="fas fa-book-open" aria-hidden="true"></i> Publications</h2>
+    <div class="cv-pub-tools">
+      <input class="cv-search" id="cv-search" type="search" placeholder="Search by title, author, or journal" aria-label="Search publications">
+    </div>
+    <div class="cv-years" id="cv-years">
+      <button class="cv-btn is-on" type="button" data-year="all">All years</button>
+      {% for y in pub_years %}<button class="cv-btn" type="button" data-year="{{ y }}">{{ y }}</button>{% endfor %}
+    </div>
+    <div class="cv-count" id="cv-count"></div>
+    <div id="cv-pubs">
+      {% for p in pubs %}
+      {% assign y = p.date | date: "%Y" %}
+      {% assign venue_low = p.venue | downcase %}
+      {% assign title_low = p.title | downcase %}
+      <div class="cv-pub" data-year="{{ y }}" data-text="{{ p.title | append: ' ' | append: p.authors | append: ' ' | append: p.venue | downcase | escape }}">
+        <div class="cv-pub-year">{{ y }}</div>
+        <div>
+          <div class="cv-pub-title">
+            {% if p.paperurl %}<a href="{{ p.paperurl }}" target="_blank" rel="noopener">{{ p.title }}</a>{% else %}<a href="{{ base_path }}{{ p.url }}">{{ p.title }}</a>{% endif %}
+          </div>
+          {% if p.authors %}<div class="cv-pub-authors">{{ p.authors | replace: "Afaque Manzoor Soomro", "<strong>Afaque Manzoor Soomro</strong>" }}</div>{% endif %}
+          <div class="cv-pub-venue">{{ p.venue }}{% if venue_low contains "preprint" or venue_low contains "arxiv" %}<span class="cv-tag">Preprint</span>{% endif %}{% if title_low contains "review" %}<span class="cv-tag">Review</span>{% endif %}</div>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+    <button class="cv-btn cv-more" id="cv-more" type="button">Show all publications</button>
+  </section>
+
+  <section class="cv-section" id="teaching">
+    <h2><i class="fas fa-chalkboard-teacher" aria-hidden="true"></i> Teaching</h2>
+    <details open>
+      <summary>Washington University in St. Louis <small>2024 to present</small></summary>
+      <ul>
+        <li><span class="cv-code">MEMS 2000</span> Introduction to Electrical and Electronic Circuits for Mechanical Engineers</li>
+        <li><span class="cv-code">MEMS 4301</span> Modeling, Simulation and Control</li>
+        <li><span class="cv-code">MEMS 5206</span> Modern Robotics: Mechanics, Planning and Control</li>
+        <li><span class="cv-code">MEMS 5207</span> ROS2 Based Robot Design</li>
+      </ul>
+    </details>
+    <details>
+      <summary>Sukkur IBA University <small>2021 to 2024</small></summary>
+      <ul>
+        <li><span class="cv-code">TEL-413</span> Robotics</li>
+        <li><span class="cv-code">EE-572</span> Swarm Robotics and Bio-inspired Robotics</li>
+        <li><span class="cv-code">EE-567</span> Biomedical Robotics</li>
+        <li><span class="cv-code">CSC-101</span> Internet of Things</li>
+        <li><span class="cv-code">ESE-312</span> Signals and Systems</li>
+      </ul>
+    </details>
+    <details>
+      <summary>Jeju National University <small>2018 to 2021</small></summary>
+      <ul>
+        <li>Advanced Printed Electronics</li>
+        <li>Mechatronics I and II</li>
+      </ul>
+    </details>
+    <p style="font-size:0.88rem;">Course descriptions are on the <a href="{{ base_path }}/teaching/">Teaching</a> page.</p>
+  </section>
+
+  <section class="cv-section" id="talks">
+    <h2><i class="fas fa-microphone" aria-hidden="true"></i> Talks and Workshops</h2>
+    <div class="cv-timeline">
+      <div class="cv-item">
+        <div class="cv-item-head"><span class="cv-item-title">Invited Keynote: "Flexible Sensors for Wearable and Robotics Applications"</span><span class="cv-when">2025</span></div>
+        <div class="cv-where">3rd International Multidisciplinary Conference on Emerging Trends in Engineering (IMCEET 2025)</div>
+      </div>
+      <div class="cv-item">
+        <div class="cv-item-head"><span class="cv-item-title">STEM Robotics Workshop for K-12 Students</span><span class="cv-when">2025</span></div>
+        <div class="cv-where">Washington University in St. Louis</div>
+      </div>
+      <div class="cv-item">
+        <div class="cv-item-head"><span class="cv-item-title">Training of Trainers Program</span><span class="cv-when">2024</span></div>
+        <div class="cv-where">Sindh Higher Education Commission, Pakistan</div>
+      </div>
+      <div class="cv-item">
+        <div class="cv-item-head"><span class="cv-item-title">Invited Keynote</span><span class="cv-when">2024</span></div>
+        <div class="cv-where">International Multidisciplinary Conference on Emerging Trends in Engineering Technology</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cv-section" id="service">
+    <h2><i class="fas fa-hands-helping" aria-hidden="true"></i> Service and Leadership</h2>
+    <div class="cv-cards">
+      <div class="cv-card"><b>Advisor, Minor in Robotics and Mechatronics</b><span>Washington University in St. Louis, 2026 to present</span></div>
+      <div class="cv-card"><b>Coordinator, MS in Robotics</b><span>Washington University in St. Louis</span></div>
+      <div class="cv-card"><b>Co-chair, Academic Integrity Board</b><span>Washington University in St. Louis, 2026 to present</span></div>
+      <div class="cv-card"><b>Secretary, IEEE St. Louis Section</b><span>Two terms, through 2026</span></div>
+      <div class="cv-card"><b>Member, Awards and Recognition Committee</b><span>IEEE St. Louis Section</span></div>
+      <div class="cv-card"><b>Event Organizer</b><span>IEEE St. Louis Section events, including the Black Box Competition</span></div>
+      <div class="cv-card"><b>Robotics Outreach</b><span>Annual robotics workshops for K-12 students</span></div>
+    </div>
+  </section>
+
+  <section class="cv-section" id="skills">
+    <h2><i class="fas fa-tools" aria-hidden="true"></i> Research Interests and Skills</h2>
+    <div class="cv-skill-row"><h4>Research interests</h4><div class="cv-chips">
+      <span class="cv-chip">Bio-inspired Soft Robotics</span><span class="cv-chip">Flexible and Stretchable Sensors</span>
+      <span class="cv-chip">Wearable Electronics for Healthcare</span><span class="cv-chip">Mechatronics and Intelligent Control</span></div></div>
+    <div class="cv-skill-row"><h4>Programming</h4><div class="cv-chips">
+      <span class="cv-chip">Python</span><span class="cv-chip">C++</span><span class="cv-chip">MATLAB and Simulink</span><span class="cv-chip">HTML / CSS / JavaScript</span></div></div>
+    <div class="cv-skill-row"><h4>Robotics and simulation</h4><div class="cv-chips">
+      <span class="cv-chip">ROS2</span><span class="cv-chip">Gazebo</span><span class="cv-chip">RViz</span><span class="cv-chip">CoppeliaSim</span><span class="cv-chip">Webots</span><span class="cv-chip">ARGoS</span></div></div>
+    <div class="cv-skill-row"><h4>Design and modeling</h4><div class="cv-chips">
+      <span class="cv-chip">SOLIDWORKS</span><span class="cv-chip">AutoCAD</span><span class="cv-chip">Creo</span><span class="cv-chip">COMSOL</span><span class="cv-chip">Blender</span></div></div>
+    <div class="cv-skill-row"><h4>Hardware</h4><div class="cv-chips">
+      <span class="cv-chip">NI DAQ</span><span class="cv-chip">myRIO</span><span class="cv-chip">Arduino</span><span class="cv-chip">ESP32</span><span class="cv-chip">PLC Systems</span></div></div>
+  </section>
+
+  <section class="cv-section" id="awards">
+    <h2><i class="fas fa-award" aria-hidden="true"></i> Honors, Awards and Memberships</h2>
+    <div class="cv-cards">
+      <div class="cv-card"><b>IEEE Senior Member</b><span>Institute of Electrical and Electronics Engineers</span></div>
+      <div class="cv-card"><b>Brain Korea 21 (BK21 Plus) Fellowship</b><span>Government of South Korea</span></div>
+      <div class="cv-card"><b>Fully Funded Ph.D. Scholarship</b><span>Jeju National University</span></div>
+      <div class="cv-card"><b>Member, IEEE Robotics and Automation Society</b><span>Professional membership</span></div>
+    </div>
+  </section>
+
+</div>
+
+<script>
+(function () {
+  var SHOW = 8, expanded = false, year = "all";
+  var pubs = Array.prototype.slice.call(document.querySelectorAll(".cv-pub"));
+  var search = document.getElementById("cv-search");
+  var more = document.getElementById("cv-more");
+  var count = document.getElementById("cv-count");
+  var yearBtns = Array.prototype.slice.call(document.querySelectorAll("#cv-years .cv-btn"));
+
+  function render() {
+    var q = (search.value || "").toLowerCase().trim();
+    var matches = pubs.filter(function (el) {
+      return (year === "all" || el.dataset.year === year) && (!q || el.dataset.text.indexOf(q) !== -1);
+    });
+    var filtering = q || year !== "all";
+    pubs.forEach(function (el) { el.classList.add("cv-hide"); });
+    matches.forEach(function (el, i) { if (filtering || expanded || i < SHOW) el.classList.remove("cv-hide"); });
+    count.textContent = filtering ? matches.length + " of " + pubs.length + " publications" : pubs.length + " publications, newest first";
+    more.style.display = (!filtering && pubs.length > SHOW) ? "" : "none";
+    more.textContent = expanded ? "Show fewer" : "Show all " + pubs.length + " publications";
+  }
+
+  search.addEventListener("input", render);
+  more.addEventListener("click", function () { expanded = !expanded; render(); });
+  yearBtns.forEach(function (b) {
+    b.addEventListener("click", function () {
+      year = b.dataset.year;
+      yearBtns.forEach(function (x) { x.classList.toggle("is-on", x === b); });
+      render();
+    });
+  });
+  render();
+
+  // Highlight the current section in the sticky menu
+  var links = Array.prototype.slice.call(document.querySelectorAll(".cv-nav a"));
+  var sections = links.map(function (a) { return document.querySelector(a.getAttribute("href")); });
+  function spy() {
+    var current = 0;
+    sections.forEach(function (s, i) { if (s && s.getBoundingClientRect().top < 120) current = i; });
+    links.forEach(function (a, i) { a.classList.toggle("is-active", i === current); });
+  }
+  window.addEventListener("scroll", spy, { passive: true });
+  spy();
+
+  // Open everything before printing so the PDF has the full CV
+  window.cvPrint = function () {
+    document.querySelectorAll(".cv details").forEach(function (d) { d.open = true; });
+    window.print();
+  };
+  window.addEventListener("beforeprint", function () {
+    document.querySelectorAll(".cv details").forEach(function (d) { d.open = true; });
+  });
+})();
+</script>
