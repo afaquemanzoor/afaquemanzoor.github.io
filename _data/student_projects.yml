@@ -218,3 +218,128 @@ mems2000_fall2025:
     focus: center 40%
     summary: "A lamp that responds to the words \"on\" and \"sleep\". A voice recognition module sends a signal to the Arduino, which safely switches the mains-powered lamp through a relay, showing how a low-power microcontroller can control a high-power device."
     parts: [Arduino Uno R4 WiFi, Voice recognition module, Relay switch]
+
+# Fall 2024: built from the teams' project videos. Names are included only where the video shows them.
+mems2000_fall2024:
+  - title: Fingerprint Attendance Scanner
+    theme: smart
+    team_name: Relay Racers
+    image: /images/projects/mems2000-fall2024/fingerprint-scanner.jpg
+    thumb: /images/thumbs/projects/mems2000-fall2024/fingerprint-scanner.jpg
+    video: /videos/projects/mems2000-fall2024/fingerprint-scanner.mp4
+    summary: "A fingerprint scanner for signing in to class. Students register their fingerprints once, and the system can store up to 127 of them. Signing in with a fingerprint counts attendance and stops anyone from signing in for an absent friend, with no attendance code or quiz needed."
+    parts: [Arduino, Fingerprint sensor, Attendance logging]
+
+  - title: Ping-Pong Ball Launcher
+    theme: games
+    image: /images/projects/mems2000-fall2024/ping-pong-launcher.jpg
+    thumb: /images/thumbs/projects/mems2000-fall2024/ping-pong-launcher.jpg
+    video: /videos/projects/mems2000-fall2024/ping-pong-launcher.mp4
+    summary: "A machine that feeds ping-pong balls from a large 3D-printed hopper and fires them across the room with a spinning launch wheel. A stepper motor controls the feed, motor drivers run the launcher, and the team tested different launch angles."
+    parts: [Arduino, Stepper motor, Launch wheel motors, Motor drivers, 3D printing]
+
+  - title: Touchless Hand Sanitizer Dispenser
+    theme: smart
+    image: /images/projects/mems2000-fall2024/sanitizer-dispenser.jpg
+    thumb: /images/thumbs/projects/mems2000-fall2024/sanitizer-dispenser.jpg
+    video: /videos/projects/mems2000-fall2024/sanitizer-dispenser.mp4
+    summary: "A hands-free sanitizer dispenser. An ultrasonic sensor detects a hand, and a small pump draws sanitizer from the bottle through tubing to the nozzle, so no one has to touch a pump."
+    parts: [Arduino, Ultrasonic sensor, Pump, Tubing]
+
+  - title: Automatic Fish Feeder
+    theme: smart
+    platform: Arduino Uno
+    image: /images/projects/mems2000-fall2024/fish-feeder.jpg
+    thumb: /images/thumbs/projects/mems2000-fall2024/fish-feeder.jpg
+    video: /videos/projects/mems2000-fall2024/fish-feeder.mp4
+    summary: "A feeder that sits on top of a home aquarium. A motor turns a small cup to drop fish food into the tank, so the fish are fed without anyone there to do it."
+    parts: [Arduino Uno, Motor-driven food cup, Aquarium mount]
+
+  - title: Ball Launcher
+    theme: games
+    team_name: Group Resistors
+    team: [Steven Xiao, Baiming Zhang, Ye Huang, Jimmy Zhan]
+    image: /images/projects/mems2000-fall2024/ball-launcher.jpg
+    thumb: /images/thumbs/projects/mems2000-fall2024/ball-launcher.jpg
+    video: /videos/projects/mems2000-fall2024/ball-launcher.mp4
+    summary: "A ball-launching machine built from wood and cardboard. A spinning wheel sends small foam balls out through a clear tube, and an ultrasonic sensor is part of the control circuit. Team roles: coding, manufacturing, design and debugging, and assembly."
+    parts: [Arduino, Ultrasonic sensor, Launch wheel, Woodworking]
+
+  - title: Wireless Controlled Robot
+    theme: robots
+    team: [Melina, Maddy, Cathy, Genevieve, Nick]
+    image: /images/projects/mems2000-fall2024/wireless-robot.jpg
+    thumb: /images/thumbs/projects/mems2000-fall2024/wireless-robot.jpg
+    video: /videos/projects/mems2000-fall2024/wireless-robot.mp4
+    summary: "A small robot car driven from a smartphone. The team built the controls in the Blynk app, so the robot can be steered wirelessly across the room."
+    parts: [Blynk phone app, Wireless control, DC motors]
+
+  - title: Autonomous Ambulance Robot
+    theme: robots
+    platform: Arduino Uno
+    team_name: Ohm Sweet Ohm
+    team: [Yahir Dominguez, Jacob Tenorio, Sam Herrea, Jorge Del Angel, Luis Garcia, Enrique Garcia]
+    image: /images/projects/mems2000-fall2024/ambulance-robot.jpg
+    thumb: /images/thumbs/projects/mems2000-fall2024/ambulance-robot.jpg
+    video: /videos/projects/mems2000-fall2024/ambulance-robot.mp4
+    summary: "A self-driving toy ambulance. An ultrasonic sensor detects obstacles so the vehicle can turn away from them, while flashing LED lights and a buzzer siren make it look and sound like the real thing."
+    parts: [Arduino Uno, Ultrasonic sensor, DC motors and driver, LED lights, Buzzer]
+
+  - title: Automatic Pill Dispenser
+    theme: smart
+    image: /images/projects/mems2000-fall2024/pill-dispenser.jpg
+    thumb: /images/thumbs/projects/mems2000-fall2024/pill-dispenser.jpg
+    video: /videos/projects/mems2000-fall2024/pill-dispenser.mp4
+    summary: "A rotating dispenser with compartments for several doses. At the set time it releases a pill, lights an LED, and sounds a buzzer to remind the user. A button switches the LCD back to the clock, and the device resets after a set number of pills so it can be refilled."
+    parts: [Arduino, Rotating compartments, LCD clock, LED, Buzzer, Push button]
+
+  - title: Sous Vide Cooker
+    theme: smart
+    team_name: Spark Squad
+    image: /images/projects/mems2000-fall2024/sous-vide.jpg
+    thumb: /images/thumbs/projects/mems2000-fall2024/sous-vide.jpg
+    video: /videos/projects/mems2000-fall2024/sous-vide.mp4
+    summary: "A homemade sous vide cooker that keeps a water bath at a steady temperature to cook food sealed in a bag. The team tested it the best way possible: by cooking a steak and searing it in a pan."
+    parts: [Arduino, Water bath heater, Temperature control code]
+
+  - title: Smart Alarm Clock
+    theme: smart
+    team: [John Benke, Joshua Berner, Ben Durkovic, Andre Le, Anthen Primus]
+    image: /images/projects/mems2000-fall2024/alarm-clock.jpg
+    thumb: /images/thumbs/projects/mems2000-fall2024/alarm-clock.jpg
+    video: /videos/projects/mems2000-fall2024/alarm-clock.mp4
+    summary: "An alarm clock in a custom case. The LCD shows the day and the alarm time, buttons on top set the alarms, and two speakers sound the alarm."
+    parts: [Arduino, LCD display, Push buttons, Speakers]
+
+  - title: Maze-Solving Robot
+    theme: robots
+    image: /images/projects/mems2000-fall2024/maze-robot.jpg
+    thumb: /images/thumbs/projects/mems2000-fall2024/maze-robot.jpg
+    video: /videos/projects/mems2000-fall2024/maze-robot.mp4
+    summary: "A robot that finds its own way through a 5 by 10 cardboard maze. Ultrasonic sensors measure the distance to the walls, and the code follows the right-hand rule, with extra corrections to keep the robot straight and recover from mistakes."
+    parts: [Arduino, Ultrasonic sensors, DC motors, Right-hand rule algorithm]
+
+  - title: Line Following Robot
+    theme: robots
+    team: [Gracie Steinmeyer, Ephraim Weiss, Noah Zheng, Monica Bi, Ruby Choi, Teddy Greensfelder]
+    image: /images/projects/mems2000-fall2024/line-following-robot.jpg
+    thumb: /images/thumbs/projects/mems2000-fall2024/line-following-robot.jpg
+    video: /videos/projects/mems2000-fall2024/line-following-robot.mp4
+    summary: "A small two-wheel robot that follows a curving black tape line on the floor. Infrared sensors under the front read the line, and the robot steers to stay on it."
+    parts: [Arduino, Infrared line sensors, DC motors, Motor driver]
+
+  - title: Line-Tracking Robot Car
+    theme: robots
+    image: /images/projects/mems2000-fall2024/line-tracking-car.jpg
+    thumb: /images/thumbs/projects/mems2000-fall2024/line-tracking-car.jpg
+    video: /videos/projects/mems2000-fall2024/line-tracking-car.mp4
+    summary: "A four-wheel car with servo steering that tracks a tape line around the floor using an infrared sensor array, with a small digital display on board. When a motor wire came loose during testing, the team soldered it back on and kept going."
+    parts: [Arduino, Infrared sensor array, Servo steering, 7-segment display]
+
+  - title: Mecanum-Wheel Robot Car
+    theme: robots
+    image: /images/projects/mems2000-fall2024/mecanum-car.jpg
+    thumb: /images/thumbs/projects/mems2000-fall2024/mecanum-car.jpg
+    video: /videos/projects/mems2000-fall2024/mecanum-car.mp4
+    summary: "A four-wheel robot car with mecanum wheels, special wheels with angled rollers that let a vehicle move in any direction. The team programmed it in the Arduino IDE and tested it driving across an open floor."
+    parts: [Arduino, Mecanum wheels, DC motors, Motor drivers]

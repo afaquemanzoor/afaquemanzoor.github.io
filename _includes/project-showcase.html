@@ -6,6 +6,7 @@
 
 
 {% assign projects = site.data.student_projects[include.key] %}
+{% assign n_clips = 0 %}{% for p in projects %}{% if p.video %}{% assign n_clips = n_clips | plus: 1 %}{% endif %}{% endfor %}
 {% assign n_students = 0 %}{% for p in projects %}{% assign n_students = n_students | plus: p.team.size %}{% endfor %}
 {% assign n_boards = projects | map: "platform" | uniq | size %}
 {% assign themes = "games|Games and music;smart|Smart home and everyday life;robots|Robots, vehicles and sensing" | split: ";" %}
@@ -33,6 +34,11 @@
   .sp-photo { position: relative; aspect-ratio: 4 / 3; overflow: hidden; cursor: zoom-in; background: #eee; }
   .sp-photo img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.4s; }
   .sp-card:hover .sp-photo img { transform: scale(1.04); }
+  .sp-photo video { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .sp-play { position: absolute; bottom: 10px; right: 10px; background: rgba(0,0,0,0.65); color: #fff; font-size: 0.72rem; font-weight: 700;
+             padding: 3px 10px; border-radius: 999px; pointer-events: none; transition: opacity 0.3s; }
+  .sp-photo.is-playing .sp-play { opacity: 0; }
+  .sp-zoom video { max-width: 92vw; max-height: 82vh; border-radius: 8px; background: #000; }
   .sp-badge { position: absolute; top: 10px; left: 10px; background: rgba(0,0,0,0.65); color: #fff; font-size: 0.72rem; font-weight: 700;
               padding: 3px 10px; border-radius: 999px; letter-spacing: 0.03em; }
   .sp-body { padding: 16px; display: flex; flex-direction: column; flex: 1; }
@@ -43,7 +49,7 @@
   .sp-parts { display: flex; flex-wrap: wrap; gap: 6px; }
   .sp-parts .cv-chip { font-size: 0.72rem; padding: 2px 9px; }
   .sp-note { margin-top: 26px; padding: 16px 18px; border-radius: 12px; border: 1px solid var(--cv-line); font-size: 0.9rem; line-height: 1.6; }
-  .sp-zoom { position: fixed; inset: 0; z-index: 9999; background: rgba(0,0,0,0.9); display: none; align-items: center; justify-content: center;
+  .sp-zoom { position: fixed; inset: 0; z-index: 9999; background: rgba(0,0,0,0.96); display: none; align-items: center; justify-content: center;
              flex-direction: column; gap: 10px; cursor: zoom-out; padding: 20px; }
   .sp-zoom.is-open { display: flex; }
   .sp-zoom img { width: auto !important; height: auto !important; max-width: 92vw; max-height: 82vh; border-radius: 8px; }
@@ -68,8 +74,12 @@
 
   <div class="cv-stats">
     <div class="cv-stat"><b>{{ projects | size }}</b><span>Team projects</span></div>
+    {% if n_clips > 0 %}
+    <div class="cv-stat"><b>{{ n_clips }}</b><span>Short project videos</span></div>
+    {% else %}
     <div class="cv-stat"><b>{{ n_students }}</b><span>Students</span></div>
     <div class="cv-stat"><b>{{ n_boards }}</b><span>Types of microcontroller boards</span></div>
+    {% endif %}
     <div class="cv-stat"><b>$100</b><span>Approximate budget per team</span></div>
   </div>
 
@@ -81,13 +91,19 @@
   <div class="sp-grid">
     {% for p in projects %}
     <article class="sp-card" data-theme="{{ p.theme }}">
-      <div class="sp-photo" data-full="{{ base_path }}{{ p.image }}" data-cap="{{ p.title }} by {{ p.team | join: ', ' }}">
+      {% capture who %}{% if p.team %}{{ p.team | join: ", " }}{% elsif p.team_name %}Team {{ p.team_name }}{% endif %}{% endcapture %}
+      <div class="sp-photo" data-full="{{ base_path }}{{ p.image }}" {% if p.video %}data-video="{{ base_path }}{{ p.video }}"{% endif %} data-cap="{{ p.title }}{% if who != '' %} by {{ who }}{% endif %}">
+        {% if p.video %}
+        <video class="sp-video" muted loop playsinline preload="none" poster="{{ base_path }}{{ p.thumb }}" aria-label="Short video of {{ p.title }}" style="object-position: {{ p.focus | default: 'center' }};"><source src="{{ base_path }}{{ p.video }}" type="video/mp4"></video>
+        <span class="sp-play"><i class="fas fa-play" aria-hidden="true"></i> Video</span>
+        {% else %}
         <img src="{{ base_path }}{{ p.thumb }}" alt="{{ p.title }}, MEMS 2000 student project" loading="lazy" style="object-position: {{ p.focus | default: 'center' }};">
-        <span class="sp-badge">{{ p.platform }}</span>
+        {% endif %}
+        {% if p.platform %}<span class="sp-badge">{{ p.platform }}</span>{% endif %}
       </div>
       <div class="sp-body">
         <h2>{{ p.title }}</h2>
-        <div class="sp-team"><i class="fas fa-users" aria-hidden="true"></i><span>{{ p.team | join: ", " }}</span></div>
+        {% if p.team or p.team_name %}<div class="sp-team"><i class="fas fa-users" aria-hidden="true"></i><span>{% if p.team_name %}<b>{{ p.team_name }}</b>{% if p.team %}: {% endif %}{% endif %}{{ p.team | join: ", " }}</span></div>{% endif %}
         <p class="sp-sum">{{ p.summary }}</p>
         <div class="sp-parts">{% for part in p.parts %}<span class="cv-chip">{{ part }}</span>{% endfor %}</div>
       </div>
@@ -102,7 +118,7 @@
 
 </div>
 
-<div class="sp-zoom" id="sp-zoom" role="dialog" aria-label="Enlarged project photo"><img alt=""><p></p></div>
+<div class="sp-zoom" id="sp-zoom" role="dialog" aria-label="Enlarged project photo or video"><img alt=""><video controls muted loop playsinline hidden></video><p></p></div>
 
 <script>
 (function () {
@@ -115,13 +131,34 @@
     });
   });
   var zoom = document.getElementById("sp-zoom"); document.body.appendChild(zoom);
+  var zImg = zoom.querySelector("img"), zVid = zoom.querySelector("video");
+  function closeZoom() { zoom.classList.remove("is-open"); zVid.pause(); }
   document.querySelectorAll(".sp-photo").forEach(function (ph) {
     ph.addEventListener("click", function () {
-      zoom.querySelector("img").src = ph.dataset.full; zoom.querySelector("p").textContent = ph.dataset.cap;
+      if (ph.dataset.video) { zImg.hidden = true; zVid.hidden = false; zVid.src = ph.dataset.video; zVid.play().catch(function () {}); }
+      else { zVid.hidden = true; zVid.pause(); zImg.hidden = false; zImg.src = ph.dataset.full; }
+      zoom.querySelector("p").textContent = ph.dataset.cap;
       zoom.classList.add("is-open");
     });
   });
-  zoom.addEventListener("click", function () { zoom.classList.remove("is-open"); });
-  document.addEventListener("keydown", function (e) { if (e.key === "Escape") zoom.classList.remove("is-open"); });
+  zoom.addEventListener("click", function (e) { if (e.target !== zVid) closeZoom(); });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape") closeZoom(); });
+
+  // Play each short clip silently while its card is on screen; pause it when scrolled away.
+  var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var vids = Array.prototype.slice.call(document.querySelectorAll(".sp-video"));
+  function play(v) { v.play().then(function () { v.parentNode.classList.add("is-playing"); }).catch(function () {}); }
+  function stop(v) { v.pause(); v.parentNode.classList.remove("is-playing"); }
+  if (!reduce && "IntersectionObserver" in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) { if (en.isIntersecting && !en.target.closest(".cv-hide")) play(en.target); else stop(en.target); });
+    }, { threshold: 0.5 });
+    vids.forEach(function (v) { io.observe(v); });
+  } else {
+    vids.forEach(function (v) {
+      v.parentNode.addEventListener("mouseenter", function () { play(v); });
+      v.parentNode.addEventListener("mouseleave", function () { stop(v); });
+    });
+  }
 })();
 </script>
