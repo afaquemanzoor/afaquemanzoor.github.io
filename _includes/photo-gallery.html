@@ -1,0 +1,69 @@
+{% comment %}
+  Photo gallery with a click-to-enlarge viewer.
+  Usage: {% include photo-gallery.html id="stem2026" photos=site.data.galleries.stem2026 %}
+  Each photo needs: src, alt, caption
+{% endcomment %}
+{% include base_path %}
+<div class="pg" id="pg-{{ include.id }}">
+  {% for ph in include.photos %}
+  <figure class="pg-item{% if forloop.first %} pg-lead{% endif %}" data-i="{{ forloop.index0 }}">
+    <img src="{{ base_path }}{{ ph.src }}" alt="{{ ph.alt | escape }}" loading="lazy">
+    <figcaption>{{ ph.caption }}</figcaption>
+  </figure>
+  {% endfor %}
+</div>
+<div class="pg-box" id="pg-box-{{ include.id }}" role="dialog" aria-label="Photo viewer">
+  <button class="pg-close" type="button" aria-label="Close">&times;</button>
+  <button class="pg-nav pg-prev" type="button" aria-label="Previous photo">&#8249;</button>
+  <figure><img alt=""><figcaption></figcaption></figure>
+  <button class="pg-nav pg-next" type="button" aria-label="Next photo">&#8250;</button>
+</div>
+<style>
+  .pg { display: grid; grid-template-columns: repeat(3, 1fr); grid-auto-rows: 170px; gap: 10px; margin: 16px 0; }
+  .pg-item { position: relative; margin: 0; border-radius: 12px; overflow: hidden; cursor: zoom-in; background: #ddd; }
+  .pg-item.pg-lead { grid-column: span 2; grid-row: span 2; }
+  .pg-item img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.4s; display: block; }
+  .pg-item:hover img { transform: scale(1.05); }
+  .pg-item figcaption { position: absolute; left: 0; right: 0; bottom: 0; padding: 26px 10px 8px; color: #fff; font-size: 0.78rem; font-weight: 600;
+                        font-family: inherit; line-height: 1.3; background: linear-gradient(transparent, rgba(0,0,0,0.72)); }
+  .pg-box { position: fixed; inset: 0; z-index: 9999; background: rgba(0,0,0,0.9); display: none; align-items: center; justify-content: center; }
+  .pg-box.is-open { display: flex; }
+  .pg-box figure { margin: 0 !important; display: flex !important; flex-direction: column; align-items: center; text-align: center; max-width: 88vw; }
+  .pg-box img { width: auto !important; height: auto !important; max-width: 88vw; max-height: 80vh; border-radius: 8px; }
+  .pg-box figcaption { color: #fff; font-size: 0.95rem; margin-top: 10px; font-family: inherit; }
+  .pg-nav, .pg-close { position: absolute; background: rgba(255,255,255,0.15); color: #fff; border: 0; cursor: pointer; border-radius: 50%; }
+  .pg-nav { top: 50%; transform: translateY(-50%); width: 46px; height: 46px; font-size: 1.8rem; line-height: 1; }
+  .pg-prev { left: 16px; } .pg-next { right: 16px; }
+  .pg-close { top: 16px; right: 16px; width: 40px; height: 40px; font-size: 1.6rem; line-height: 1; }
+  .pg-nav:hover, .pg-close:hover { background: rgba(255,255,255,0.3); }
+  @media (max-width: 700px) {
+    .pg { grid-template-columns: repeat(2, 1fr); grid-auto-rows: 140px; }
+    .pg-item.pg-lead { grid-column: span 2; grid-row: span 2; }
+  }
+</style>
+<script>
+(function () {
+  var grid = document.getElementById("pg-{{ include.id }}");
+  var box = document.getElementById("pg-box-{{ include.id }}");
+  if (!grid || !box) return;
+  document.body.appendChild(box);
+  var items = Array.prototype.slice.call(grid.querySelectorAll(".pg-item"));
+  var img = box.querySelector("img"), cap = box.querySelector("figcaption"), cur = 0;
+  function show(i) {
+    cur = (i + items.length) % items.length;
+    var src = items[cur].querySelector("img");
+    img.src = src.src; img.alt = src.alt; cap.textContent = items[cur].querySelector("figcaption").textContent;
+    box.classList.add("is-open");
+  }
+  function close() { box.classList.remove("is-open"); }
+  items.forEach(function (it, i) { it.addEventListener("click", function () { show(i); }); });
+  box.querySelector(".pg-prev").addEventListener("click", function (e) { e.stopPropagation(); show(cur - 1); });
+  box.querySelector(".pg-next").addEventListener("click", function (e) { e.stopPropagation(); show(cur + 1); });
+  box.querySelector(".pg-close").addEventListener("click", close);
+  box.addEventListener("click", function (e) { if (e.target === box) close(); });
+  document.addEventListener("keydown", function (e) {
+    if (!box.classList.contains("is-open")) return;
+    if (e.key === "Escape") close(); if (e.key === "ArrowLeft") show(cur - 1); if (e.key === "ArrowRight") show(cur + 1);
+  });
+})();
+</script>

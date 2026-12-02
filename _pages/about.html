@@ -94,7 +94,7 @@ redirect_from:
   .hm-lightbox { position: fixed; inset: 0; background: rgba(0,0,0,0.85); display: none; align-items: center; justify-content: center; z-index: 9999;
                  padding: 30px; cursor: zoom-out; flex-direction: column; gap: 10px; }
   .hm-lightbox.is-open { display: flex; }
-  .hm-lightbox img { max-width: 92vw; max-height: 82vh; background: #fff; border-radius: 8px; }
+  .hm-lightbox img { width: auto !important; height: auto !important; max-width: 92vw; max-height: 82vh; background: #fff; border-radius: 8px; }
   .hm-lightbox p { color: #fff; font-size: 0.9rem; text-align: center; max-width: 800px; margin: 0; }
 
   @media (max-width: 900px) {
@@ -266,6 +266,7 @@ redirect_from:
 <script>
 (function () {
   var box = document.getElementById("hm-lightbox");
+  document.body.appendChild(box);
   var boxImg = box.querySelector("img"), boxCap = box.querySelector("p");
   document.querySelectorAll("[data-full]").forEach(function (el) {
     el.addEventListener("click", function () {

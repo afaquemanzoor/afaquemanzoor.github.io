@@ -14,6 +14,10 @@ author_profile: true
   .tc-photo figcaption { position: absolute; left: 0; right: 0; bottom: 0; padding: 30px 16px 12px; color: #fff; font-family: inherit;
                          font-size: 0.9rem; font-weight: 600; background: linear-gradient(transparent, rgba(0,0,0,0.7)); }
   .tc-dev-img { display: block; width: 100%; max-width: 420px; border-radius: 10px; margin-top: 8px; }
+  .tc-outreach { display: grid; grid-template-columns: 2fr 1fr; gap: 16px; align-items: start; }
+  .tc-outreach h3 { margin: 0 0 6px; font-size: 1.05rem; }
+  .tc-outreach p { font-size: 0.92rem; line-height: 1.6; margin: 0 0 8px; }
+  @media (max-width: 800px) { .tc-outreach { grid-template-columns: 1fr; } }
   .tc-pillars { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; margin: 14px 0; }
   .tc-pillar { border: 1px solid var(--cv-line); border-radius: 10px; padding: 14px; }
   .tc-pillar i { color: var(--cv-accent); font-size: 1.2rem; }
@@ -255,10 +259,15 @@ author_profile: true
 
   <section class="cv-section" id="outreach">
     <h2><i class="fas fa-robot" aria-hidden="true"></i> Outreach</h2>
-    <div class="cv-cards">
-      <div class="cv-card"><b>STEM Robotics Workshops for K-12 Students</b><span>McKelvey School of Engineering. Students aged 7 to 17 build and control their own robots with STEM kits. Held every year.</span></div>
+    <div class="tc-outreach">
+      <div>
+        <h3>STEM Robotics Workshops for K-12 Students</h3>
+        <p>In July 2025 and again in July 2026, I ran hands-on robotics sessions for students aged 7 to 17 at the McKelvey School of Engineering. After a short talk on what robots are made of and how they are used, each student gets a STEM kit to build and control their own robot. The photos below are from the 2026 workshop.</p>
+        <p>Read more: <a href="{{ base_path }}/talks/">2026 and 2025 workshops in News &rarr;</a></p>
+      </div>
       <div class="cv-card"><b>IEEE St. Louis Section Events</b><span>Organized student and member events, including the Black Box Competition.</span></div>
     </div>
+    {% include photo-gallery.html id="stem2026-teach" photos=site.data.galleries.stem2026 %}
   </section>
 
   <section class="cv-section" id="interests">

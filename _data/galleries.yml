@@ -1,0 +1,20 @@
+# Photo galleries used on the site. Add a new gallery by adding a new name with a list of photos.
+stem2026:
+  - src: /images/outreach/stem-robotics-2026-1.jpg
+    alt: Afaque Manzoor presenting a slide on robot components to K-12 students
+    caption: "What makes a robot? Sensors, controller, actuators, battery, and software"
+  - src: /images/outreach/stem-robotics-2026-2.jpg
+    alt: Afaque Manzoor talking with students in a WashU lecture hall
+    caption: Talking about how robots are used in everyday life
+  - src: /images/outreach/stem-robotics-2026-3.jpg
+    alt: Afaque Manzoor helping a student assemble a robot kit
+    caption: Building a robot together, step by step
+  - src: /images/outreach/stem-robotics-2026-4.jpg
+    alt: A student assembling parts of a robot kit with an instruction booklet
+    caption: Every participant built their own robot from a STEM kit
+  - src: /images/outreach/stem-robotics-2026-5.jpg
+    alt: Afaque Manzoor sketching on a whiteboard for students
+    caption: Sketching ideas on the whiteboard
+  - src: /images/outreach/stem-robotics-2026-6.jpg
+    alt: Students aged 7 to 17 with robot kits in a WashU lecture hall
+    caption: Students aged 7 to 17 at the McKelvey School of Engineering
