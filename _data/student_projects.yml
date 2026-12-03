@@ -78,6 +78,7 @@ mems2000_fall2025:
     team: [Aidan Moriarty, Kyler Kosanke, Sam Waggoner, Quinn Close]
     image: /images/projects/mems2000-fall2025/solar-charger.jpg
     thumb: /images/thumbs/projects/mems2000-fall2025/solar-charger.jpg
+    video: /videos/projects/mems2000-fall2025/solar-charger.mp4
     summary: "A portable charger that stores energy from two solar panels in a LiPo battery and charges a phone through USB-C. A boost converter holds the output at 5 V, and an ESP32 measures current and battery voltage and shows them on a small OLED screen."
     parts: [ESP32, Solar panels, LiPo battery, Boost converter, Current sensor, OLED display]
 
@@ -87,6 +88,7 @@ mems2000_fall2025:
     team: [Jason Ribatt, Liam Smith, Ian Murphy, Sean Green, Drew Koval, Sam Shiller, Eduardo Luna, Nolan Nester]
     image: /images/projects/mems2000-fall2025/cyclone-game.jpg
     thumb: /images/thumbs/projects/mems2000-fall2025/cyclone-game.jpg
+    video: /videos/projects/mems2000-fall2025/cyclone-game.mp4
     summary: "A version of the classic arcade game. A light races around a ring of LEDs, and the player must hit the button when it reaches the green LED. Each hit raises the level and the speed. The level is shown on a mechanical seven-segment display whose segments are moved by servo motors."
     parts: [Arduino Mega, LED ring, Servo motors, Mechanical 7-segment display, 3D printing]
 
@@ -106,6 +108,7 @@ mems2000_fall2025:
     team: [Camila Aguirre, Mario Alliey, Angela Lim, Sophia Xu, Ruth Yu, Ruby Corzine, Katherine Uzzle, Aleksei Juracsik]
     image: /images/projects/mems2000-fall2025/arduino-guitar.jpg
     thumb: /images/thumbs/projects/mems2000-fall2025/arduino-guitar.jpg
+    video: /videos/projects/mems2000-fall2025/arduino-guitar.mp4
     summary: "A guitar-like instrument with a 3D-printed body. Five colored buttons act as frets and a strum bar presses a switch to play the note. Two knobs adjust the volume and tuning, and the sound comes from piezo speakers."
     parts: [Arduino Uno R4, Push buttons, Potentiometers, Piezo speakers, 3D printing]
 
@@ -133,6 +136,7 @@ mems2000_fall2025:
     team: [Jackson Shurman, Jonathan Young, Romeo Merida Avila]
     image: /images/projects/mems2000-fall2025/memory-game.jpg
     thumb: /images/thumbs/projects/mems2000-fall2025/memory-game.jpg
+    video: /videos/projects/mems2000-fall2025/memory-game.mp4
     summary: "A memory game with five arcade-style buttons and matching lights. The Arduino flashes a random pattern, and the player repeats it. Each correct round adds a step, and a wrong press ends the game and resets it."
     parts: [Arduino Uno, Arcade buttons, LEDs, 9 V battery]
 
@@ -142,6 +146,7 @@ mems2000_fall2025:
     team: [Pachie Ackerman-Bennett, Jared Mastillo, Brant Weir, Nazifa Younus, Aisha Bah, Fadhimah Mohamed, Amiel Silbol, Maxwell Fargo]
     image: /images/projects/mems2000-fall2025/plant-robot.jpg
     thumb: /images/thumbs/projects/mems2000-fall2025/plant-robot.jpg
+    video: /videos/projects/mems2000-fall2025/plant-robot.mp4
     summary: "A small robot that carries a potted plant to the brightest spot in a room. It drives to four locations, measures the light at each with a light-dependent resistor, and then returns to the brightest one, much like a solar tracker."
     parts: [ESP8266, Light sensor (LDR), Robot chassis, DC motors, Battery pack]
 
@@ -160,6 +165,7 @@ mems2000_fall2025:
     team: [Hattie Bond, Alex Feingold-Black, Matthew Brouillet, Evan Guyer, Levi Moore, Ethan Venable]
     image: /images/projects/mems2000-fall2025/fm-radio.jpg
     thumb: /images/thumbs/projects/mems2000-fall2025/fm-radio.jpg
+    video: /videos/projects/mems2000-fall2025/fm-radio.mp4
     summary: "A working FM radio built for under $100. A radio module receives the stations, the Arduino handles tuning and the display, two switches change the station, and an audio amplifier drives a pair of speakers in a compact case."
     parts: [Arduino Uno, FM radio module, Audio amplifier, LCD display, Speakers]
 
@@ -188,6 +194,7 @@ mems2000_fall2025:
     team: [Rachel Benitez Borrego, Daniel Restrebada, Axel Ponce-Diaz, Jordi Rodriguez, Jesse Koeppel]
     image: /images/projects/mems2000-fall2025/countdown-timer.jpg
     thumb: /images/thumbs/projects/mems2000-fall2025/countdown-timer.jpg
+    video: /videos/projects/mems2000-fall2025/countdown-timer.mp4
     summary: "A timer set with a keypad that counts down on an LCD screen. When time is up, an RGB LED plays a changing light pattern and a motor spins to strike a bell. A transistor drives the motor, with a flyback diode to protect the circuit."
     parts: [Arduino Mega, Keypad, LCD display, RGB LED, DC motor and bell, Transistor]
 
@@ -197,6 +204,7 @@ mems2000_fall2025:
     team: [Olivia Clemons, Kayla Cooper, Linda De La Cruz, Serafin Juarez, Michelle Lin, Arianna Nelson, Harumi Palomino]
     image: /images/projects/mems2000-fall2025/voice-vehicle.jpg
     thumb: /images/thumbs/projects/mems2000-fall2025/voice-vehicle.jpg
+    video: /videos/projects/mems2000-fall2025/voice-vehicle.mp4
     summary: "A two-level robot car that drives on spoken commands. A speech recognition module with a microphone turns words into driving actions for the two DC motors, An ultrasonic sensor at the front detects objects, and an LCD screen shows messages and the measured distance."
     parts: [Arduino Uno, Speech recognition module, DC motors, Ultrasonic sensor, LCD display]
 
@@ -215,6 +223,7 @@ mems2000_fall2025:
     team: [Brayan Reyes, Gabriel Campillo, Gemma Lanzillo, Erick Ruiz Labra, Halle Hirschman, Zahid Ordonez]
     image: /images/projects/mems2000-fall2025/voice-lamp.jpg
     thumb: /images/thumbs/projects/mems2000-fall2025/voice-lamp.jpg
+    video: /videos/projects/mems2000-fall2025/voice-lamp.mp4
     focus: center 40%
     summary: "A lamp that responds to the words \"on\" and \"sleep\". A voice recognition module sends a signal to the Arduino, which safely switches the mains-powered lamp through a relay, showing how a low-power microcontroller can control a high-power device."
     parts: [Arduino Uno R4 WiFi, Voice recognition module, Relay switch]
