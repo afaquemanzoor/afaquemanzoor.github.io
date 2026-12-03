@@ -1,0 +1,365 @@
+---
+layout: archive
+title: "Research"
+permalink: /research/
+author_profile: true
+description: "Research of Dr. Afaque Manzoor: bio-inspired soft robots, flexible and wearable sensors, organ-on-a-chip biosensing, and energy materials, with labs, funding, and current work at Washington University in St. Louis."
+---
+
+{% include base_path %}
+{% include cv-style.html %}
+{% assign R = base_path | append: "/images/research/" %}
+{% assign W = base_path | append: "/images/papers/web/" %}
+{% assign n_pubs = site.publications | size %}
+{% assign n_rob = site.publications | where: "topic", "robotics" | size %}
+{% assign n_sen = site.publications | where: "topic", "sensors" | size %}
+{% assign n_bio = site.publications | where: "topic", "biomedical" | size %}
+{% assign n_ene = site.publications | where: "topic", "energy" | size %}
+
+<style>
+  .rs-hero { display: grid; grid-template-columns: 1.1fr 1fr; gap: 26px; align-items: center; margin-bottom: 22px; }
+  .rs-kicker { font-size: 0.78rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--cv-accent); }
+  .rs-hero h2 { font-size: 1.75rem; line-height: 1.2; margin: 6px 0 12px; border: 0; }
+  .rs-hero p { color: var(--cv-muted); font-size: 0.97rem; line-height: 1.6; margin: 0 0 12px; }
+  .rs-mosaic { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 150px 150px; gap: 8px; }
+  .rs-mosaic figure { margin: 0; position: relative; border-radius: 12px; overflow: hidden; background: #f3f5f8; cursor: zoom-in; }
+  .rs-mosaic img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.4s; }
+  .rs-mosaic figure:hover img { transform: scale(1.05); }
+  .rs-mosaic figcaption { position: absolute; left: 8px; bottom: 8px; background: rgba(0,0,0,0.68); color: #fff; font-size: 0.7rem; font-weight: 700; padding: 2px 9px; border-radius: 999px; }
+
+  /* Research map: methods, themes, applications */
+  .rs-map { display: grid; grid-template-columns: 1fr 1.25fr 1fr; gap: 14px; align-items: stretch; margin: 8px 0 6px; }
+  .rs-col h4 { margin: 0 0 8px; font-size: 0.78rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--cv-muted); text-align: center; }
+  .rs-col ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 7px; height: calc(100% - 26px); justify-content: center; }
+  .rs-col li { border: 1px solid var(--cv-line); border-radius: 10px; padding: 7px 10px; font-size: 0.84rem; text-align: center; background: var(--global-bg-color, #fff); }
+  .rs-col.rs-mid li { border: 0; color: #fff; font-weight: 700; font-size: 0.92rem; padding: 12px 10px; }
+  .rs-col.rs-mid li a { color: #fff !important; text-decoration: none; }
+  .rs-t1, .rs-col.rs-mid li.rs-t1 { background: linear-gradient(135deg, #2f80c9, #2563a8); }
+  .rs-t2, .rs-col.rs-mid li.rs-t2 { background: linear-gradient(135deg, #16a085, #11806b); }
+  .rs-t3, .rs-col.rs-mid li.rs-t3 { background: linear-gradient(135deg, #c0587e, #9c3e62); }
+  .rs-t4, .rs-col.rs-mid li.rs-t4 { background: linear-gradient(135deg, #d08b2c, #ad6f17); }
+  .rs-arrows { display: none; }
+  @media (min-width: 761px) {
+    .rs-col.rs-mid { position: relative; }
+    .rs-col.rs-mid::before, .rs-col.rs-mid::after { content: "\2192"; position: absolute; top: 50%; font-size: 1.4rem; color: var(--cv-accent); transform: translateY(-50%); }
+    .rs-col.rs-mid::before { left: -15px; }
+    .rs-col.rs-mid::after { right: -15px; }
+  }
+
+  .rs-now { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .rs-now-card { border: 1px solid var(--cv-line); border-left: 4px solid var(--cv-accent); border-radius: 10px; padding: 14px 16px; }
+  .rs-now-card b { display: block; margin-bottom: 4px; }
+  .rs-now-card p { margin: 0; font-size: 0.9rem; color: var(--cv-muted); line-height: 1.55; }
+
+  .rs-theme { display: grid; grid-template-columns: 1fr 1.05fr; gap: 22px; align-items: start; padding: 18px 0; border-bottom: 1px solid var(--cv-line); }
+  .rs-theme:last-child { border-bottom: 0; }
+  .rs-theme.rs-flip .rs-gallery { order: 2; }
+  .rs-theme h3 { margin: 0 0 6px; font-size: 1.15rem; display: flex; align-items: center; gap: 8px; }
+  .rs-theme h3 .rs-dot { width: 12px; height: 12px; border-radius: 50%; display: inline-block; }
+  .rs-theme p { font-size: 0.93rem; line-height: 1.6; margin: 0 0 10px; }
+  .rs-theme ul { margin: 0 0 10px; padding-left: 18px; font-size: 0.9rem; }
+  .rs-theme li { margin: 4px 0; line-height: 1.45; }
+  .rs-theme li a { text-decoration: none; }
+  .rs-gallery { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .rs-gallery figure { margin: 0; border: 1px solid var(--cv-line); border-radius: 10px; overflow: hidden; background: #fff; cursor: zoom-in; }
+  .rs-gallery figure.rs-wide { grid-column: span 2; }
+  .rs-gallery img { width: 100%; height: 150px; object-fit: cover; display: block; }
+  .rs-gallery figure.rs-wide img { height: 210px; }
+  .rs-gallery figure.rs-contain img { object-fit: contain; background: #fff; }
+  .rs-gallery figcaption { font-size: 0.74rem; padding: 6px 9px; color: #555; background: #fafbfc; border-top: 1px solid #eef0f3; line-height: 1.35; }
+  .rs-more { font-size: 0.88rem; font-weight: 600; text-decoration: none; }
+
+  .rs-labs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+  .rs-lab { border: 1px solid var(--cv-line); border-radius: 12px; padding: 16px; display: flex; flex-direction: column; gap: 6px; }
+  .rs-lab .rs-when { font-size: 0.75rem; color: var(--cv-accent); background: var(--cv-soft); padding: 2px 10px; border-radius: 999px; align-self: flex-start; }
+  .rs-lab b { font-size: 1rem; }
+  .rs-lab span { font-size: 0.85rem; color: var(--cv-muted); }
+  .rs-lab p { margin: 4px 0 0; font-size: 0.88rem; line-height: 1.5; }
+
+  .rs-fund { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+  .rs-fund th, .rs-fund td { text-align: left; padding: 9px 10px; border-bottom: 1px solid var(--cv-line); vertical-align: top; }
+  .rs-fund th { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--cv-muted); }
+  .rs-fund td.rs-amt { font-weight: 700; color: var(--cv-accent); white-space: nowrap; }
+  .rs-role { display: inline-block; font-size: 0.72rem; font-weight: 700; padding: 1px 8px; border-radius: 999px; background: var(--cv-soft); color: var(--cv-accent); }
+
+  .rs-cta { border-radius: 14px; padding: 18px 20px; background: var(--cv-soft); display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; }
+  .rs-cta p { margin: 0; font-size: 0.93rem; max-width: 620px; }
+
+  .rs-zoom { position: fixed; inset: 0; z-index: 9999; background: rgba(10,14,20,0.92); display: none; align-items: center; justify-content: center; flex-direction: column; gap: 10px; padding: 20px; cursor: zoom-out; }
+  .rs-zoom.is-open { display: flex; }
+  .rs-zoom img { max-width: 94vw; max-height: 82vh; width: auto; height: auto; border-radius: 8px; background: #fff; }
+  .rs-zoom p { color: #fff; margin: 0; font-size: 0.92rem; text-align: center; max-width: 760px; }
+
+  html[data-theme="dark"] .rs-gallery figcaption { background: #1f2329; color: #c9ced6; border-top-color: #2c313a; }
+  html[data-theme="dark"] .rs-col:not(.rs-mid) li { background: transparent; }
+
+  @media (max-width: 760px) {
+    .rs-hero, .rs-theme, .rs-now { grid-template-columns: 1fr; }
+    .rs-theme.rs-flip .rs-gallery { order: 0; }
+    .rs-map { grid-template-columns: 1fr; }
+    .rs-labs { grid-template-columns: 1fr; }
+    .rs-mosaic { grid-template-rows: 120px 120px; }
+    .rs-fund th:nth-child(4), .rs-fund td:nth-child(4) { display: none; }
+  }
+</style>
+
+<div class="cv">
+
+  <div class="rs-hero">
+    <div>
+      <span class="rs-kicker">Research</span>
+      <h2>Soft robots that move like animals, and flexible sensors that feel like skin</h2>
+      <p>My research brings together soft robotics and flexible electronics. I design robots made of soft materials that swim and grasp the way animals do, and thin, stretchable sensors that measure strain, pressure, humidity, and temperature on the human body or on a robot. Most of this work is aimed at environmental monitoring, wearable health monitoring, and healthcare.</p>
+      <p>I started this work during my PhD at Jeju National University in the lab of Prof. Kyung Hyun Choi, continued it in the Advanced Micro Mechatronics and Energy (AMME) Lab that I founded at Sukkur IBA University, and continue it now at Washington University in St. Louis.</p>
+      <div class="cv-actions">
+        <a class="cv-btn" href="{{ base_path }}/publications/"><i class="fas fa-book-open" aria-hidden="true"></i> All publications</a>
+        <a class="cv-btn" href="{{ site.data.scholar.profile }}" target="_blank" rel="noopener"><i class="fas fa-graduation-cap" aria-hidden="true"></i> Google Scholar</a>
+        <a class="cv-btn" href="{{ base_path }}/mentoring/"><i class="fas fa-user-graduate" aria-hidden="true"></i> Students and mentoring</a>
+      </div>
+    </div>
+    <div class="rs-mosaic">
+      <figure data-full="{{ R }}frog-tank.jpg" data-cap="EXPOG, a 3D printed soft frog robot driven by shape memory alloy muscles, in its test tank (2021)"><img src="{{ R }}frog-tank.jpg" alt="Soft frog robot in a test tank" loading="lazy"><figcaption>Soft frog robot</figcaption></figure>
+      <figure data-full="{{ R }}manta.jpg" data-cap="Manta ray inspired soft robotic fish with Ecoflex pectoral fins, built with students at Sukkur IBA University (2024)"><img src="{{ R }}manta.jpg" alt="Manta ray inspired soft robot fish" loading="lazy"><figcaption>Manta ray robot</figcaption></figure>
+      <figure data-full="{{ R }}sensor-finger.jpg" data-cap="Stretchable liquid-type strain sensor tracking finger and wrist bending (2022)"><img src="{{ R }}sensor-finger.jpg" alt="Stretchable strain sensor on a gloved hand" loading="lazy"><figcaption>Stretchable sensor</figcaption></figure>
+      <figure data-full="{{ R }}organ-chip.jpg" data-cap="Microfluidic liver-on-a-chip with an embedded electrochemical albumin sensor (2021)"><img src="{{ R }}organ-chip.jpg" alt="Microfluidic chip with printed electrodes next to a coin" loading="lazy"><figcaption>Organ-on-a-chip</figcaption></figure>
+    </div>
+  </div>
+
+  <div class="cv-stats">
+    <div class="cv-stat"><b>{{ n_pubs }}</b><span>Publications</span></div>
+    <div class="cv-stat"><b>{{ site.data.scholar.citations | default: "1500+" }}</b><span>Citations (Google Scholar)</span></div>
+    <div class="cv-stat"><b>{{ site.data.scholar.hindex | default: "22" }}</b><span>h-index</span></div>
+    <div class="cv-stat"><b>5</b><span>Bio-inspired soft robots built</span></div>
+    <div class="cv-stat"><b>33</b><span>Students supervised in research</span></div>
+  </div>
+
+  <nav class="cv-nav" aria-label="Research sections">
+    <a href="#map">Overview</a>
+    <a href="#current">Current work</a>
+    <a href="#robots">Soft robots</a>
+    <a href="#sensors">Flexible sensors</a>
+    <a href="#chips">Organ-on-a-chip</a>
+    <a href="#energy">Energy materials</a>
+    <a href="#labs">Labs</a>
+    <a href="#funding">Funding</a>
+  </nav>
+
+  <section class="cv-section" id="map">
+    <h2><i class="fas fa-project-diagram" aria-hidden="true"></i> How My Research Fits Together</h2>
+    <p style="font-size:0.93rem; margin-top:0;">The same set of fabrication and testing methods feeds four research themes, and each theme serves real applications. Click a theme to jump to it.</p>
+    <div class="rs-map">
+      <div class="rs-col">
+        <h4>Methods</h4>
+        <ul>
+          <li>Multi-material and PolyJet 3D printing</li>
+          <li>Molding and casting of soft silicones</li>
+          <li>Printed electronics and electrospinning</li>
+          <li>SMA and pneumatic actuation</li>
+          <li>FEA in COMSOL and ANSYS</li>
+          <li>LabVIEW, myRIO and ESP32 data systems</li>
+        </ul>
+      </div>
+      <div class="rs-col rs-mid">
+        <h4>Research themes</h4>
+        <ul>
+          <li class="rs-t1"><a href="#robots">Bio-inspired soft robots</a></li>
+          <li class="rs-t2"><a href="#sensors">Flexible and wearable sensors</a></li>
+          <li class="rs-t3"><a href="#chips">Organ-on-a-chip and biosensing</a></li>
+          <li class="rs-t4"><a href="#energy">Energy storage materials</a></li>
+        </ul>
+      </div>
+      <div class="rs-col">
+        <h4>Applications</h4>
+        <ul>
+          <li>Underwater and environmental monitoring</li>
+          <li>Wearable health and gait monitoring</li>
+          <li>Rehabilitation and assistive devices</li>
+          <li>Drug screening and toxicity testing</li>
+          <li>Safer, longer-lasting batteries</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="cv-section" id="current">
+    <h2><i class="fas fa-bolt" aria-hidden="true"></i> Current Work at Washington University</h2>
+    <div class="rs-now">
+      <div class="rs-now-card">
+        <b>Responsive soft robotic coatings against biofouling</b>
+        <p>Since August 2026 I have been working with the lab of Dr. Chris Cooper on a project funded by the Office of Naval Research (ONR) that develops responsive soft robotic coatings to detect and remove biofouling. I lead the design of the heating layer for the polymer actuators, including its modeling, sensing, and control.</p>
+      </div>
+      <div class="rs-now-card">
+        <b>Automated testing of soft actuators</b>
+        <p>I also work on an automated testing system for characterizing polymer-based soft actuators. Reliable, repeatable measurements are the first step toward modeling these actuators and controlling them with feedback.</p>
+      </div>
+      <div class="rs-now-card">
+        <b>Robotics education research</b>
+        <p>I am writing up the team-based mechatronics project in MEMS 2000, where mechanical engineering students build working mechatronic systems, as a paper for the ASEE Annual Conference in Toronto in June 2027.</p>
+      </div>
+      <div class="rs-now-card">
+        <b>Student research projects</b>
+        <p>WashU students who want hands-on research experience in soft robotics, sensors, or mechatronics can work with me through independent study, such as the WURocketry cold gas thruster rocket project in Spring 2027.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="cv-section" id="robots">
+    <h2><i class="fas fa-frog" aria-hidden="true"></i> Bio-inspired Soft Robots</h2>
+    <div class="rs-theme">
+      <div>
+        <h3><span class="rs-dot rs-t1"></span> Robots that swim and grasp like animals</h3>
+        <p>Nature has already solved many problems that rigid robots struggle with. I study how frogs, octopuses, and manta rays move, and build soft robots that copy that motion using flexible materials, shape memory alloy (SMA) wires as artificial muscles, and pneumatic chambers. Because these robots are soft and quiet, they can work close to marine life without disturbing it.</p>
+        <ul>
+          <li><a href="{{ base_path }}/publication/2021-fully-3d-printed-multi-material-soft-bio-inspired">EXPOG frog robot</a>: fully 3D printed in several materials, with antagonistic SMA muscles; swims at 15 mm/s.</li>
+          <li><a href="{{ base_path }}/publication/2023-bioinspired-multi-material-polyjet-printed-frog-ro">FROBOT frog robot</a>: PolyJet printed limbs that allow both synchronous and asynchronous swimming at up to 18 mm/s.</li>
+          <li><a href="{{ base_path }}/publication/2022-multi-material-bio-inspired-soft-octopus-robot-for">Octobot</a>: a soft octopus with Ecoflex tentacles that swims at 25 mm/s, about half a body length per second.</li>
+          <li><a href="{{ base_path }}/publication/2024-development-of-manta-ray-inspired-fish-robot-with">Manta ray robot</a>: pneumatic soft fins, designed with ANSYS simulation, for underwater environmental monitoring.</li>
+          <li><a href="{{ base_path }}/publication/2025-design-and-fabrication-of-soft-prosthetic-hand">Soft prosthetic hand</a>: a PneuNets-based hand for people with hand impairments, for example after a stroke.</li>
+        </ul>
+        <a class="rs-more" href="{{ base_path }}/publications/?topic=robotics">See all {{ n_rob }} robotics papers, including the review "Decade of bio-inspired soft robots" &rarr;</a>
+      </div>
+      <div class="rs-gallery">
+        <figure class="rs-wide" data-full="{{ R }}octopus-process.jpg" data-cap="How the soft octopus robot is made and tested: molds, casting, SMA muscle training, and the LabVIEW and Arduino control setup (2022)"><img src="{{ R }}octopus-process.jpg" alt="Fabrication steps of the soft octopus robot" loading="lazy" style="object-position: center top;"><figcaption>Making the soft octopus robot, from 3D printed molds to the swimming test</figcaption></figure>
+        <figure class="rs-contain" data-full="{{ R }}frog-printed.jpg" data-cap="FROBOT printed with a PolyJet printer, with SMA wires embedded during printing (2023)"><img src="{{ R }}frog-printed.jpg" alt="3D model of the printed frog robot" loading="lazy"><figcaption>FROBOT, PolyJet printed</figcaption></figure>
+        <figure class="rs-contain" data-full="{{ R }}soft-hand.jpg" data-cap="Simulated bending of one finger of the soft prosthetic hand (2025)"><img src="{{ R }}soft-hand.jpg" alt="Finite element simulation of a soft finger" loading="lazy"><figcaption>Soft finger simulation</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="cv-section" id="sensors">
+    <h2><i class="fas fa-hand-paper" aria-hidden="true"></i> Flexible and Wearable Sensors</h2>
+    <div class="rs-theme rs-flip">
+      <div class="rs-gallery">
+        <figure class="rs-contain" data-full="{{ R }}smart-mask.jpg" data-cap="3D printed smart mask with a humidity and temperature sensor for breathing monitoring (2022)"><img src="{{ R }}smart-mask.jpg" alt="Smart mask with a hybrid sensor" loading="lazy"><figcaption>Smart mask for breathing monitoring</figcaption></figure>
+        <figure data-full="{{ R }}neck-sensor.jpg" data-cap="Soft fluidic strain sensor worn on the neck (2019)"><img src="{{ R }}neck-sensor.jpg" alt="Strain sensor worn on the neck" loading="lazy"><figcaption>Fluidic strain sensor on the neck</figcaption></figure>
+        <figure class="rs-wide rs-contain" data-full="{{ R }}shoe-sole.jpg" data-cap="Pressure-sensing shoe sole with five Ecoflex and graphene sensors and wireless gait monitoring (2025)"><img src="{{ R }}shoe-sole.jpg" alt="Diagram of the pressure-sensing shoe sole" loading="lazy"><figcaption>Pressure-sensing shoe sole for gait monitoring</figcaption></figure>
+      </div>
+      <div>
+        <h3><span class="rs-dot rs-t2"></span> Sensors that stretch with the body or a robot</h3>
+        <p>Soft robots and wearable devices need sensors that bend and stretch without breaking. I develop strain, pressure, humidity, and temperature sensors from liquids, polymers, nanofibers, and 2D materials, and connect them to wireless readout systems so they can be used outside the lab.</p>
+        <ul>
+          <li><b>Fluidic strain sensors:</b> conductive liquids sealed in 3D printed wavy channels, stable over 8,000 cycles and 100% strain, with gauge factors up to 89.4.</li>
+          <li><b>Mechano-optical strain sensor:</b> uses light through Ecoflex and MoS2 microcracks, so it is not affected by electromagnetic noise.</li>
+          <li><b>Humidity sensors:</b> biocompatible PLGA sensors that cover 0 to 100% relative humidity with response times as short as 1.8 s, used to monitor breathing.</li>
+          <li><b>Biodegradable pressure sensor:</b> an electrospun nanofiber sensor with a detection limit of 1.24 Pa for short-term health monitoring.</li>
+          <li><b>Smart shoe sole:</b> five soft pressure sensors and an ESP32 send gait data to a phone or laptop in real time. A patent application on this design is under examination in Pakistan.</li>
+        </ul>
+        <a class="rs-more" href="{{ base_path }}/publications/?topic=sensors">See all {{ n_sen }} sensor papers &rarr;</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="cv-section" id="chips">
+    <h2><i class="fas fa-vial" aria-hidden="true"></i> Organ-on-a-Chip and Biosensing</h2>
+    <div class="rs-theme">
+      <div>
+        <h3><span class="rs-dot rs-t3"></span> Watching living tissue on a chip in real time</h3>
+        <p>Organ-on-a-chip devices grow human cells inside small microfluidic channels so that drugs can be tested without animals. At Jeju National University I worked on building sensors directly into these chips, so that the health of the tissue can be followed continuously instead of only at the end of an experiment. I also developed a LabVIEW and myRIO based platform to run these chips.</p>
+        <ul>
+          <li><a href="{{ base_path }}/publication/2021-microphysiological-system-with-continuous-analysis">Liver-on-a-chip</a> with a gold electrode albumin immunosensor for drug toxicity testing, detecting down to 1 &micro;g/ml.</li>
+          <li><a href="{{ base_path }}/publication/2022-high-performance-inkjet-printed-embedded-electroch">Gut bilayer chip</a> with inkjet printed sensors that tracked oxygen and reactive oxygen species for six days.</li>
+          <li><a href="{{ base_path }}/publication/2020-on-chip-real-time-detection-and-quantification-of">On-chip detection</a> of reactive oxygen species in breast cancer cells using an in-house 3D printed fluorescence microscope.</li>
+        </ul>
+        <a class="rs-more" href="{{ base_path }}/publications/?topic=biomedical">See all {{ n_bio }} biomedical papers &rarr;</a>
+      </div>
+      <div class="rs-gallery">
+        <figure class="rs-wide" data-full="{{ R }}chip-platform.jpg" data-cap="Microfluidic test platform with a peristaltic pump, bubble remover, and in-house fluorescence microscope (2020)"><img src="{{ R }}chip-platform.jpg" alt="Microfluidic platform with pump and fluorescence microscope" loading="lazy"><figcaption>Microfluidic platform with an in-house fluorescence microscope</figcaption></figure>
+        <figure data-full="{{ R }}organ-chip.jpg" data-cap="Liver-on-a-chip with an embedded albumin sensor, shown next to a coin for scale (2021)"><img src="{{ R }}organ-chip.jpg" alt="Microfluidic chip next to a coin" loading="lazy"><figcaption>Chip with a built-in sensor</figcaption></figure>
+        <figure class="rs-contain" data-full="{{ W }}2022-high-performance-inkjet-printed-embedded-electroch.jpg" data-cap="Gut bilayer chip setup for continuous hypoxia monitoring (2022)"><img src="{{ W }}2022-high-performance-inkjet-printed-embedded-electroch.jpg" alt="Gut chip monitoring setup" loading="lazy"><figcaption>Gut chip monitoring setup</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="cv-section" id="energy">
+    <h2><i class="fas fa-battery-three-quarters" aria-hidden="true"></i> Energy Storage Materials</h2>
+    <div class="rs-theme rs-flip">
+      <div class="rs-gallery">
+        <figure class="rs-wide" data-full="{{ R }}separator-flame.jpg" data-cap="Flame test of an Al2O3 and PVDF coated Celgard separator (2020)"><img src="{{ R }}separator-flame.jpg" alt="Flame test of battery separators" loading="lazy"><figcaption>Flame test of a coated battery separator</figcaption></figure>
+        <figure class="rs-wide" data-full="{{ R }}separator-ald.jpg" data-cap="Separator coated with Al2O3 by roll-to-roll atmospheric atomic layer deposition (2020)"><img src="{{ R }}separator-ald.jpg" alt="Flexible coated separator held in a hand" loading="lazy" style="object-position: center 40%;"><figcaption>Roll-to-roll ALD coated separator</figcaption></figure>
+      </div>
+      <div>
+        <h3><span class="rs-dot rs-t4"></span> Safer batteries for high temperatures</h3>
+        <p>Batteries in wearable and mobile robots must be safe and last a long time. With colleagues at Jeju National University I worked on thin ceramic and polymer coatings for battery separators, made with roll-to-roll atomic layer deposition, so that lithium-ion cells stay stable at high temperatures.</p>
+        <ul>
+          <li><a href="{{ base_path }}/publication/2020-a-highly-efficient-surface-modified-separator-fabr">Al2O3 coated separators</a> stable up to 180&deg;C, keeping 79.5% of their capacity after 100 cycles.</li>
+          <li><a href="{{ base_path }}/publication/2021-a-highly-efficient-composite-separator-embedded-wi">PVDF-HFP and La2O3 separator</a> with only 6.2% shrinkage at 150&deg;C and 98% capacity retention.</li>
+          <li><a href="{{ base_path }}/publication/2020-multifunctional-cathodic-interlayer-with-polysulfi">Interlayer for lithium-sulfur batteries</a> with a very low capacity decay of 0.04% over 1,500 cycles.</li>
+        </ul>
+        <a class="rs-more" href="{{ base_path }}/publications/?topic=energy">See all {{ n_ene }} energy papers &rarr;</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="cv-section" id="labs">
+    <h2><i class="fas fa-flask" aria-hidden="true"></i> Labs and Collaborations</h2>
+    <div class="rs-labs">
+      <div class="rs-lab">
+        <span class="rs-when">August 2026 to present</span>
+        <b>Cooper Lab collaboration</b>
+        <span>Washington University in St. Louis, USA</span>
+        <p>ONR-funded work on responsive soft robotic coatings, where I lead the heating layer design and the actuator testing system.</p>
+      </div>
+      <div class="rs-lab">
+        <span class="rs-when">January 2022 to August 2024</span>
+        <b>AMME Lab, founder and head</b>
+        <span>Sukkur IBA University, Pakistan</span>
+        <p>I founded the Advanced Micro Mechatronics and Energy Lab, a multidisciplinary group working on soft materials and soft robotics, flexible and wearable electronics, energy storage and harvesting, and 3D and 4D printing of multifunctional materials. <a href="{{ base_path }}/mentoring/">Meet the students &rarr;</a></p>
+      </div>
+      <div class="rs-lab">
+        <span class="rs-when">2018 to 2021</span>
+        <b>PhD and Senior Research Fellow</b>
+        <span>Jeju National University, South Korea</span>
+        <p>PhD in Mechatronics Engineering under Prof. Kyung Hyun Choi, on soft sensors for wearable electronics and robotics, followed by work as a Senior Research Fellow and Adjunct Professor in 2021.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="cv-section" id="funding">
+    <h2><i class="fas fa-hand-holding-usd" aria-hidden="true"></i> Research Funding</h2>
+    <table class="rs-fund">
+      <thead><tr><th>Grant</th><th>Role</th><th>Amount</th><th>Funder</th></tr></thead>
+      <tbody>
+        <tr><td>Industrial Development Fund project</td><td><span class="rs-role">Co-PI</span></td><td class="rs-amt">$25,000</td><td>Jeju National University, South Korea</td></tr>
+        <tr><td>Internal Research Grant</td><td><span class="rs-role">PI</span></td><td class="rs-amt">$7,000</td><td>ORIC, Sukkur IBA University, Pakistan</td></tr>
+        <tr><td>Eight student design projects in soft robotics and sensors (<a href="{{ base_path }}/mentoring/#fyp">see projects</a>)</td><td><span class="rs-role">Supervisor</span></td><td class="rs-amt">$5,900</td><td>Pakistan Engineering Council and Ignite National Technology Fund</td></tr>
+        <tr><td>Conference travel grant, International Conference on Microelectronics, 2023</td><td><span class="rs-role">Awardee</span></td><td class="rs-amt">$1,000</td><td>Higher Education Commission, Pakistan</td></tr>
+        <tr><td>Provost's Professional Development Fund, for ICRA 2025 and IROS 2026</td><td><span class="rs-role">Awardee</span></td><td class="rs-amt">2 awards</td><td>Washington University in St. Louis</td></tr>
+        <tr><td>PhD Fellowship (2018 to 2021) and Postdoctoral Fellowship (2021)</td><td><span class="rs-role">Fellow</span></td><td class="rs-amt">BK21</td><td>Brain Korea 21, Government of South Korea</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="cv-section">
+    <div class="rs-cta">
+      <p><b>Interested in working together?</b> I am happy to hear from WashU students looking for a research or independent study project in soft robotics, sensors, or mechatronics, and from researchers interested in collaboration.</p>
+      <a class="cv-btn" href="mailto:{{ site.author.email }}"><i class="fas fa-envelope" aria-hidden="true"></i> Email me</a>
+    </div>
+  </section>
+
+</div>
+
+<div class="rs-zoom" id="rs-zoom" role="dialog" aria-label="Enlarged research image"><img alt=""><p></p></div>
+<script>
+(function () {
+  var zoom = document.getElementById("rs-zoom");
+  if (!zoom) return;
+  document.body.appendChild(zoom);
+  var zImg = zoom.querySelector("img"), zCap = zoom.querySelector("p");
+  document.querySelectorAll(".rs-mosaic figure, .rs-gallery figure").forEach(function (f) {
+    f.setAttribute("role", "button"); f.setAttribute("tabindex", "0");
+    function open() { zImg.src = f.dataset.full; zCap.textContent = f.dataset.cap || ""; zoom.classList.add("is-open"); }
+    f.addEventListener("click", open);
+    f.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); open(); } });
+  });
+  zoom.addEventListener("click", function () { zoom.classList.remove("is-open"); });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape") zoom.classList.remove("is-open"); });
+  /* Highlight the section link in the sticky menu while scrolling */
+  var links = document.querySelectorAll(".cv-nav a");
+  var secs = Array.prototype.map.call(links, function (a) { return document.querySelector(a.getAttribute("href")); });
+  window.addEventListener("scroll", function () {
+    var cur = 0;
+    secs.forEach(function (s, i) { if (s && s.getBoundingClientRect().top < 120) cur = i; });
+    links.forEach(function (a, i) { a.classList.toggle("is-active", i === cur); });
+  }, { passive: true });
+})();
+</script>

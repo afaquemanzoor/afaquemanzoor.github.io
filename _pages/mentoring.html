@@ -1,0 +1,183 @@
+---
+layout: archive
+title: "Students and Mentoring"
+permalink: /mentoring/
+author_profile: true
+description: "Students supervised by Dr. Afaque Manzoor: graduate theses and funded undergraduate design projects in soft robotics and flexible sensors, and student mentoring at Washington University in St. Louis."
+---
+
+{% include base_path %}
+{% include cv-style.html %}
+{% assign M = site.data.mentoring %}
+{% assign n_ug = 0 %}{% assign n_funded = 0 %}{% assign total = 0 %}{% assign n_out = 0 %}
+{% for p in M.fyp %}{% assign n_ug = n_ug | plus: p.students.size %}{% if p.amount %}{% assign n_funded = n_funded | plus: 1 %}{% assign total = total | plus: p.amount %}{% endif %}{% if p.link and p.outcome contains "Related" %}{% else %}{% if p.link %}{% assign n_out = n_out | plus: 1 %}{% endif %}{% endif %}{% endfor %}
+{% assign n_sp = 0 %}{% for sem in site.data.project_semesters %}{% assign n_sp = n_sp | plus: site.data.student_projects[sem.key].size %}{% endfor %}
+
+<style>
+  .mt-lede { font-size: 0.97rem; line-height: 1.6; margin: 0 0 10px; }
+  .mt-head { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
+  .mt-head p { margin: 0; font-size: 0.9rem; color: var(--cv-muted); }
+
+  .mt-theses { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 14px; }
+  .mt-thesis { border: 1px solid var(--cv-line); border-radius: 12px; padding: 14px 16px; display: flex; flex-direction: column; gap: 6px; position: relative; overflow: hidden; }
+  .mt-thesis::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 4px; background: var(--cv-accent); }
+  .mt-thesis.is-sensors::before { background: #16a085; }
+  .mt-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+  .mt-tag { font-size: 0.72rem; font-weight: 700; padding: 2px 9px; border-radius: 999px; background: var(--cv-soft); color: var(--cv-accent); }
+  .mt-tag.is-live { background: rgba(22,160,133,0.12); color: #16a085; }
+  .mt-thesis b { font-size: 0.98rem; line-height: 1.35; }
+  .mt-who { font-size: 0.88rem; }
+  .mt-who i { color: var(--cv-accent); margin-right: 4px; }
+  .mt-where { font-size: 0.8rem; color: var(--cv-muted); }
+
+  .mt-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 16px; }
+  .mt-card { border: 1px solid var(--cv-line); border-radius: 14px; overflow: hidden; display: flex; flex-direction: column; transition: transform 0.2s, box-shadow 0.2s; }
+  .mt-card:hover { transform: translateY(-3px); box-shadow: 0 10px 24px rgba(0,0,0,0.08); }
+  .mt-pic { position: relative; aspect-ratio: 16 / 10; background: #fff; overflow: hidden; border-bottom: 1px solid var(--cv-line); }
+  .mt-pic img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .mt-pic.is-contain img { object-fit: contain; padding: 6px; }
+  .mt-pic.is-icon { display: flex; align-items: center; justify-content: center; color: rgba(255,255,255,0.92); font-size: 2.6rem; }
+  .mt-pic.is-icon.robots { background: linear-gradient(135deg, #2f80c9, #6cb8ea); }
+  .mt-pic.is-icon.sensors { background: linear-gradient(135deg, #11806b, #48c9a9); }
+  .mt-fund { position: absolute; top: 10px; right: 10px; background: #1f9d55; color: #fff; font-size: 0.72rem; font-weight: 700; padding: 3px 10px; border-radius: 999px; box-shadow: 0 2px 6px rgba(0,0,0,0.2); }
+  .mt-area { position: absolute; top: 10px; left: 10px; background: rgba(0,0,0,0.65); color: #fff; font-size: 0.7rem; font-weight: 700; padding: 2px 9px; border-radius: 999px; }
+  .mt-body { padding: 12px 14px 14px; display: flex; flex-direction: column; gap: 7px; flex: 1; }
+  .mt-body b { font-size: 0.96rem; line-height: 1.35; }
+  .mt-students { font-size: 0.86rem; }
+  .mt-students i { color: var(--cv-accent); margin-right: 4px; }
+  .mt-funder { font-size: 0.78rem; color: var(--cv-muted); }
+  .mt-out { margin-top: auto; font-size: 0.82rem; border-top: 1px dashed var(--cv-line); padding-top: 8px; }
+  .mt-out a { text-decoration: none; font-weight: 600; }
+  .mt-out i { color: #d08b2c; margin-right: 4px; }
+
+  .mt-washu { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 14px; }
+  .mt-w { border: 1px solid var(--cv-line); border-radius: 12px; padding: 16px; }
+  .mt-w i.mt-ic { font-size: 1.3rem; color: var(--cv-accent); }
+  .mt-w b { display: block; margin: 8px 0 4px; }
+  .mt-w p { margin: 0; font-size: 0.88rem; line-height: 1.5; color: var(--cv-muted); }
+  .mt-w a { font-size: 0.86rem; font-weight: 600; text-decoration: none; }
+
+  .mt-quote { border-left: 4px solid var(--cv-accent); background: var(--cv-soft); border-radius: 0 12px 12px 0; padding: 14px 18px; font-size: 0.95rem; line-height: 1.6; }
+  html[data-theme="dark"] .mt-pic { background: #f4f5f7; }
+</style>
+
+<div class="cv">
+
+  <p class="mt-lede">Working with students on real research projects is one of the most rewarding parts of my job. At Sukkur IBA University I supervised graduate theses and undergraduate final year design projects in soft robotics and flexible sensors, and several of these projects became journal papers with my students as first authors. Eight of these projects also won funding from the Pakistan Engineering Council (PEC) and the Ignite National Technology Fund. At Washington University I mentor students through independent study, advising, and the team projects in my courses.</p>
+
+  <div class="cv-stats">
+    <div class="cv-stat"><b>{{ M.theses | size }}</b><span>Graduate theses supervised</span></div>
+    <div class="cv-stat"><b>{{ M.fyp | size }}</b><span>Undergraduate design projects</span></div>
+    <div class="cv-stat"><b>{{ n_ug }}</b><span>Undergraduate researchers</span></div>
+    <div class="cv-stat"><b>${{ total | divided_by: 1000 }},{{ total | modulo: 1000 | prepend: "000" | slice: -3, 3 }}</b><span>Student project funding won ({{ n_funded }} projects)</span></div>
+    <div class="cv-stat"><b>{{ n_out }}</b><span>Papers and preprints with student first authors</span></div>
+  </div>
+
+  <nav class="cv-nav" aria-label="Mentoring sections">
+    <a href="#theses">Graduate theses</a>
+    <a href="#fyp">Undergraduate projects</a>
+    <a href="#washu">Mentoring at WashU</a>
+    <a href="#approach">My approach</a>
+  </nav>
+
+  <section class="cv-section" id="theses">
+    <h2><i class="fas fa-user-graduate" aria-hidden="true"></i> Graduate Theses</h2>
+    <div class="mt-theses">
+      {% for t in M.theses %}
+      <div class="mt-thesis is-{{ t.area }}">
+        <div class="mt-tags"><span class="mt-tag">{{ t.degree }}</span>{% if t.year %}<span class="mt-tag{% if t.year == 'In progress' %} is-live{% endif %}">{{ t.year }}</span>{% endif %}</div>
+        <b>{{ t.title }}</b>
+        <span class="mt-who"><i class="fas fa-user" aria-hidden="true"></i>{{ t.student }}</span>
+        <span class="mt-where">{{ t.place }}</span>
+      </div>
+      {% endfor %}
+    </div>
+  </section>
+
+  <section class="cv-section" id="fyp">
+    <h2><i class="fas fa-tools" aria-hidden="true"></i> Undergraduate Final Year Design Projects</h2>
+    <div class="mt-head">
+      <p>Sukkur IBA University, Department of Electrical Engineering. Green badges show funding the student teams won.</p>
+      <div class="cv-actions" id="mt-filter">
+        <button class="cv-btn is-on" type="button" data-v="all">All</button>
+        <button class="cv-btn" type="button" data-v="robots">Soft robots</button>
+        <button class="cv-btn" type="button" data-v="sensors">Sensors</button>
+        <button class="cv-btn" type="button" data-v="funded">Funded</button>
+      </div>
+    </div>
+    <div class="mt-cards">
+      {% for p in M.fyp %}
+      <article class="mt-card" data-area="{{ p.area }}" data-funded="{% if p.amount %}yes{% else %}no{% endif %}">
+        {% if p.image %}
+        <div class="mt-pic{% if p.contain %} is-contain{% endif %}"><img src="{{ base_path }}{{ p.image }}" alt="{{ p.title }}" loading="lazy">
+        {% else %}
+        <div class="mt-pic is-icon {{ p.area }}"><i class="fas {{ p.icon }}" aria-hidden="true"></i>
+        {% endif %}
+          <span class="mt-area">{% if p.area == "robots" %}Soft robot{% else %}Sensor{% endif %}</span>
+          {% if p.amount %}<span class="mt-fund">{% if p.amount >= 1000 %}${{ p.amount | divided_by: 1000 }},{{ p.amount | modulo: 1000 | prepend: "000" | slice: -3, 3 }}{% else %}${{ p.amount }}{% endif %} funded</span>{% endif %}
+        </div>
+        <div class="mt-body">
+          <b>{{ p.title }}</b>
+          <span class="mt-students"><i class="fas fa-users" aria-hidden="true"></i>{{ p.students | join: ", " }}</span>
+          {% if p.funder %}<span class="mt-funder">Funded by {{ p.funder }}</span>{% endif %}
+          {% if p.outcome %}<div class="mt-out"><i class="fas fa-award" aria-hidden="true"></i>{% if p.link %}<a href="{{ base_path }}{{ p.link }}">{{ p.outcome }} &rarr;</a>{% else %}{{ p.outcome }}{% endif %}</div>{% endif %}
+        </div>
+      </article>
+      {% endfor %}
+    </div>
+  </section>
+
+  <section class="cv-section" id="washu">
+    <h2><i class="fas fa-university" aria-hidden="true"></i> Mentoring at Washington University</h2>
+    <div class="mt-washu">
+      <div class="mt-w">
+        <i class="fas fa-rocket mt-ic" aria-hidden="true"></i>
+        <b>WURocketry Experimental Team</b>
+        <p>Faculty mentor for the actively controlled cold gas thruster rocket of the team, run as a MEMS 4999 independent study in Spring 2027.</p>
+      </div>
+      <div class="mt-w">
+        <i class="fas fa-compass mt-ic" aria-hidden="true"></i>
+        <b>Minor in Robotics and Mechatronics</b>
+        <p>Academic advisor for undergraduate students pursuing the minor, helping them plan courses and projects.</p>
+      </div>
+      <div class="mt-w">
+        <i class="fas fa-route mt-ic" aria-hidden="true"></i>
+        <b>MS in Robotics</b>
+        <p>Coordinator for the MS in Robotics program from the MEMS department, and a first point of contact for its students.</p>
+      </div>
+      <div class="mt-w">
+        <i class="fas fa-robot mt-ic" aria-hidden="true"></i>
+        <b>Course projects</b>
+        <p>My students have built {{ n_sp }} team and individual projects in MEMS 2000, MEMS 5206, and MEMS 5207, from Arduino gadgets to ROS 2 robots.</p>
+        <a href="{{ base_path }}/teaching/student-projects/">See the project showcases &rarr;</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="cv-section" id="approach">
+    <h2><i class="fas fa-seedling" aria-hidden="true"></i> My Approach to Mentoring</h2>
+    <div class="mt-quote">
+      <p style="margin:0 0 10px;">I give students a real problem and the freedom to build their own solution. Most of my student projects start with a simple question, such as how a frog swims or how a shoe can sense the way a person walks, and end with a working prototype that the students design, fabricate, and test themselves.</p>
+      <p style="margin:0;">I meet with students regularly, help them plan their experiments, and push them to write up their results. Seeing undergraduate students become first authors on journal papers is one of the best outcomes of this work. I completed the CIMER Faculty Mentoring Intensive at Washington University in 2024 to keep improving how I mentor.</p>
+    </div>
+  </section>
+
+</div>
+
+<script>
+(function () {
+  var btns = document.querySelectorAll("#mt-filter .cv-btn");
+  var cards = document.querySelectorAll(".mt-card");
+  btns.forEach(function (b) {
+    b.addEventListener("click", function () {
+      btns.forEach(function (x) { x.classList.remove("is-on"); });
+      b.classList.add("is-on");
+      var v = b.dataset.v;
+      cards.forEach(function (c) {
+        var ok = v === "all" || (v === "funded" ? c.dataset.funded === "yes" : c.dataset.area === v);
+        c.classList.toggle("cv-hide", !ok);
+      });
+    });
+  });
+})();
+</script>

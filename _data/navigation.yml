@@ -1,13 +1,16 @@
 # Links in the top menu of the website, in order.
 main:
   - title: "Research"
-    url: /#research
+    url: /research/
 
   - title: "Publications"
     url: /publications/
 
   - title: "Teaching"
     url: /teaching/
+
+  - title: "Mentoring"
+    url: /mentoring/
 
   - title: "News"
     url: /talks/

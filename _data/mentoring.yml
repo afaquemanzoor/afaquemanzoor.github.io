@@ -1,0 +1,108 @@
+# Students supervised by Dr. Afaque Manzoor. Source: his CV (December 2026).
+# Graduate theses
+theses:
+  - student: Abdul Qayoom Soomro
+    degree: MS thesis
+    place: Sukkur IBA University
+    year: In progress
+    title: Design of a soft flytrap robot with an embodied prey sensor
+    area: robots
+  - student: Rasheed Ahmed
+    degree: MS thesis
+    place: Sukkur IBA University
+    year: "2023"
+    title: Highly robust soft strain sensor based on a conductive square wave fluidic channel for wearable robotic applications
+    area: sensors
+  - student: Umar Abdul Majeed
+    degree: MS thesis
+    place: Sukkur IBA University
+    year: "2022"
+    title: Design, fabrication, and characterization of a robust hybrid flexible sensor for high power machine applications
+    area: sensors
+  - student: Muhammad Ali
+    degree: PhD thesis, co-supervisor
+    place: Mehran University of Engineering and Technology (MUET), Jamshoro
+    title: Design of SMA based soft robots for wearable applications
+    area: robots
+  - student: Yumna Ahmed
+    degree: MS thesis
+    place: Mehran University of Engineering and Technology (MUET), Jamshoro
+    title: Design and modeling of a tapered soft pneumatic actuator for object grasping
+    area: robots
+
+# Undergraduate final year design projects at Sukkur IBA University
+fyp:
+  - title: Soft and comfortable pressure-sensing shoe sole for monitoring human gait
+    students: [Muhammad Adeel, Hasnain Ali]
+    area: sensors
+    amount: 1000
+    funder: PEC and Ignite
+    image: /images/research/shoe-sole.jpg
+    contain: true
+    outcome: "Paper on arXiv (2025), with the students as first authors, and a patent application under examination"
+    link: /publication/2025-fabrication-of-soft-and-comfortable-pressure-sensi
+  - title: Soft prosthetic hand for people with limited hand motion
+    students: [Raheela Mughal, Pervez Yousuf]
+    area: robots
+    amount: 1000
+    funder: PEC and Ignite
+    icon: fa-hand-paper
+  - title: Soft robotics kit for educational training
+    students: [Naqcho Ali, Abdullah]
+    area: robots
+    amount: 1000
+    funder: PEC and Ignite
+    icon: fa-shapes
+  - title: Ultra-flexible skin-like sensor fusion for wearable monitoring of osteoarthritis
+    students: [Duaa Zehra, Abdul Jalil]
+    area: sensors
+    amount: 900
+    funder: PEC and Ignite
+    icon: fa-walking
+  - title: AI-assisted soft hand with flexible sensors
+    students: [Tanveer Ahmed, Alishba Shah, Habibullah]
+    area: robots
+    amount: 500
+    funder: PEC
+    image: /images/research/soft-hand.jpg
+    contain: true
+    outcome: "Preprint on Research Square (2025), with Tanveer Ahmed as first author"
+    link: /publication/2025-design-and-fabrication-of-soft-prosthetic-hand
+  - title: Wide-range humidity and temperature hybrid sensor for wearable health monitoring
+    students: [Darshan Kumar, Adnan Ahmed]
+    area: sensors
+    amount: 500
+    funder: Ignite
+    image: /images/research/smart-mask.jpg
+    contain: true
+    outcome: "Published in Sensors (2022), with Adnan Ahmed as first author"
+    link: /publication/2022-wide-range-humidity-temperature-hybrid-flexible-se
+  - title: Highly sensitive mechano-optical strain sensor for gait monitoring and robotics
+    students: [Haris Khan, Irfan Ullah, Abdul Samad]
+    area: sensors
+    amount: 500
+    funder: Ignite
+    image: /images/papers/web/2022-highly-sensitive-mechano-optical-strain-sensors-ba.jpg
+    contain: true
+    outcome: "Published in the Journal of Materials Chemistry C (2022), with Haris Khan as first author"
+    link: /publication/2022-highly-sensitive-mechano-optical-strain-sensors-ba
+  - title: Robust soft strain sensor with a conductive wavy fluidic channel for health monitoring and robotics
+    students: [Sadia Iftikhar, Muhammad Luqman, Shankar Das]
+    area: sensors
+    amount: 500
+    funder: Ignite
+    icon: fa-wave-square
+  - title: Bio-inspired soft robot for underwater environment monitoring
+    students: [Nawab, Hammad, Nida]
+    area: robots
+    image: /images/research/manta.jpg
+    outcome: "Related paper: manta ray inspired fish robot (2024)"
+    link: /publication/2024-development-of-manta-ray-inspired-fish-robot-with
+  - title: Robust ultra-sensitive optical humidity sensor for environmental monitoring
+    students: [Saqib Hussain, Muhammad Umar, Aijaz Ahmed]
+    area: sensors
+    icon: fa-tint
+  - title: Human-inspired prosthetic leg and foot with brain-based control
+    students: [Saqlain, Faizan, Wakeel]
+    area: robots
+    icon: fa-brain
