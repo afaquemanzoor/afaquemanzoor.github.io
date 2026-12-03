@@ -48,6 +48,28 @@ author_profile: true
   .tc-course details { border: none; border-top: 1px solid var(--cv-line); border-radius: 0; margin: auto 0 0; }
   .tc-course summary { padding: 10px 0 0; font-size: 0.85rem; color: var(--cv-accent); }
   .tc-course details ul { padding: 8px 0 0 18px; font-size: 0.86rem; }
+  .tc-innov { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 14px; }
+  .tc-in { border: 1px solid var(--cv-line); border-radius: 12px; padding: 16px; display: flex; gap: 12px; }
+  .tc-in > i { flex: none; width: 40px; height: 40px; border-radius: 10px; background: var(--cv-soft); color: var(--cv-accent); display: flex; align-items: center; justify-content: center; font-size: 1.05rem; }
+  .tc-in b { display: block; margin-bottom: 4px; font-size: 0.98rem; }
+  .tc-in p { margin: 0; font-size: 0.88rem; line-height: 1.55; }
+  .tc-in a { font-size: 0.85rem; font-weight: 600; text-decoration: none; }
+  .tc-fb-note { font-size: 0.85rem; color: var(--cv-muted); margin: 0 0 12px; }
+  .tc-fb-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; margin-bottom: 14px; }
+  .tc-fb-stat { border: 1px solid var(--cv-line); border-radius: 12px; padding: 14px; }
+  .tc-fb-stat b { font-size: 1.6rem; color: var(--cv-accent); }
+  .tc-fb-stat b small { font-size: 0.85rem; color: var(--cv-muted); font-weight: 600; }
+  .tc-fb-bar { height: 6px; border-radius: 999px; background: var(--cv-soft); margin: 6px 0 8px; overflow: hidden; }
+  .tc-fb-bar span { display: block; height: 100%; background: var(--cv-accent); border-radius: 999px; }
+  .tc-fb-stat div.l { font-size: 0.82rem; line-height: 1.4; }
+  .tc-fb-recent { border-radius: 12px; background: var(--cv-soft); padding: 12px 16px; font-size: 0.88rem; margin-bottom: 16px; }
+  .tc-fb-recent b { color: var(--cv-accent); }
+  .tc-quotes { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; }
+  .tc-quote { margin: 0; border: 1px solid var(--cv-line); border-radius: 12px; padding: 16px 16px 12px; position: relative; display: flex; flex-direction: column; gap: 8px; }
+  .tc-quote::before { content: "\201C"; position: absolute; top: -6px; left: 12px; font-size: 3rem; line-height: 1; color: var(--cv-accent); opacity: 0.35; font-family: Georgia, serif; }
+  .tc-quote p { margin: 0; font-size: 0.9rem; line-height: 1.55; font-style: italic; padding-top: 10px; }
+  .tc-quote cite::before { content: none !important; }
+  .tc-quote cite { font-style: normal; font-size: 0.78rem; color: var(--cv-muted); margin-top: auto; }
   .tc-empty { display: none; font-size: 0.9rem; color: var(--cv-muted); margin-top: 10px; }
 </style>
 
@@ -73,6 +95,8 @@ author_profile: true
     <a href="#philosophy">Philosophy</a>
     <a href="#courses">Courses</a>
     <a href="#projects">Student Projects</a>
+    <a href="#innovations">Innovations</a>
+    <a href="#feedback">Student Feedback</a>
     <a href="#advising">Advising and Mentoring</a>
     <a href="#development">Teaching Development</a>
     <a href="#outreach">Outreach</a>
@@ -295,6 +319,41 @@ author_profile: true
       <a class="cv-btn" {% if forloop.first %}style="background: var(--cv-accent); color: var(--global-bg-color, #fff) !important;"{% endif %} href="{{ base_path }}{{ sem.url }}"><i class="fas fa-th-large" aria-hidden="true"></i> {{ sem.course | default: "MEMS 2000" }}, {{ sem.label }}: {{ site.data.student_projects[sem.key] | size }} projects</a>
       {% endfor %}
     </p>
+  </section>
+
+  <section class="cv-section" id="innovations">
+    <h2><i class="fas fa-lightbulb" aria-hidden="true"></i> Teaching Innovations</h2>
+    <div class="tc-innov">
+      <div class="tc-in"><i class="fas fa-users-cog" aria-hidden="true"></i><div><b>Team mechatronics projects in a circuits course</b><p>In MEMS 2000, student teams design and build their own working mechatronic system on a budget of about $100 over five to six weeks. I review every team proposal and give feedback before they start building. I am writing up this project model, with Dr. Sharniece Holland Trogler, as a paper for the ASEE Annual Conference in June 2027.</p><a href="{{ base_path }}/teaching/student-projects/">See the student projects &rarr;</a></div></div>
+      <div class="tc-in"><i class="fas fa-microchip" aria-hidden="true"></i><div><b>Labs that build up to robots</b><p>The MEMS 2000 labs move step by step from basic DC measurements and lab instruments to Arduino-based sensing and robot control, so mechanical engineering students see why circuits matter to their field. I keep revising the lab handouts so the instructions are short and clear.</p></div></div>
+      <div class="tc-in"><i class="fas fa-robot" aria-hidden="true"></i><div><b>Real robots in graduate courses</b><p>In MEMS 5206 and MEMS 5207, students work with a mobile robot carrying a robot arm. I wrote the lab handouts for teleoperation, SLAM mapping, autonomous navigation, camera calibration with ArUco markers, and pick and place, so students apply the theory on real hardware and not only in simulation.</p></div></div>
+      <div class="tc-in"><i class="fas fa-universal-access" aria-hidden="true"></i><div><b>Inclusive course redesign</b><p>I am redesigning MEMS 2000 through CEILE, the year-long faculty learning community on inclusive teaching run by the WashU Center for Teaching and Learning and the Office of the Provost (2026 to 2027), and will put the changes into practice in a live section.</p></div></div>
+      <div class="tc-in"><i class="fas fa-comments" aria-hidden="true"></i><div><b>Listening to students</b><p>I start lectures with a short recap of the previous class, and I add my own questions to the end-of-semester evaluations, such as whether the number of labs should change, so that students help shape the next version of the course.</p></div></div>
+      <div class="tc-in"><i class="fas fa-sitemap" aria-hidden="true"></i><div><b>Building robotics programs</b><p>At Sukkur IBA University I designed and first offered an undergraduate Introduction to Robotics course and new graduate courses in robot mechanics and control, swarm robotics, bioinspired robotics, and biomedical robotics. I also co-coordinated the outcome based education accreditation committee and prepared the self-assessment report for the Master program in Robotics.</p></div></div>
+    </div>
+  </section>
+
+  <section class="cv-section" id="feedback">
+    <h2><i class="fas fa-comment-dots" aria-hidden="true"></i> What Students Say</h2>
+    <p class="tc-fb-note">Averages from WashU course evaluations for six course sections I taught from Fall 2024 to Spring 2026 (MEMS 2000 and Modeling, Simulation and Control), based on 107 student responses. Ratings use a 7-point scale, where 7 means strongly agree.</p>
+    <div class="tc-fb-stats">
+      <div class="tc-fb-stat"><b>6.4<small> / 7</small></b><div class="tc-fb-bar"><span style="width:91%"></span></div><div class="l">The instructor promoted an inclusive learning environment</div></div>
+      <div class="tc-fb-stat"><b>6.4<small> / 7</small></b><div class="tc-fb-bar"><span style="width:91%"></span></div><div class="l">The course material drew upon real-world applications</div></div>
+      <div class="tc-fb-stat"><b>6.2<small> / 7</small></b><div class="tc-fb-bar"><span style="width:89%"></span></div><div class="l">The instructor was enthusiastic about the course</div></div>
+      <div class="tc-fb-stat"><b>6.1<small> / 7</small></b><div class="tc-fb-bar"><span style="width:87%"></span></div><div class="l">The instructor was available outside class (office hours, email)</div></div>
+    </div>
+    <div class="tc-fb-recent"><b>Most recent MEMS 2000 section (Spring 2026, 19 responses):</b> labs were an effective supplement to the course 6.8 / 7, grading was consistent and equitable 6.7 / 7, the instructor was well organized and prepared 6.6 / 7, and overall teaching quality 6.1 / 7.</div>
+    <div class="tc-quotes">
+      <blockquote class="tc-quote"><p>The final project! I enjoyed it so much, had a great team, the professor was very honest and helpful... overall it really felt like we were engineers because we could practically apply our opinions, knowledge and creativity.</p><cite>Student, MEMS 2000, Fall 2025</cite></blockquote>
+      <blockquote class="tc-quote"><p>I liked how available Professor Manzoor was to answer additional questions, and I thought the labs that aligned with what we were doing that week were very helpful as they demonstrated practical application.</p><cite>Student, MEMS 2000, Fall 2024</cite></blockquote>
+      <blockquote class="tc-quote"><p>Each lecture began with a recap of the previous lecture, which helped re-explain things that I might have not understood the first time, and focus my mind on what we were about to learn.</p><cite>Student, MEMS 2000, Spring 2026</cite></blockquote>
+      <blockquote class="tc-quote"><p>He explained the material clearly with plenty of real-world examples so it felt like we could actually use this information in the future.</p><cite>Student, Modeling, Simulation and Control, Spring 2025</cite></blockquote>
+      <blockquote class="tc-quote"><p>I really like how Dr. Manzoor taught the class, he is an excellent professor.</p><cite>Student, Modeling, Simulation and Control, Spring 2026</cite></blockquote>
+      <blockquote class="tc-quote"><p>I really enjoyed the final project and also the enthusiasm professor Manzoor brought everyday to class.</p><cite>Student, MEMS 2000, Fall 2024</cite></blockquote>
+      <blockquote class="tc-quote"><p>The hands-on portion made me "feel" like an engineer.</p><cite>Student, MEMS 2000, Fall 2025</cite></blockquote>
+      <blockquote class="tc-quote"><p>Prof Manzoor has the potential to really transform this course and I look forward to hearing about what it becomes in the future.</p><cite>Student, Modeling, Simulation and Control, Spring 2025</cite></blockquote>
+      <blockquote class="tc-quote"><p>Thank you so much for such a good semester I really enjoyed your class I am hoping I can TA it next semester because it interested me so much.</p><cite>Student, MEMS 2000, Fall 2024</cite></blockquote>
+    </div>
   </section>
 
   <section class="cv-section" id="advising">
