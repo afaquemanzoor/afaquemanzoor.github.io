@@ -40,3 +40,11 @@ mentorship2025:
   - src: /images/talks/mentorship-2025-4.jpg
     alt: Presentation slide showing the mentorship ecosystem as a garden
     caption: "The mentorship ecosystem: mentors as gardeners, mentees as seeds and plants"
+
+designexpo2026:
+  - src: /images/talks/design-expo-2026-reviewer-badge.jpg
+    alt: Name badge reading Afaque Manzoor, MEMS Faculty, with a card marked Reviewer 8
+    caption: My badge for the Fall 2026 MEMS Design Expo, Reviewer 8
+  - src: /images/talks/design-expo-2026-session1.jpg
+    alt: Design Expo program showing the Session 1 project list with three projects checked
+    caption: Session 1 projects, 9:30 to 10:30 am. The three checked projects are the ones I reviewed
