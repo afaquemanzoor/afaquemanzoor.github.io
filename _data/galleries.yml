@@ -59,3 +59,22 @@ designexpo2026s1:
   - src: /images/talks/design-expo-2026-a1-weed-robot.jpg
     alt: Top view of a robot chassis made of aluminum extrusion with large wheels, DC gear motors and a 12 V battery
     caption: "A1: Drive system for the weed control robot, built on an aluminum frame with a 12 V battery"
+
+designexpo2026s2:
+  - src: /images/talks/design-expo-2026-j1-cyclic-stretch.jpg
+    alt: Bench-top stretching device with a stepper motor, coupling, lead screw stage, a sample clamp over a small bath, and a digital dial indicator
+    caption: "J1: Cyclic axial stretch system. A stepper motor and lead screw stage stretch the sample in the bath, and a dial indicator reads the displacement"
+  - src: /images/talks/design-expo-2026-k1-tracked-drive.jpg
+    alt: Tracked robot drive system on a slotted metal frame with 3D printed track guides and blue rollers
+    caption: "K1: Weed control drive system. This team chose tracks instead of wheels"
+
+designexpo2026other:
+  - src: /images/talks/design-expo-2026-s1-soccer-robot.jpg
+    alt: Wheeled soccer robot with a black 3D printed body, two cooling fans and green wheels
+    caption: "S1: Soccer Robot Challenge, the second soccer robot team"
+  - src: /images/talks/design-expo-2026-c1-anti-slosh.jpg
+    alt: White 3D printed payload tank next to a set of internal baffle rings
+    caption: "C1: Anti-slosh water payload for the SAE Aero Design Competition, with its baffle rings on the left"
+  - src: /images/talks/design-expo-2026-a2-seat-lift.jpg
+    alt: Motorized scissor lift with a plywood seat platform and a lead screw drive
+    caption: "A2: Seat lift for a hunting chair, a motorized scissor lift driven by a lead screw"
