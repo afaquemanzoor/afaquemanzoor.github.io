@@ -16,9 +16,11 @@ I reviewed two sessions, with three teams in each session.
 
 **Session 1 (9:30 to 10:30 am)**
 
-- **C2: Soccer Robot Challenge.** A robot designed to compete in a soccer challenge.
-- **G1: System to Make Soft Round Spheres to be Used as Stress Probes.** A system that produces small soft spheres used to measure stress.
-- **A1: Robotic Weed Control, Drive System.** The drive system for a robot that controls weeds.
+- **C2: Soccer Robot Challenge.** A compact round robot for a soccer challenge. It rides on three omnidirectional wheels so it can move in any direction, and an ESP32 microcontroller runs the motors from an onboard battery.
+- **G1: System to Make Soft Round Spheres to be Used as Stress Probes.** A bench-top system that forms very small soft spheres, which researchers can use as probes to measure stress. The prototype uses two 3D printed discs on a wooden frame, one of them turned by a small DC motor.
+- **A1: Robotic Weed Control, Drive System.** The drive system for a field robot that removes weeds. The team built the chassis from aluminum extrusion, with large outdoor wheels driven by DC gear motors and powered by a 12 V battery.
+
+{% include photo-gallery.html id="designexpo2026s1" photos=site.data.galleries.designexpo2026s1 %}
 
 **Session 2 (10:30 to 11:30 am)**
 

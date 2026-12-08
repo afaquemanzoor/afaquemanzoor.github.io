@@ -48,3 +48,14 @@ designexpo2026:
   - src: /images/talks/design-expo-2026-session1.jpg
     alt: Design Expo program showing the Session 1 project list with three projects checked
     caption: Session 1 projects, 9:30 to 10:30 am. The three checked projects are the ones I reviewed
+
+designexpo2026s1:
+  - src: /images/talks/design-expo-2026-c2-soccer-robot.jpg
+    alt: Round soccer robot with three omnidirectional wheels, an ESP32 board, wiring and a battery pack
+    caption: "C2: Soccer Robot Challenge. A round robot on three omni wheels, controlled by an ESP32 board"
+  - src: /images/talks/design-expo-2026-g1-sphere-maker.jpg
+    alt: Wooden test frame with two white 3D printed discs, a small DC motor and a caster wheel, with small spheres on a red sheet
+    caption: "G1: System to make soft round spheres. Finished spheres are on the red sheet in front"
+  - src: /images/talks/design-expo-2026-a1-weed-robot.jpg
+    alt: Top view of a robot chassis made of aluminum extrusion with large wheels, DC gear motors and a 12 V battery
+    caption: "A1: Drive system for the weed control robot, built on an aluminum frame with a 12 V battery"
