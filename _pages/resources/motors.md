@@ -16,7 +16,7 @@ description: "Why an Arduino pin cannot drive a motor, how to switch a DC motor 
 <a class="gd-back" href="{{ base_path }}/resources/">&larr; Resources</a>
 <p class="gd-meta"><span class="gd-tag">Motors and power</span> 8 min read &middot; Dr. Afaque Manzoor</p>
 
-<p class="gd-lead">Motors are where mechanical engineering students feel at home, and also where most student circuits fail. The Arduino resets, the motor barely turns, or a transistor gets hot and dies. Almost every one of these problems comes from three rules: keep motor current away from the Arduino pin, give the motor its own power, and protect the circuit from the motor's voltage spike.</p>
+<p class="gd-lead">Motors make a project come alive, and they are also where most student circuits fail. The Arduino resets, the motor barely turns, or a transistor gets hot and dies. Almost every one of these problems comes from three rules: keep motor current away from the Arduino pin, give the motor its own power, and protect the circuit from the motor's voltage spike.</p>
 
 ## Why a pin cannot drive a motor
 

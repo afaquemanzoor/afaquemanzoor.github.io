@@ -16,7 +16,7 @@ description: "Thirty mechatronics project ideas for students, sorted by difficul
 <a class="gd-back" href="{{ base_path }}/resources/">&larr; Resources</a>
 <p class="gd-meta"><span class="gd-tag">Projects</span> 9 min read &middot; Dr. Afaque Manzoor</p>
 
-<p class="gd-lead">Every idea on this page was built by a student team in my introductory circuits course for mechanical engineers, usually in five or six weeks and on a budget of about $100. Each project name links to the semester showcase, where you can see the finished device and often a short video.</p>
+<p class="gd-lead">Every idea on this page was built by a student team in my introductory circuits and mechatronics course, usually in five or six weeks and on a budget of about $100. Each project name links to the semester showcase, where you can see the finished device and often a short video.</p>
 
 ## How to use this list
 

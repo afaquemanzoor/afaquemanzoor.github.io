@@ -48,10 +48,10 @@
   icon: fas fa-clipboard-list
   minutes: 7
   summary: "How to choose an idea that fits five or six weeks and about $100, and how to build it in stages so it works on demo day."
-- title: Why Mechanical Engineering Students Should Learn Circuits
-  url: /resources/notes/why-mechanical-engineers-learn-circuits/
+- title: Why Every Student Should Learn Some Circuits
+  url: /resources/notes/why-learn-circuits/
   type: note
   topic: Teaching Notes
   icon: fas fa-cogs
   minutes: 6
-  summary: "Almost every machine a mechanical engineer designs today has sensors, motors and a controller. Here is why circuits belong in the toolkit."
+  summary: "Almost every product, experiment and machine today has sensors, motors and a small computer inside. Here is why circuits are useful in any field."

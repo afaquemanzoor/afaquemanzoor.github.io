@@ -4,7 +4,7 @@ title: "Resources"
 permalink: /resources/
 author_profile: true
 sitemap: false
-description: "Free guides on circuits, Arduino, lab tools and motors for mechanical engineering students, plus teaching notes from more than 100 student mechatronics projects, by Dr. Afaque Manzoor."
+description: "Free guides on circuits, Arduino, lab tools and motors for students of any background, plus teaching notes from more than 100 student mechatronics projects, by Dr. Afaque Manzoor."
 ---
 
 {% include base_path %}
@@ -22,7 +22,7 @@ description: "Free guides on circuits, Arduino, lab tools and motors for mechani
 
 <div class="cv">
   <div class="cv-intro">
-    <p>Free, practical guides for students learning circuits, Arduino and mechatronics, written for mechanical engineers. They come from years of teaching these topics in the lab, and from watching more than 100 student teams build their own projects.</p>
+    <p>Free, practical guides for students learning circuits, Arduino and mechatronics, written for beginners from any background. They come from years of teaching these topics in the lab, and from watching more than 100 student teams build their own projects.</p>
   </div>
 
   <section class="cv-section" id="guides">
@@ -36,7 +36,7 @@ description: "Free guides on circuits, Arduino, lab tools and motors for mechani
 
   <section class="cv-section" id="notes">
     <h2><i class="fas fa-chalkboard-teacher" aria-hidden="true"></i> Teaching Notes</h2>
-    <p style="margin-top:0; color: var(--cv-muted); font-size: 0.92rem;">Lessons from teaching mechatronics projects to mechanical engineering students.</p>
+    <p style="margin-top:0; color: var(--cv-muted); font-size: 0.92rem;">Lessons from teaching hands-on mechatronics projects to students.</p>
     <div class="rs-cards">
       {% for r in site.data.resources %}{% if r.type == "note" %}
       <a class="rs-card" href="{{ base_path }}{{ r.url }}"><i class="{{ r.icon }}" aria-hidden="true"></i><div><b>{{ r.title }}</b><p>{{ r.summary }}</p><small>Teaching note &middot; {{ r.minutes }} min read</small></div></a>
