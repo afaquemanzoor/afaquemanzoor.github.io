@@ -3,7 +3,6 @@ layout: archive
 title: "30 Project Ideas for a Mechatronics Course"
 permalink: /resources/project-ideas/
 author_profile: true
-sitemap: false
 description: "Thirty mechatronics project ideas for students, sorted by difficulty, with the main sensors and actuators for each. All were built by student teams in an introductory circuits course."
 ---
 

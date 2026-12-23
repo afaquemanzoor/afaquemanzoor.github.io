@@ -3,7 +3,6 @@ layout: archive
 title: "Why Every Student Should Learn Some Circuits"
 permalink: /resources/notes/why-learn-circuits/
 author_profile: true
-sitemap: false
 description: "Almost every product, experiment and machine today has sensors, motors and a small computer inside. Why a working knowledge of circuits and microcontrollers is useful in any field, with examples from student projects."
 ---
 

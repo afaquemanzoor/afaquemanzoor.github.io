@@ -3,7 +3,6 @@ layout: archive
 title: "The 10 Most Common Wiring Mistakes in Student Projects"
 permalink: /resources/notes/common-wiring-mistakes/
 author_profile: true
-sitemap: false
 description: "Ten wiring mistakes that stop student mechatronics projects from working, from missing common grounds to motors on the Arduino 5V pin, and how to avoid each one."
 ---
 

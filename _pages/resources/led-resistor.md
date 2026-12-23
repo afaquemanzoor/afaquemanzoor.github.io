@@ -3,7 +3,6 @@ layout: archive
 title: "Choosing a Resistor for an LED"
 permalink: /resources/led-resistor/
 author_profile: true
-sitemap: false
 description: "How to calculate the current-limiting resistor for an LED, with typical LED forward voltages and a calculator that picks the next standard resistor value."
 ---
 

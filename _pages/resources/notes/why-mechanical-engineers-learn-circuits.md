@@ -3,7 +3,6 @@ layout: archive
 title: "Why Mechanical Engineering Students Should Learn Circuits"
 permalink: /resources/notes/why-mechanical-engineers-learn-circuits/
 author_profile: true
-sitemap: false
 description: "Almost every machine a mechanical engineer designs today has sensors, motors and a controller. Why circuits and microcontrollers belong in every mechanical engineer's toolkit, with examples from student projects."
 ---
 

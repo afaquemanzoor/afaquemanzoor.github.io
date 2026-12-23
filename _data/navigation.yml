@@ -12,6 +12,9 @@ main:
   - title: "Mentoring"
     url: /mentoring/
 
+  - title: "Resources"
+    url: /resources/
+
   - title: "News"
     url: /talks/
 

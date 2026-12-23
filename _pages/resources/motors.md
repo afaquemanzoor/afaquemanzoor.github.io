@@ -3,7 +3,6 @@ layout: archive
 title: "Powering Motors Safely from an Arduino"
 permalink: /resources/motors/
 author_profile: true
-sitemap: false
 description: "Why an Arduino pin cannot drive a motor, how to switch a DC motor with an NPN transistor such as the TIP120, and where the flyback diode and common ground go. With a wiring diagram."
 ---
 

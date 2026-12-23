@@ -3,7 +3,6 @@ layout: archive
 title: "How to Plan a Mechatronics Project on a $100 Budget"
 permalink: /resources/notes/plan-a-100-dollar-project/
 author_profile: true
-sitemap: false
 description: "How student teams can choose, budget and schedule a mechatronics project that fits five or six weeks and about $100, and build it in stages so it works on demo day."
 ---
 

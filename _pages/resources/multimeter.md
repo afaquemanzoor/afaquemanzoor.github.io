@@ -3,7 +3,6 @@ layout: archive
 title: "How to Use a Multimeter"
 permalink: /resources/multimeter/
 author_profile: true
-sitemap: false
 description: "How to measure voltage, current, resistance and continuity with a digital multimeter, and how to avoid blowing its fuse. A guide for engineering students."
 ---
 

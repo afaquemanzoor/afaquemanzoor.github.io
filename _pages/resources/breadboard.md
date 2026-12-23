@@ -3,7 +3,6 @@ layout: archive
 title: "How a Breadboard Works"
 permalink: /resources/breadboard/
 author_profile: true
-sitemap: false
 description: "Which holes on a breadboard are connected, how to use the power rails, and the common breadboard mistakes that stop student circuits from working."
 ---
 
