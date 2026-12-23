@@ -470,15 +470,16 @@ mems2000_fall2026:
     summary: "A wearable glove that recognizes hand gestures and shows them as readable numbers. Each finger has a flex sensor that forms a voltage divider with a 10 kOhm resistor. An Arduino Nano reads the voltages, matches the finger pattern, and shows the result on an I2C LCD screen. When two of the five sensors failed, the team narrowed the goal to four gestures, the numbers 0 to 3, read from three fingers."
     parts: [Arduino Nano, Flex sensors, Voltage dividers, I2C LCD]
 
-  - title: Music LED Display
+  - title: Arduino Audio Visualizer
     theme: games
-    platform: Arduino
+    platform: Arduino Uno
+    team: [Ella Pankonin, Ava Berkland, Meredith McGrath, Reagan Roach]
     image: /images/projects/mems2000-fall2026/music-led-display.jpg
     thumb: /images/thumbs/projects/mems2000-fall2026/music-led-display.jpg
     video: /videos/projects/mems2000-fall2026/music-led-display.mp4
     focus: center
-    summary: "A large LED matrix display in a black, angled case. In the demo, music plays from a phone on top of the case while the display shows rows and bars of colored light. An Arduino on a breadboard inside the case drives the LED panels."
-    parts: [Arduino, Addressable LED matrix, Enclosure design]
+    summary: "A music display that turns sound into light. A MAX4466 microphone module picks up the sound in the room, and an Elegoo Uno R3 turns the volume into moving waves on an 8x32 LED matrix: large spikes for loud sounds and little or no movement when the room is quiet. The matrix sits in a black, angled case."
+    parts: [Arduino Uno, MAX4466 microphone, 8x32 LED matrix]
 
   - title: Mini Parking Lot
     theme: smart
@@ -490,15 +491,16 @@ mems2000_fall2026:
     summary: "A model parking lot with four spaces. Each space has its own ultrasonic sensor and a pair of LEDs: green when the space is open and red when a car parks there. An OLED screen at the entrance shows how many of the four spots are open and displays LOT FULL when none are left. To make the readings steady, the code averages several distance readings for each space."
     parts: [Arduino, Ultrasonic sensors, LEDs, OLED screen]
 
-  - title: Smart Parking Garage
+  - title: Automatic Parking Garage
     theme: smart
-    platform: Arduino
+    platform: Arduino Uno
+    team: [Aedan Virgulto, Eric Fernandes, Valeria Bernal, Charles Glatz]
     image: /images/projects/mems2000-fall2026/parking-garage.jpg
     thumb: /images/thumbs/projects/mems2000-fall2026/parking-garage.jpg
     video: /videos/projects/mems2000-fall2026/parking-garage.mp4
     focus: center
-    summary: "A model parking garage with an entrance gate. An ultrasonic sensor at the entrance detects an arriving car, a servo motor lifts the gate arm, and an LCD screen shows the number of open spots. A green and a red LED tell the driver whether to enter."
-    parts: [Arduino, Ultrasonic sensor, Servo motor, LCD screen, LEDs]
+    summary: "A model parking garage with three spaces, built mostly from cardboard and foam board. Four ultrasonic sensors do the sensing: three check whether each space is in use, and the fourth detects a car at the gate. A 16x2 LCD shows how many spaces are open, and a servo opens the gate only when a space is free. Red and green LEDs show whether each space is taken."
+    parts: [Arduino Uno, Ultrasonic sensors, Servo motor, LCD screen, LEDs]
 
   - title: Door Lock Reminder
     theme: smart
@@ -520,14 +522,16 @@ mems2000_fall2026:
     summary: "A system that waters a potted plant when the soil gets dry. A soil moisture sensor sends its reading through a converter chip on the breadboard to a Raspberry Pi, which switches a small pump that sends water through a tube into the pot."
     parts: [Raspberry Pi, Soil moisture sensor, Water pump, Analog to digital converter]
 
-  - title: Color Changing Lamp
+  - title: Automatic Color Changing Lamp
     theme: smart
+    platform: Arduino Uno
+    team: [Jaleysha Luna, Curtis Mwaura, Cristian Guaman]
     image: /images/projects/mems2000-fall2026/smart-lamp.jpg
     thumb: /images/thumbs/projects/mems2000-fall2026/smart-lamp.jpg
     video: /videos/projects/mems2000-fall2026/smart-lamp.mp4
     focus: center
-    summary: "A table lamp with a ribbed shade on a round base. In the demo, the team changes the light color from a laptop, and the lamp switches between warm white, green, and blue in a dark room."
-    parts: [RGB lighting, Laptop control, Enclosure design]
+    summary: "A lamp that changes color on its own with the time of day. A real-time clock module tells an Arduino Uno the time, and the Arduino sets the color of the LEDs in the lid. One button switches between three brightness levels and another turns the lamp on and off. The three-part case was 3D printed: the base holds the Arduino and breadboard, the lid holds the LEDs, and the middle section lets the light through."
+    parts: [Arduino Uno, Real-time clock, LEDs, Push buttons, 3D printing]
 
   - title: Clap Controlled Christmas Tree
     theme: games
@@ -538,24 +542,26 @@ mems2000_fall2026:
     summary: "A small Christmas tree on a round white base that holds the electronics. In the demo, the colored tree lights turn on and off as a student claps next to the tree. The circuit sits on a breadboard inside the base."
     parts: [Sound sensing, Tree lights, Breadboard circuit]
 
-  - title: Electronic Lock Box
+  - title: LogicLock Combination Lock
     theme: smart
+    team: [Hasnain Ashraf, Josh Oh, David Carroll]
     image: /images/projects/mems2000-fall2026/lock-box.jpg
     thumb: /images/thumbs/projects/mems2000-fall2026/lock-box.jpg
     video: /videos/projects/mems2000-fall2026/lock-box.mp4
     focus: center 70%
-    summary: "A wooden box with an electric solenoid latch on the lid, push buttons on top, and red and blue indicator LEDs. The circuit that controls the latch is built mainly from logic chips on breadboards."
-    parts: [Solenoid lock, Push buttons, Logic chips, LEDs]
+    summary: "A combination lock built only from digital logic chips, with no microcontroller. The user sets a 4-bit code on a DIP switch and presses Enter. XOR gates compare each bit with a stored code, and inverters and AND gates give a HIGH output only when every bit matches. A correct code starts a 555 timer that lights a green LED and turns on a MOSFET to power a 12 V solenoid deadbolt for about 5 seconds before it locks again. A wrong code lights a red LED. A 7805 regulator supplies 5 V for the chips, and a flyback diode protects the MOSFET."
+    parts: [Logic gates, 555 timer, MOSFET, Solenoid deadbolt, Voltage regulator]
 
-  - title: Desktop Robot Arm
+  - title: Two Axis Robot Arm
     theme: robots
-    platform: Arduino
+    platform: SparkFun RedBoard
+    team: [Cash Budlong, Ivan Riley, Jared Morton, Gabe Damiani]
     image: /images/projects/mems2000-fall2026/robot-arm.jpg
     thumb: /images/thumbs/projects/mems2000-fall2026/robot-arm.jpg
     video: /videos/projects/mems2000-fall2026/robot-arm.mp4
     focus: center
-    summary: "A small robot arm with printed links on a wooden base. Servo motors move the joints, and an Arduino reads analog inputs and maps them to servo angles, so the arm follows the controls. The team designed each part of the arm in CAD."
-    parts: [Arduino, Servo motors, Analog inputs, CAD]
+    summary: "A robot arm with two joints, built to lift a pair of scissors. Each joint has its own Hiwonder servo and is controlled by its own potentiometer. A SparkFun RedBoard reads each potentiometer as an analog input and turns it into a PWM signal for the servo, and an external battery pack powers the servos. The servo housings and arm parts were 3D printed and mounted on a wooden board. In testing, the arm lifted the scissors smoothly and handled even heavier loads."
+    parts: [SparkFun RedBoard, Servo motors, Potentiometers, PWM, 3D printing]
 
   - title: Smart Wing with Automatic Aileron
     theme: robots
@@ -576,3 +582,94 @@ mems2000_fall2026:
     focus: center 60%
     summary: "A small propeller unit that works as a motor and as a generator. Commands typed on a laptop run the motor at three speeds forward or three in reverse, and generator mode turns it into a wind turbine, with a fan spinning the propeller. An Arduino and a motor driver chip run the system."
     parts: [Arduino, DC motor, Motor driver, Generator mode]
+
+  - title: Wearable Posture Monitor
+    theme: smart
+    platform: Arduino Nano ESP32
+    team: [Khanh Ha, Carrington Dennis, Minh Nguyen]
+    image: /images/projects/mems2000-fall2026/posture-monitor.jpg
+    thumb: /images/thumbs/projects/mems2000-fall2026/posture-monitor.jpg
+    focus: center
+    summary: "A small device worn between the shoulder blades on an elastic strap. The user sits up straight and presses a button to save a good posture angle. An MPU-6050 sensor then checks the back angle 10 times per second, and an Arduino Nano ESP32 compares it with the saved angle. If the user slouches forward by more than 10 degrees for over 5 seconds, a small motor vibrates and a red LED turns on. A green LED lights when the user sits up again. It runs on a 9 V battery inside a 3D printed case."
+    parts: [Arduino Nano ESP32, MPU-6050, Vibration motor, Transistor driver, 3D printing]
+
+  - title: Automatic Pet Food Feeder
+    theme: smart
+    platform: Arduino Uno
+    team: [Sarah Menis, Dylan Whiting, Isabel Roberts, Michael Zhou, Ethan Burack, Isaiah Pagnozzi]
+    image: /images/projects/mems2000-fall2026/pet-feeder.jpg
+    thumb: /images/thumbs/projects/mems2000-fall2026/pet-feeder.jpg
+    focus: center
+    summary: "Feeds a pet twice a day while the owners are away, without overfeeding. A real-time clock sets the feeding times, and a servo turns a paddle at the mouth of a 3D printed hopper to release food. A load cell under the bowl weighs the food, so the feeder pulses the paddle until the target amount is reached and only feeds when the bowl is empty. Serial commands let the owner tare or calibrate the scale and give an extra serving."
+    parts: [Arduino Uno, Servo motor, Load cell, Real-time clock, 3D printing]
+
+  - title: Automatic Gumball Dispenser
+    theme: games
+    platform: Arduino Nano ESP32
+    team: [David Martinez-Ortez, John Kang, Eric Zhang, Mikhail Seviaryn]
+    image: /images/projects/mems2000-fall2026/gumball-dispenser.jpg
+    thumb: /images/thumbs/projects/mems2000-fall2026/gumball-dispenser.jpg
+    focus: center
+    summary: "Drops a single gumball when a hand is placed under the opening. An ultrasonic sensor detects the hand, and two motors open and close an upper and a lower gate in turn so that only one gumball passes at a time, while a small speaker plays music. A voltage divider lets the 5 V sensor work with the 3.3 V Arduino Nano ESP32. The team designed the curved chute in CAD."
+    parts: [Arduino Nano ESP32, Ultrasonic sensor, Motors, Speaker, CAD]
+
+  - title: T.Y.L.E.R. Punch Strength Tester
+    theme: games
+    platform: Arduino Uno
+    team_name: "T.Y.L.E.R."
+    team: [Alicia Lee, Oliver Yeaman, Josh Einhorn, Leo Zheng, Sherlyn Guzman, Ty Holloway]
+    image: /images/projects/mems2000-fall2026/tyler-punch-tester.jpg
+    thumb: /images/thumbs/projects/mems2000-fall2026/tyler-punch-tester.jpg
+    focus: center
+    summary: "Project T.Y.L.E.R. (Testing Your Live Energy Response) measures how hard a person can punch. A padded target rides on linear rails against a spring inside a plywood frame. An accelerometer on the target sends data to an Arduino and a laptop, which integrates the acceleration to get velocity and displacement, uses the known spring constant to find the force, and shows a score on a 4-digit 7-segment display, with a live graph on the laptop."
+    parts: [Arduino Uno, Accelerometer, 7-segment display, Spring, Linear rails]
+
+  - title: Rechargeable Bluetooth Speaker
+    theme: games
+    team: [Brayden Weigelt, Eldin Skampo, Zvi Haspel]
+    image: /images/projects/mems2000-fall2026/bluetooth-speaker.jpg
+    thumb: /images/thumbs/projects/mems2000-fall2026/bluetooth-speaker.jpg
+    focus: center
+    summary: "A portable speaker in a custom 3D printed case. A Bluetooth amplifier board receives music from a phone and drives the speaker, and a rechargeable 12 V battery keeps it portable. The team built a battery level indicator from Zener diodes, resistors, and red, yellow, and green LEDs, so the LEDs show how much charge is left. One switch turns everything on and off."
+    parts: [Bluetooth amplifier, Speaker, 12 V battery, Zener diodes, LEDs, 3D printing]
+
+  - title: Three-Band Music Light
+    theme: games
+    platform: Arduino Uno
+    team: [Vivaan Shetty]
+    image: /images/projects/mems2000-fall2026/three-band-music-light.jpg
+    thumb: /images/thumbs/projects/mems2000-fall2026/three-band-music-light.jpg
+    focus: center
+    summary: "A light that lets you see music. A microphone picks up sound, and red, yellow, and blue LEDs light up for bass, mids, and treble. The first version was fully analog, with RC filters, envelope detectors, and transistor switches. The filters worked with a function generator, but the microphone signal was too small to drive them. In the second version an Arduino sorts the sound into three frequency bands in code, and switching the LEDs off for a moment during each microphone reading stopped them from disturbing the microphone."
+    parts: [Arduino Uno, MAX4466 microphone, RC filters, LEDs]
+
+  - title: RFID Parking Garage Gate
+    theme: smart
+    platform: Arduino Uno R4 Minima
+    team: [Jack Weaver, Jack Behl, Mark Sanchez]
+    image: /images/projects/mems2000-fall2026/rfid-parking-gate.jpg
+    thumb: /images/thumbs/projects/mems2000-fall2026/rfid-parking-gate.jpg
+    focus: center
+    summary: "A miniature parking garage entrance. Scanning an RFID card starts the entry sequence. When a motion sensor at the front detects the car, the Arduino waits three seconds, sounds a short beep, and a servo raises the barrier. A second motion sensor watches the exit, and the gate closes after both sensors have been quiet for two seconds. The team noted that the reader accepts any card, which a next version would need to fix."
+    parts: [Arduino Uno R4 Minima, RFID reader, PIR motion sensors, Servo motor, Speaker]
+
+  - title: Double Clap Light
+    theme: smart
+    platform: SparkFun RedBoard
+    team_name: "Toast Munchers"
+    team: [Ben Koster, Grace Pietrick, Tobias Montilla, Ria Kohli, Natasha Gonzalez]
+    image: /images/projects/mems2000-fall2026/double-clap-light.jpg
+    thumb: /images/thumbs/projects/mems2000-fall2026/double-clap-light.jpg
+    focus: center
+    summary: "Built so that nobody has to get out of bed to turn off the bedroom light. A sound sensor listens for two claps between 120 and 700 milliseconds apart, and a SparkFun RedBoard then switches a 5 V relay that turns a light bulb on or off. The team tuned the sensor and the code so that speech and single claps do not set it off."
+    parts: [SparkFun RedBoard, Sound sensor, Relay, Light bulb]
+
+  - title: Flip Switch
+    theme: smart
+    platform: Arduino
+    team: [Tim Zhang, Alan Villegas]
+    image: /images/projects/mems2000-fall2026/clap-switch-flipper.jpg
+    thumb: /images/thumbs/projects/mems2000-fall2026/clap-switch-flipper.jpg
+    focus: center
+    summary: "A device that mounts over a wall light switch and pushes it with a clap, made for people with limited movement and for students who do not want to get up during a study session. A microphone picks up the clap, and an Arduino drives an MG996R servo that sticks out of the case and presses the switch. A pack of six AA batteries powers the servo."
+    parts: [Arduino, Microphone, MG996R servo, Battery pack]
