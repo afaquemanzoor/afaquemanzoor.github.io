@@ -1,0 +1,57 @@
+# Guides and Teaching Notes shown on /resources/. type: guide or note.
+- title: How a Breadboard Works
+  url: /resources/breadboard/
+  type: guide
+  topic: Lab tools
+  icon: fas fa-th
+  minutes: 5
+  summary: "Which holes are connected, how to use the power rails, and the two mistakes that stop most first circuits from working."
+- title: How to Use a Multimeter
+  url: /resources/multimeter/
+  type: guide
+  topic: Lab tools
+  icon: fas fa-tachometer-alt
+  minutes: 7
+  summary: "Measure voltage, current, resistance and continuity, and avoid the one mistake that blows the meter fuse."
+- title: Choosing a Resistor for an LED
+  url: /resources/led-resistor/
+  type: guide
+  topic: Circuit basics
+  icon: fas fa-lightbulb
+  minutes: 5
+  summary: "One formula, a table of typical LED voltages, and a calculator that picks the standard resistor for you."
+- title: Powering Motors Safely from an Arduino
+  url: /resources/motors/
+  type: guide
+  topic: Motors and power
+  icon: fas fa-cog
+  minutes: 8
+  summary: "Why a pin cannot drive a motor, how a transistor switch works, and where the flyback diode and common ground go."
+- title: 30 Project Ideas for a Mechatronics Course
+  url: /resources/project-ideas/
+  type: guide
+  topic: Projects
+  icon: fas fa-robot
+  minutes: 9
+  summary: "Ideas from more than 100 projects my students built, sorted by difficulty, with the main parts for each."
+- title: The 10 Most Common Wiring Mistakes in Student Projects
+  url: /resources/notes/common-wiring-mistakes/
+  type: note
+  topic: Teaching Notes
+  icon: fas fa-exclamation-triangle
+  minutes: 8
+  summary: "The problems I see every semester when student teams build their first mechatronic systems, and how to avoid each one."
+- title: How to Plan a Mechatronics Project on a $100 Budget
+  url: /resources/notes/plan-a-100-dollar-project/
+  type: note
+  topic: Teaching Notes
+  icon: fas fa-clipboard-list
+  minutes: 7
+  summary: "How to choose an idea that fits five or six weeks and about $100, and how to build it in stages so it works on demo day."
+- title: Why Mechanical Engineering Students Should Learn Circuits
+  url: /resources/notes/why-mechanical-engineers-learn-circuits/
+  type: note
+  topic: Teaching Notes
+  icon: fas fa-cogs
+  minutes: 6
+  summary: "Almost every machine a mechanical engineer designs today has sensors, motors and a controller. Here is why circuits belong in the toolkit."

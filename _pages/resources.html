@@ -1,0 +1,46 @@
+---
+layout: archive
+title: "Resources"
+permalink: /resources/
+author_profile: true
+sitemap: false
+description: "Free guides on circuits, Arduino, lab tools and motors for mechanical engineering students, plus teaching notes from more than 100 student mechatronics projects, by Dr. Afaque Manzoor."
+---
+
+{% include base_path %}
+{% include cv-style.html %}
+
+<style>
+  .rs-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; }
+  .rs-card { display: flex; gap: 14px; border: 1px solid var(--cv-line); border-radius: 14px; padding: 16px; text-decoration: none !important; color: inherit !important; transition: border-color 0.2s, transform 0.2s; }
+  .rs-card:hover { border-color: var(--cv-accent); transform: translateY(-2px); }
+  .rs-card > i { flex: none; width: 44px; height: 44px; border-radius: 12px; background: var(--cv-soft); color: var(--cv-accent); display: flex; align-items: center; justify-content: center; font-size: 1.15rem; }
+  .rs-card b { display: block; font-size: 1rem; margin-bottom: 4px; }
+  .rs-card p { margin: 0 0 6px; font-size: 0.88rem; line-height: 1.5; color: var(--cv-muted); }
+  .rs-card small { font-size: 0.75rem; color: var(--cv-accent); font-weight: 700; }
+</style>
+
+<div class="cv">
+  <div class="cv-intro">
+    <p>Free, practical guides for students learning circuits, Arduino and mechatronics, written for mechanical engineers. They come from years of teaching these topics in the lab, and from watching more than 100 student teams build their own projects.</p>
+  </div>
+
+  <section class="cv-section" id="guides">
+    <h2><i class="fas fa-book-open" aria-hidden="true"></i> Guides</h2>
+    <div class="rs-cards">
+      {% for r in site.data.resources %}{% if r.type == "guide" %}
+      <a class="rs-card" href="{{ base_path }}{{ r.url }}"><i class="{{ r.icon }}" aria-hidden="true"></i><div><b>{{ r.title }}</b><p>{{ r.summary }}</p><small>{{ r.topic }} &middot; {{ r.minutes }} min read</small></div></a>
+      {% endif %}{% endfor %}
+    </div>
+  </section>
+
+  <section class="cv-section" id="notes">
+    <h2><i class="fas fa-chalkboard-teacher" aria-hidden="true"></i> Teaching Notes</h2>
+    <p style="margin-top:0; color: var(--cv-muted); font-size: 0.92rem;">Lessons from teaching mechatronics projects to mechanical engineering students.</p>
+    <div class="rs-cards">
+      {% for r in site.data.resources %}{% if r.type == "note" %}
+      <a class="rs-card" href="{{ base_path }}{{ r.url }}"><i class="{{ r.icon }}" aria-hidden="true"></i><div><b>{{ r.title }}</b><p>{{ r.summary }}</p><small>Teaching note &middot; {{ r.minutes }} min read</small></div></a>
+      {% endif %}{% endfor %}
+    </div>
+  </section>
+</div>

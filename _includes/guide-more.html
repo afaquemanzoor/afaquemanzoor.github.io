@@ -1,0 +1,10 @@
+{% comment %} Links to the other guides and notes, shown at the end of each one. {% endcomment %}
+<div class="gd-more">
+  <h2>More guides and teaching notes</h2>
+  <div class="gd-more-grid">
+    {% for r in site.data.resources %}{% unless r.url == page.permalink %}
+    <a href="{{ base_path }}{{ r.url }}"><b><i class="{{ r.icon }}" aria-hidden="true"></i> {{ r.title }}</b><span>{% if r.type == "note" %}Teaching note{% else %}{{ r.topic }}{% endif %} &middot; {{ r.minutes }} min read</span></a>
+    {% endunless %}{% endfor %}
+  </div>
+  <p style="margin-top:16px;"><a href="{{ base_path }}/resources/">&larr; All resources</a></p>
+</div>

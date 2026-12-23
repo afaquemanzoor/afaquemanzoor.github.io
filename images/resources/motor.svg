@@ -1,0 +1,57 @@
+<svg viewBox="0 0 720 400" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Low-side MOSFET motor driver: Arduino pin through a 220 ohm resistor to the gate, 10 kilo-ohm pull-down, motor between battery positive and drain, flyback diode across the motor, source and Arduino ground connected to battery negative">
+<rect width="720" height="400" fill="#fff"/>
+<rect x="30" y="150" width="130" height="150" rx="10" fill="#e8f2fb" stroke="#2f80c9" stroke-width="2"/>
+<text x="95" y="180" font-size="15" fill="#2f80c9" text-anchor="middle" font-weight="bold" font-family="Arial, Helvetica, sans-serif">Arduino</text>
+<text x="150" y="215" font-size="12" fill="#222" text-anchor="end"  font-family="Arial, Helvetica, sans-serif">PWM pin 9</text>
+<text x="150" y="285" font-size="12" fill="#222" text-anchor="end"  font-family="Arial, Helvetica, sans-serif">GND</text>
+<polyline points="160,210 200,210" fill="none" stroke="#222" stroke-width="2.5" stroke-linejoin="round"/>
+<polyline points="200,210 205.0,202 215.0,218 225.0,202 235.0,218 245.0,202 255.0,218 260,210" fill="none" stroke="#222" stroke-width="2.5" stroke-linejoin="round"/>
+<text x="230" y="194" font-size="12" fill="#222" text-anchor="middle"  font-family="Arial, Helvetica, sans-serif">220 Ω</text>
+<polyline points="260,210 380,210" fill="none" stroke="#222" stroke-width="2.5" stroke-linejoin="round"/>
+<circle cx="300" cy="210" r="4" fill="#222"/>
+<polyline points="300,210 308,215.83333333333334 292,227.5 308,239.16666666666666 292,250.83333333333331 308,262.5 292,274.16666666666663 300,280" fill="none" stroke="#222" stroke-width="2.5" stroke-linejoin="round"/>
+<text x="314" y="250" font-size="12" fill="#222" text-anchor="start"  font-family="Arial, Helvetica, sans-serif">10 kΩ</text>
+<text x="314" y="265" font-size="11" fill="#666" text-anchor="start"  font-family="Arial, Helvetica, sans-serif">pull-down</text>
+<polyline points="380,210 380,170 380,250" fill="none" stroke="#222" stroke-width="2.5" stroke-linejoin="round"/>
+<polyline points="390,170 390,190" fill="none" stroke="#222" stroke-width="3" stroke-linejoin="round"/>
+<polyline points="390,200 390,220" fill="none" stroke="#222" stroke-width="3" stroke-linejoin="round"/>
+<polyline points="390,230 390,250" fill="none" stroke="#222" stroke-width="3" stroke-linejoin="round"/>
+<polyline points="390,180 430,180 430,140" fill="none" stroke="#222" stroke-width="2.5" stroke-linejoin="round"/>
+<polyline points="390,240 430,240 430,300" fill="none" stroke="#222" stroke-width="2.5" stroke-linejoin="round"/>
+<polyline points="390,210 430,210 430,240" fill="none" stroke="#222" stroke-width="2.5" stroke-linejoin="round"/>
+<polygon points="392,210 404,204 404,216" fill="#222"/>
+<text x="445" y="208" font-size="12" fill="#c8702a" text-anchor="start" font-weight="bold" font-family="Arial, Helvetica, sans-serif">Logic-level</text>
+<text x="445" y="224" font-size="12" fill="#c8702a" text-anchor="start" font-weight="bold" font-family="Arial, Helvetica, sans-serif">N-channel MOSFET</text>
+<text x="440" y="160" font-size="11" fill="#666" text-anchor="start"  font-family="Arial, Helvetica, sans-serif">D</text>
+<text x="440" y="265" font-size="11" fill="#666" text-anchor="start"  font-family="Arial, Helvetica, sans-serif">S</text>
+<text x="366" y="202" font-size="11" fill="#666" text-anchor="start"  font-family="Arial, Helvetica, sans-serif">G</text>
+<polyline points="430,140 430,140" fill="none" stroke="#222" stroke-width="2.5" stroke-linejoin="round"/>
+<circle cx="430" cy="110" r="26" fill="#fff" stroke="#222" stroke-width="2.5"/>
+<text x="430" y="117" font-size="18" fill="#222" text-anchor="middle" font-weight="bold" font-family="Arial, Helvetica, sans-serif">M</text>
+<polyline points="430,84 430,60 590,60" fill="none" stroke="#222" stroke-width="2.5" stroke-linejoin="round"/>
+<circle cx="430" cy="60" r="4" fill="#222"/>
+<circle cx="430" cy="140" r="4" fill="#222"/>
+<polyline points="430,60 355,60 355,92" fill="none" stroke="#222" stroke-width="2.5" stroke-linejoin="round"/>
+<polyline points="355,128 355,140 430,140" fill="none" stroke="#222" stroke-width="2.5" stroke-linejoin="round"/>
+<polygon points="343,128 367,128 355,104" fill="#fff" stroke="#c0392b" stroke-width="2.5"/>
+<polyline points="343,104 367,104" fill="none" stroke="#c0392b" stroke-width="3" stroke-linejoin="round"/>
+<polyline points="355,92 355,104" fill="none" stroke="#222" stroke-width="2.5" stroke-linejoin="round"/>
+<polyline points="355,128 355,128" fill="none" stroke="#222" stroke-width="2.5" stroke-linejoin="round"/>
+<text x="337" y="104" font-size="12" fill="#c0392b" text-anchor="end" font-weight="bold" font-family="Arial, Helvetica, sans-serif">Flyback</text>
+<text x="337" y="120" font-size="12" fill="#c0392b" text-anchor="end" font-weight="bold" font-family="Arial, Helvetica, sans-serif">diode</text>
+<text x="337" y="136" font-size="11" fill="#666" text-anchor="end"  font-family="Arial, Helvetica, sans-serif">stripe to +</text>
+<polyline points="590,60 590,180" fill="none" stroke="#222" stroke-width="2.5" stroke-linejoin="round"/>
+<polyline points="572,180 608,180" fill="none" stroke="#222" stroke-width="3" stroke-linejoin="round"/>
+<polyline points="580,192 600,192" fill="none" stroke="#222" stroke-width="3" stroke-linejoin="round"/>
+<polyline points="590,192 590,330" fill="none" stroke="#222" stroke-width="2.5" stroke-linejoin="round"/>
+<text x="616" y="180" font-size="15" fill="#d0312d" text-anchor="start" font-weight="bold" font-family="Arial, Helvetica, sans-serif">+</text>
+<text x="616" y="200" font-size="12" fill="#222" text-anchor="start"  font-family="Arial, Helvetica, sans-serif">Motor battery</text>
+<text x="616" y="216" font-size="11" fill="#666" text-anchor="start"  font-family="Arial, Helvetica, sans-serif">(e.g. 4 x AA)</text>
+<polyline points="430,300 430,330" fill="none" stroke="#222" stroke-width="2.5" stroke-linejoin="round"/>
+<polyline points="300,280 300,330" fill="none" stroke="#222" stroke-width="2.5" stroke-linejoin="round"/>
+<polyline points="160,280 180,280 180,330" fill="none" stroke="#222" stroke-width="2.5" stroke-linejoin="round"/>
+<polyline points="180,330 590,330" fill="none" stroke="#222" stroke-width="2.5" stroke-linejoin="round"/>
+<circle cx="300" cy="330" r="4" fill="#222"/>
+<circle cx="430" cy="330" r="4" fill="#222"/>
+<text x="410" y="356" font-size="12" fill="#2e7d6b" text-anchor="middle" font-weight="bold" font-family="Arial, Helvetica, sans-serif">Common ground: Arduino GND, MOSFET source and battery minus all connect here</text>
+</svg>

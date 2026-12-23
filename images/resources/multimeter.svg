@@ -1,0 +1,25 @@
+<svg viewBox="0 0 720 330" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Measuring voltage across a resistor, and measuring current by breaking the loop">
+<rect width="720" height="330" fill="#fff"/>
+<text x="185" y="34" font-size="16" font-weight="bold" fill="#2f80c9" text-anchor="middle" font-family="Arial, Helvetica, sans-serif">Voltage: measure ACROSS a part</text>
+<polyline points="60,148 60,80 250,80 250,120" fill="none" stroke="#222" stroke-width="2.5"/>
+<polyline points="250,120 259,125 241,133 259,141 241,149 259,157 241,165 259,173 250,180" fill="none" stroke="#222" stroke-width="2.5"/>
+<polyline points="250,180 250,240 170,240" fill="none" stroke="#222" stroke-width="2.5"/>
+<polygon points="170,230 170,250 152,240" fill="#fff" stroke="#222" stroke-width="2.5"/><line x1="152" y1="230" x2="152" y2="250" stroke="#222" stroke-width="2.5"/><line x1="162" y1="226" x2="170" y2="218" stroke="#c8702a" stroke-width="2"/><line x1="168" y1="228" x2="176" y2="220" stroke="#c8702a" stroke-width="2"/>
+<polyline points="150,240 60,240 60,164" fill="none" stroke="#222" stroke-width="2.5"/>
+<line x1="46" y1="152" x2="74" y2="152" stroke="#222" stroke-width="3"/><line x1="52" y1="164" x2="68" y2="164" stroke="#222" stroke-width="3"/><text x="30" y="156" font-size="13" fill="#d0312d" font-weight="bold" font-family="Arial, Helvetica, sans-serif">+</text>
+<polyline points="250,120 305,120 305,128" fill="none" stroke="#2f80c9" stroke-width="2" stroke-dasharray="5,4"/>
+<polyline points="250,180 305,180 305,172" fill="none" stroke="#2f80c9" stroke-width="2" stroke-dasharray="5,4"/>
+<circle cx="305" cy="150" r="22" fill="#2f80c9" fill-opacity="0.15" stroke="#2f80c9" stroke-width="2.5"/><text x="305" y="157" font-size="20" font-weight="bold" fill="#2f80c9" text-anchor="middle" font-family="Arial, Helvetica, sans-serif">V</text>
+<text x="185" y="290" font-size="12.5" fill="#333" text-anchor="middle" font-family="Arial, Helvetica, sans-serif">The circuit stays connected. The meter</text><text x="185" y="306" font-size="12.5" fill="#333" text-anchor="middle" font-family="Arial, Helvetica, sans-serif">touches the two sides of the resistor.</text>
+<text x="545" y="34" font-size="16" font-weight="bold" fill="#c0392b" text-anchor="middle" font-family="Arial, Helvetica, sans-serif">Current: measure THROUGH the loop</text>
+<polyline points="430,148 430,80 500,80" fill="none" stroke="#222" stroke-width="2.5"/>
+<circle cx="525" cy="80" r="22" fill="#c0392b" fill-opacity="0.15" stroke="#c0392b" stroke-width="2.5"/><text x="525" y="87" font-size="20" font-weight="bold" fill="#c0392b" text-anchor="middle" font-family="Arial, Helvetica, sans-serif">A</text>
+<polyline points="547,80 620,80 620,120" fill="none" stroke="#222" stroke-width="2.5"/>
+<polyline points="620,120 629,125 611,133 629,141 611,149 629,157 611,165 629,173 620,180" fill="none" stroke="#222" stroke-width="2.5"/>
+<polyline points="620,180 620,240 540,240" fill="none" stroke="#222" stroke-width="2.5"/>
+<polygon points="540,230 540,250 522,240" fill="#fff" stroke="#222" stroke-width="2.5"/><line x1="522" y1="230" x2="522" y2="250" stroke="#222" stroke-width="2.5"/><line x1="532" y1="226" x2="540" y2="218" stroke="#c8702a" stroke-width="2"/><line x1="538" y1="228" x2="546" y2="220" stroke="#c8702a" stroke-width="2"/>
+<polyline points="520,240 430,240 430,164" fill="none" stroke="#222" stroke-width="2.5"/>
+<line x1="416" y1="152" x2="444" y2="152" stroke="#222" stroke-width="3"/><line x1="422" y1="164" x2="438" y2="164" stroke="#222" stroke-width="3"/><text x="400" y="156" font-size="13" fill="#d0312d" font-weight="bold" font-family="Arial, Helvetica, sans-serif">+</text>
+<text x="545" y="290" font-size="12.5" fill="#333" text-anchor="middle" font-family="Arial, Helvetica, sans-serif">Break the loop and let the current</text><text x="545" y="306" font-size="12.5" fill="#333" text-anchor="middle" font-family="Arial, Helvetica, sans-serif">flow through the meter.</text>
+<line x1="360" y1="50" x2="360" y2="300" stroke="#e3e6ea" stroke-width="1.5"/>
+</svg>
