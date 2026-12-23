@@ -446,3 +446,133 @@ mems5206_summer2026:
     video: /videos/projects/mems5206-summer2026/robot-batter.mp4
     summary: "A robot arm with an extra swing joint that holds a baseball bat. Inverse kinematics moves the center of the bat to the ball, and then the swing joint whips the bat around (the clip is shown at half speed). The original plan was to hit a simulated 90 mph fastball thrown from 60 feet 6 inches away. The final version swings at a ball that is not moving, and the write-up carefully documents the timing and contact problems found in the physics engine along the way."
     parts: [CoppeliaSim, Inverse kinematics, Swing joint, Physics simulation, Lua script]
+
+mems2000_fall2026:
+  - title: LED Piano Trainer
+    theme: games
+    platform: Raspberry Pi
+    team: [Andy, Luke, Anna, Lucy, David]
+    image: /images/projects/mems2000-fall2026/led-piano-trainer.jpg
+    thumb: /images/thumbs/projects/mems2000-fall2026/led-piano-trainer.jpg
+    video: /videos/projects/mems2000-fall2026/led-piano-trainer.mp4
+    focus: center
+    summary: "A learning aid for the piano. An addressable LED strip runs along the back of a digital keyboard and lights up the key to play next. A Raspberry Pi reads the keyboard through USB MIDI, drives the LED strip, and shows the settings on a small LCD screen with a joystick. The settings can also be changed from a web page."
+    parts: [Raspberry Pi, Addressable LED strip, USB MIDI, LCD screen, Web interface]
+
+  - title: Sign Language Translator Glove
+    theme: smart
+    platform: Arduino Nano
+    team: [Eliana Moronta, Josephine Kunkel, Saxon Skinner, Katie Fung, Elizabeth Latham]
+    image: /images/projects/mems2000-fall2026/sign-language-glove.jpg
+    thumb: /images/thumbs/projects/mems2000-fall2026/sign-language-glove.jpg
+    video: /videos/projects/mems2000-fall2026/sign-language-glove.mp4
+    focus: center 40%
+    summary: "A wearable glove that recognizes hand gestures and shows them as readable numbers. Each finger has a flex sensor that forms a voltage divider with a 10 kOhm resistor. An Arduino Nano reads the voltages, matches the finger pattern, and shows the result on an I2C LCD screen. When two of the five sensors failed, the team narrowed the goal to four gestures, the numbers 0 to 3, read from three fingers."
+    parts: [Arduino Nano, Flex sensors, Voltage dividers, I2C LCD]
+
+  - title: Music LED Display
+    theme: games
+    platform: Arduino
+    image: /images/projects/mems2000-fall2026/music-led-display.jpg
+    thumb: /images/thumbs/projects/mems2000-fall2026/music-led-display.jpg
+    video: /videos/projects/mems2000-fall2026/music-led-display.mp4
+    focus: center
+    summary: "A large LED matrix display in a black, angled case. In the demo, music plays from a phone on top of the case while the display shows rows and bars of colored light. An Arduino on a breadboard inside the case drives the LED panels."
+    parts: [Arduino, Addressable LED matrix, Enclosure design]
+
+  - title: Mini Parking Lot
+    theme: smart
+    platform: Arduino
+    image: /images/projects/mems2000-fall2026/parking-lot.jpg
+    thumb: /images/thumbs/projects/mems2000-fall2026/parking-lot.jpg
+    video: /videos/projects/mems2000-fall2026/parking-lot.mp4
+    focus: center
+    summary: "A model parking lot with four spaces. Each space has its own ultrasonic sensor and a pair of LEDs: green when the space is open and red when a car parks there. An OLED screen at the entrance shows how many of the four spots are open and displays LOT FULL when none are left. To make the readings steady, the code averages several distance readings for each space."
+    parts: [Arduino, Ultrasonic sensors, LEDs, OLED screen]
+
+  - title: Smart Parking Garage
+    theme: smart
+    platform: Arduino
+    image: /images/projects/mems2000-fall2026/parking-garage.jpg
+    thumb: /images/thumbs/projects/mems2000-fall2026/parking-garage.jpg
+    video: /videos/projects/mems2000-fall2026/parking-garage.mp4
+    focus: center
+    summary: "A model parking garage with an entrance gate. An ultrasonic sensor at the entrance detects an arriving car, a servo motor lifts the gate arm, and an LCD screen shows the number of open spots. A green and a red LED tell the driver whether to enter."
+    parts: [Arduino, Ultrasonic sensor, Servo motor, LCD screen, LEDs]
+
+  - title: Door Lock Reminder
+    theme: smart
+    platform: Arduino Nano
+    image: /images/projects/mems2000-fall2026/door-lock-reminder.jpg
+    thumb: /images/thumbs/projects/mems2000-fall2026/door-lock-reminder.jpg
+    video: /videos/projects/mems2000-fall2026/door-lock-reminder.mp4
+    focus: center
+    summary: "Built from a real need to remember to lock an apartment deadbolt. The team called it DFTL. A time-of-flight laser sensor (VL53L0X) next to the deadbolt tells whether the door is locked or unlocked. If the door stays unlocked for 20 seconds, a buzzer beeps, and a button snoozes the alarm for 60 seconds. An Arduino Nano runs it from a 9 V battery."
+    parts: [Arduino Nano, Time-of-flight sensor, Buzzer, Push button]
+
+  - title: Automatic Plant Watering System
+    theme: smart
+    platform: Raspberry Pi
+    image: /images/projects/mems2000-fall2026/plant-watering.jpg
+    thumb: /images/thumbs/projects/mems2000-fall2026/plant-watering.jpg
+    video: /videos/projects/mems2000-fall2026/plant-watering.mp4
+    focus: center
+    summary: "A system that waters a potted plant when the soil gets dry. A soil moisture sensor sends its reading through a converter chip on the breadboard to a Raspberry Pi, which switches a small pump that sends water through a tube into the pot."
+    parts: [Raspberry Pi, Soil moisture sensor, Water pump, Analog to digital converter]
+
+  - title: Color Changing Lamp
+    theme: smart
+    image: /images/projects/mems2000-fall2026/smart-lamp.jpg
+    thumb: /images/thumbs/projects/mems2000-fall2026/smart-lamp.jpg
+    video: /videos/projects/mems2000-fall2026/smart-lamp.mp4
+    focus: center
+    summary: "A table lamp with a ribbed shade on a round base. In the demo, the team changes the light color from a laptop, and the lamp switches between warm white, green, and blue in a dark room."
+    parts: [RGB lighting, Laptop control, Enclosure design]
+
+  - title: Clap Controlled Christmas Tree
+    theme: games
+    image: /images/projects/mems2000-fall2026/christmas-tree.jpg
+    thumb: /images/thumbs/projects/mems2000-fall2026/christmas-tree.jpg
+    video: /videos/projects/mems2000-fall2026/christmas-tree.mp4
+    focus: 75% 40%
+    summary: "A small Christmas tree on a round white base that holds the electronics. In the demo, the colored tree lights turn on and off as a student claps next to the tree. The circuit sits on a breadboard inside the base."
+    parts: [Sound sensing, Tree lights, Breadboard circuit]
+
+  - title: Electronic Lock Box
+    theme: smart
+    image: /images/projects/mems2000-fall2026/lock-box.jpg
+    thumb: /images/thumbs/projects/mems2000-fall2026/lock-box.jpg
+    video: /videos/projects/mems2000-fall2026/lock-box.mp4
+    focus: center 70%
+    summary: "A wooden box with an electric solenoid latch on the lid, push buttons on top, and red and blue indicator LEDs. The circuit that controls the latch is built mainly from logic chips on breadboards."
+    parts: [Solenoid lock, Push buttons, Logic chips, LEDs]
+
+  - title: Desktop Robot Arm
+    theme: robots
+    platform: Arduino
+    image: /images/projects/mems2000-fall2026/robot-arm.jpg
+    thumb: /images/thumbs/projects/mems2000-fall2026/robot-arm.jpg
+    video: /videos/projects/mems2000-fall2026/robot-arm.mp4
+    focus: center
+    summary: "A small robot arm with printed links on a wooden base. Servo motors move the joints, and an Arduino reads analog inputs and maps them to servo angles, so the arm follows the controls. The team designed each part of the arm in CAD."
+    parts: [Arduino, Servo motors, Analog inputs, CAD]
+
+  - title: Smart Wing with Automatic Aileron
+    theme: robots
+    platform: Arduino Uno
+    image: /images/projects/mems2000-fall2026/smart-wing.jpg
+    thumb: /images/thumbs/projects/mems2000-fall2026/smart-wing.jpg
+    video: /videos/projects/mems2000-fall2026/smart-wing.mp4
+    focus: center 40%
+    summary: "A model wing section whose aileron moves with the airspeed. A pressure sensor measures the dynamic pressure of the air, the Arduino converts it to airspeed, and a servo motor sets the aileron angle to match. The team designed the airfoil, aileron, and axle in CAD."
+    parts: [Arduino Uno, Pressure sensor, Servo motor, CAD]
+
+  - title: Motor and Wind Turbine
+    theme: robots
+    platform: Arduino
+    image: /images/projects/mems2000-fall2026/wind-turbine.jpg
+    thumb: /images/thumbs/projects/mems2000-fall2026/wind-turbine.jpg
+    video: /videos/projects/mems2000-fall2026/wind-turbine.mp4
+    focus: center 60%
+    summary: "A small propeller unit that works as a motor and as a generator. Commands typed on a laptop run the motor at three speeds forward or three in reverse, and generator mode turns it into a wind turbine, with a fan spinning the propeller. An Arduino and a motor driver chip run the system."
+    parts: [Arduino, DC motor, Motor driver, Generator mode]
