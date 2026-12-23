@@ -4,7 +4,7 @@ title: "Powering Motors Safely from an Arduino"
 permalink: /resources/motors/
 author_profile: true
 sitemap: false
-description: "Why an Arduino pin cannot drive a motor, how to switch a DC motor with a logic-level MOSFET, and where the flyback diode and common ground go. With a wiring diagram."
+description: "Why an Arduino pin cannot drive a motor, how to switch a DC motor with an NPN transistor such as the TIP120, and where the flyback diode and common ground go. With a wiring diagram."
 ---
 
 {% include base_path %}
@@ -33,27 +33,29 @@ So the Arduino pin can only send a **signal**. A transistor, controlled by that 
 
 Check the datasheet of your motor for its stall current. Choose the transistor and the battery for the stall current, not the running current.
 
-## The basic circuit: a logic-level MOSFET switch
+## The basic circuit: an NPN transistor switch
 
 <figure>
-<img src="{{ base_path }}/images/resources/motor.svg" alt="Wiring diagram: Arduino pin 9 through a 220 ohm resistor to the MOSFET gate, a 10 kilo-ohm pull-down from gate to ground, the motor between the battery positive and the MOSFET drain, a flyback diode across the motor with its stripe toward positive, and a common ground">
-<figcaption>A low-side MOSFET switch for one DC motor, with speed control from a PWM pin.</figcaption>
+<img src="{{ base_path }}/images/resources/motor.svg" alt="Wiring diagram: Arduino pin 9 through a 1 kilo-ohm resistor to the base of an NPN transistor, a 10 kilo-ohm pull-down from base to ground, the motor between the battery positive and the collector, a flyback diode across the motor with its stripe toward positive, and the emitter, Arduino ground and battery minus connected together">
+<figcaption>A low-side NPN transistor switch for one DC motor, with speed control from a PWM pin.</figcaption>
 </figure>
 
-1. **The motor** connects between the positive terminal of the motor battery and the **drain** of the MOSFET.
-2. **The source** of the MOSFET connects to ground.
-3. **The gate** connects to an Arduino PWM pin (marked ~) through a resistor of about 220 &Omega;, which limits the brief current that charges the gate.
-4. **A 10 k&Omega; pull-down resistor** from the gate to ground keeps the motor off while the Arduino is starting up or being programmed, when the pin is not yet driven.
+1. **The motor** connects between the positive terminal of the motor battery and the **collector** of the transistor.
+2. **The emitter** connects to ground.
+3. **The base** connects to an Arduino PWM pin (marked ~) through a resistor of about 1 k&Omega;. This resistor limits the base current, which protects both the Arduino pin and the transistor.
+4. **A 10 k&Omega; pull-down resistor** from the base to ground keeps the motor off while the Arduino is starting up or being programmed, when the pin is not yet driven.
 5. **The flyback diode** goes across the motor, with its stripe (cathode) toward the battery positive.
-6. **All grounds connect together:** Arduino GND, the MOSFET source and the battery minus.
+6. **All grounds connect together:** Arduino GND, the transistor emitter and the battery minus.
 
 With this circuit, `digitalWrite(9, HIGH)` turns the motor on, and `analogWrite(9, value)` with a value from 0 to 255 controls its speed.
 
 ### Choosing the transistor
 
-Use a **logic-level** N-channel MOSFET, one whose datasheet specifies its on-resistance at a gate voltage of 4.5 V or 5 V, such as the IRLZ44N. Many common MOSFETs, such as the IRF540N, are designed for a 10 V gate signal. With only 5 V from an Arduino they switch on partly, get hot, and give the motor less voltage.
+The **TIP120** is a good choice for most small DC motors and is easy to find in kits. It is a Darlington transistor, two NPN transistors in one package, so a very small base current switches a large motor current. With a 1 k&Omega; base resistor, the Arduino pin supplies only about 3 to 4 mA, and the TIP120 can switch up to a few amperes. It does lose roughly 1 to 2 V across itself at motor currents, so the motor gets slightly less than the battery voltage, and the transistor gets warm. Above about 1 A, add a small heat sink.
 
-A **TIP120** Darlington transistor also works, with a base resistor of about 1 k&Omega;. It is easy to find in kits, but it loses roughly 1 to 2 V across itself at motor currents, so it runs warmer and the motor gets less voltage than with a good MOSFET.
+For very small motors, up to about 300 mA, a **PN2222** or **2N2222** also works, with a base resistor of about 270 &Omega;. Check the pin order on the datasheet: it is different for the TIP120 and the PN2222.
+
+For larger motors, or when the voltage loss matters, a logic-level N-channel MOSFET such as the IRLZ44N is a more efficient switch, wired in the same low-side position.
 
 ## The flyback diode
 
@@ -64,7 +66,7 @@ The diode gives that current a safe path back through the motor until it dies aw
 ## Separate power, common ground
 
 - **Power the motor from its own battery**, for example a pack of 4 AA cells for a small 6 V motor. Do not power motors from the Arduino 5V pin or from the USB port. The sudden current draw makes the voltage dip and the Arduino resets.
-- **Connect the grounds together.** The gate signal is measured relative to ground. If the Arduino ground and the battery ground are not connected, the MOSFET never sees the signal and the motor never turns.
+- **Connect the grounds together.** The base current flows back to the Arduino through ground. If the Arduino ground and the battery ground are not connected, the transistor never switches on and the motor never turns.
 - **Avoid 9 V batteries for motors.** They cannot deliver much current and run down quickly.
 - **Add a 0.1 &micro;F ceramic capacitor** across the motor terminals if the motor makes your sensors or serial readings noisy. Brushed motors create electrical noise.
 
@@ -81,8 +83,8 @@ The diode gives that current a safe path back through the motor until it dies aw
 ## Checklist before you power up
 
 - Motor on its own battery, not the Arduino 5V pin or USB
-- Logic-level MOSFET, or a TIP120 with a base resistor
-- Gate resistor and pull-down resistor in place
+- NPN transistor (TIP120 or PN2222) with its pins checked on the datasheet
+- Base resistor and pull-down resistor in place
 - Flyback diode across the motor, stripe toward positive
 - All grounds connected together
 - Transistor, battery and wires sized for the stall current
