@@ -2,8 +2,6 @@
 layout: archive
 title: "Why Every Student Should Learn Some Circuits"
 permalink: /resources/notes/why-learn-circuits/
-redirect_from:
-  - /resources/notes/why-mechanical-engineers-learn-circuits/
 author_profile: true
 sitemap: false
 description: "Almost every product, experiment and machine today has sensors, motors and a small computer inside. Why a working knowledge of circuits and microcontrollers is useful in any field, with examples from student projects."
@@ -28,11 +26,11 @@ Look inside a car, a washing machine, a 3D printer, a drone, a fitness tracker, 
 
 Every measurement in a modern lab comes from a sensor and a circuit: temperature, force, pressure, motion, light, heart rate, sound. Understanding the circuit behind a sensor helps you trust its numbers, notice when they are wrong, and set up your own experiments instead of depending on someone else to do it.
 
-Some of my favorite student projects show this connection clearly:
+Student projects show how wide this reaches. A few recent examples:
 
-- A team built a **punch strength tester**: a padded target on linear rails pushes against a spring with a known spring constant. An accelerometer on the target sends data to an Arduino and a laptop, which integrate the acceleration to find velocity and displacement, and then the force. Physics, measured with electronics.
-- Another team built a **wing section with an automatic aileron**. A pressure sensor measures the dynamic pressure of the air, the code converts it to airspeed using v = &radic;(2&Delta;P/&rho;), and a servo moves the aileron to match.
-- A **motor and wind turbine** project used the same small motor both ways: as a motor driven at different speeds, and as a generator when a fan spun its propeller. Energy conversion, seen from both sides.
+- **Health:** a **wearable posture monitor** worn between the shoulder blades. A motion sensor checks the angle of the back ten times per second, and if the wearer slouches forward for more than a few seconds, a small motor vibrates as a reminder.
+- **Accessibility:** a **sign language glove** with a flex sensor on each finger. An Arduino reads the finger positions, recognizes the gesture, and shows its meaning on a small screen.
+- **Plants and pets:** an **automatic plant watering system** that reads soil moisture and runs a small pump when the soil is dry, and a **pet feeder** that weighs the food in the bowl so the pet is never overfed.
 
 None of these needed an electrical engineering degree. They needed a few sensors, a microcontroller, and the basic circuit knowledge to connect them.
 

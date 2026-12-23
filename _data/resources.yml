@@ -52,6 +52,13 @@
   url: /resources/notes/why-learn-circuits/
   type: note
   topic: Teaching Notes
-  icon: fas fa-cogs
+  icon: fas fa-microchip
   minutes: 6
   summary: "Almost every product, experiment and machine today has sensors, motors and a small computer inside. Here is why circuits are useful in any field."
+- title: Why Mechanical Engineering Students Should Learn Circuits
+  url: /resources/notes/why-mechanical-engineers-learn-circuits/
+  type: note
+  topic: Teaching Notes
+  icon: fas fa-cogs
+  minutes: 6
+  summary: "Machines today are full of sensors, motors and controllers. How circuits connect to mechanics, fluids and design, with examples from student projects."
