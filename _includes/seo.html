@@ -21,7 +21,7 @@
 <meta name="description" content="{{ seo_description }}">
 <meta name="author" content="Afaque Manzoor">
 <meta name="keywords" content="{% if page.keywords %}{{ page.keywords | join: ', ' }}, {% endif %}{{ site.keywords | join: ', ' }}">
-<meta name="robots" content="index, follow, max-image-preview:large">
+{% if page.noindex %}<meta name="robots" content="noindex, follow">{% else %}<meta name="robots" content="index, follow, max-image-preview:large">{% endif %}
 <link rel="canonical" href="{{ canonical_url }}">
 
 {% comment %} Preview image: news photo, paper figure, or the site card {% endcomment %}
