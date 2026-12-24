@@ -39,7 +39,7 @@ description: "Free guides on circuits, Arduino, lab tools and motors for student
     {% include video-style.html %}
     {% for g in site.data.videos %}{% if g.key == "electronics" %}
     <div class="vd-grid">
-    {% for v in g.videos limit: 4 %}{% include video-card.html %}{% endfor %}
+    {% for v in g.videos limit: 3 %}{% include video-card.html %}{% endfor %}
     </div>
     {% endif %}{% endfor %}
     <a class="vd-more" href="{{ base_path }}/videos/">See all videos &rarr;</a>
