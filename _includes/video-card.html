@@ -1,0 +1,14 @@
+<div class="vd-card">
+  <div class="vd-frame">
+    <a class="vd-play" href="https://www.youtube.com/watch?v={{ v.id }}" data-id="{{ v.id }}" aria-label="Play video: {{ v.title | escape }}">
+      <img src="https://i.ytimg.com/vi/{{ v.id }}/hqdefault.jpg" alt="" loading="lazy" width="480" height="360">
+      <span class="vd-btn" aria-hidden="true"></span>
+      <span class="vd-dur">{{ v.duration }}</span>
+    </a>
+  </div>
+  <div class="vd-body">
+    <h3>{{ v.title }}</h3>
+    <p class="vd-sum">{{ v.summary }}</p>
+    <p class="vd-meta">{{ v.date | date: "%Y" }} &middot; <a href="https://www.youtube.com/watch?v={{ v.id }}" target="_blank" rel="noopener">Watch on YouTube</a></p>
+  </div>
+</div>

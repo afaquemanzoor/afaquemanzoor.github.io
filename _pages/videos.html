@@ -1,0 +1,61 @@
+---
+layout: archive
+title: "Videos"
+permalink: /videos/
+author_profile: true
+description: "Video lessons and research videos by Dr. Afaque Manzoor: circuits, electronics and Arduino, soft robotics and flexible sensors, LabVIEW and myRIO tutorials, student projects, and research skills."
+---
+
+{% include base_path %}
+{% include cv-style.html %}
+{% include video-style.html %}
+{% assign total = 0 %}{% for g in site.data.videos %}{% assign total = total | plus: g.videos.size %}{% endfor %}
+
+<div class="cv">
+
+<div class="cv-intro">
+  <p>{{ total }} videos from my YouTube channel: short lessons on circuits and electronics, introductions to soft robotics and flexible sensors, research demonstrations, LabVIEW and myRIO tutorials, and advice on reading and writing research papers. Tap any video to play it here.</p>
+</div>
+
+<p><a class="vd-sub" href="https://www.youtube.com/@afaquemanzoor?sub_confirmation=1" target="_blank" rel="noopener"><i class="fab fa-youtube" aria-hidden="true"></i> Subscribe on YouTube</a></p>
+
+<ul class="vd-chips">
+{% for g in site.data.videos %}  <li><a href="#{{ g.key }}">{{ g.title }} ({{ g.videos.size }})</a></li>
+{% endfor %}</ul>
+
+{% for g in site.data.videos %}
+<section class="cv-section" id="{{ g.key }}">
+  <h2><i class="{{ g.icon }}" aria-hidden="true"></i> {{ g.title }}</h2>
+  <p class="vd-intro">{{ g.intro | replace: 'href="/', 'href="__BP__/' | replace: '__BP__', base_path }}</p>
+  <div class="vd-grid">
+  {% for v in g.videos %}{% include video-card.html %}{% endfor %}
+  </div>
+</section>
+{% endfor %}
+
+</div>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ItemList",
+  "name": "Videos by Afaque Manzoor",
+  "itemListElement": [{% assign pos = 0 %}{% for g in site.data.videos %}{% for v in g.videos %}{% assign pos = pos | plus: 1 %}{% if pos > 1 %},{% endif %}
+    {
+      "@type": "ListItem",
+      "position": {{ pos }},
+      "item": {
+        "@type": "VideoObject",
+        "name": {{ v.title | jsonify }},
+        "description": {{ v.summary | jsonify }},
+        "thumbnailUrl": "https://i.ytimg.com/vi/{{ v.id }}/hqdefault.jpg",
+        "uploadDate": "{{ v.date | date: '%Y-%m-%d' }}",
+        "duration": "{{ v.iso }}",
+        "embedUrl": "https://www.youtube.com/embed/{{ v.id }}",
+        "url": "https://www.youtube.com/watch?v={{ v.id }}",
+        "author": { "@type": "Person", "name": "Afaque Manzoor", "url": "https://afaquemanzoor.org/" }
+      }
+    }{% endfor %}{% endfor %}
+  ]
+}
+</script>

@@ -1,0 +1,217 @@
+# Videos from youtube.com/@afaquemanzoor, grouped by topic.
+# Each video: id (YouTube video ID), title, duration (m:ss), iso (ISO 8601 duration), date (upload date), summary.
+- key: electronics
+  title: Circuits, Electronics and Arduino
+  icon: fas fa-microchip
+  intro: Short lessons on op-amps, digital logic, transistors and getting started with Arduino.
+  videos:
+    - id: AKvtbV7ZeIE
+      title: "Getting Started with Arduino R4 WiFi: Install, Setup, and Blink an LED"
+      duration: "5:21"
+      iso: PT5M21S
+      date: 2024-10-09
+      summary: Installing the software, setting up the Arduino R4 WiFi board, and writing a first program that blinks the built-in LED.
+    - id: 5F3KxTgE4J0
+      title: "Op-Amp Inverting Amplifier: Design and Simulation in MultiSim"
+      duration: "7:11"
+      iso: PT7M11S
+      date: 2024-10-07
+      summary: Designing an inverting amplifier with an op-amp, choosing the components, and simulating it in MultiSim step by step.
+    - id: i6eEMObpTYA
+      title: "Op-Amp Subtractor: Design and Simulation in MultiSim"
+      duration: "5:53"
+      iso: PT5M53S
+      date: 2024-10-06
+      summary: The op-amp subtractor, or difference amplifier, whose output is the difference between its two input voltages, designed and simulated in MultiSim.
+    - id: vl4urdCabYU
+      title: "Solving Digital Electronics Questions: Logic Gates and Boolean Algebra"
+      duration: "7:03"
+      iso: PT7M3S
+      date: 2024-10-05
+      summary: Worked questions on logic gates and Boolean algebra, useful for exam preparation.
+    - id: vAMghxBdWHo
+      title: "Introduction to Junction Field Effect Transistors (JFETs)"
+      duration: "20:43"
+      iso: PT20M43S
+      date: 2022-02-08
+      summary: A lecture on the basics of field effect transistors, focusing on the junction FET.
+
+- key: soft-robotics
+  title: Soft Robotics and Flexible Sensors Explained
+  icon: fas fa-hand-paper
+  intro: Introductions to my earlier research areas, for students and researchers who are new to them.
+  videos:
+    - id: GHddoWW6oIU
+      title: "What is Soft Robotics? Understanding Soft Robotics Made Easy"
+      duration: "10:30"
+      iso: PT10M30S
+      date: 2022-07-05
+      summary: A short and simple introduction to the field of soft robotics for students and researchers.
+    - id: wZgHTD6WqEM
+      title: Flexible Sensors Explained
+      duration: "17:38"
+      iso: PT17M38S
+      date: 2025-04-29
+      summary: What flexible sensors are, the main types (strain, humidity and pressure), the materials used such as PDMS, Ecoflex, graphene and PEDOT:PSS, and how they are made.
+    - id: 5lKB1uG-6eo
+      title: How to Design Ultra-Flexible Biocompatible Strain Sensors
+      duration: "13:36"
+      iso: PT13M36S
+      date: 2022-04-18
+      summary: Fabricating a strain sensor by filling a channel in Ecoflex with a conductive liquid made of carbon nanotubes and PEDOT:PSS.
+    - id: CD_O8ReugrQ
+      title: How We Designed Our First Flexible Strain Sensor
+      duration: "18:45"
+      iso: PT18M45S
+      date: 2022-03-31
+      summary: The research and development story behind our first flexible, fluid-type, highly sensitive strain sensor for wearable applications.
+    - id: Zav9Tl6rOSU
+      title: "Understanding My First Impact Factor Publication: A Flexible and Biocompatible Humidity Sensor"
+      duration: "12:56"
+      iso: PT12M56S
+      date: 2022-03-21
+      summary: The journey behind my first impact factor paper, an all-range flexible and biocompatible humidity sensor based on PLGA.
+    - id: X0QpUDbq9H8
+      title: "Introductory Lecture on Human on a Chip"
+      duration: "53:45"
+      iso: PT53M45S
+      date: 2022-01-21
+      summary: An interactive lecture that builds the case for Human on a Chip platforms through the drug development process.
+
+- key: demos
+  title: Research Demonstrations
+  icon: fas fa-flask
+  intro: Short demonstrations of soft robots and flexible sensors from my PhD at Jeju National University and my lab at Sukkur IBA University.
+  videos:
+    - id: ONBsn6yWB8Y
+      title: Smart Shoe Sole with Flexible Pressure Sensors for Gait Monitoring
+      duration: "1:19"
+      iso: PT1M19S
+      date: 2023-08-28
+      summary: Flexible pressure sensor arrays made in the lab and built into a soft, comfortable shoe sole to monitor walking.
+    - id: m7bChemOzog
+      title: Soft Prosthetic Robotic Hand with Pneumatic Actuation
+      duration: "1:33"
+      iso: PT1M33S
+      date: 2023-03-30
+      summary: A soft prosthetic hand driven by air pressure, flexible and adaptable in how it grips.
+    - id: m8xZzSnNARI
+      title: "Leap into the Future: Our Soft Frog Robot, Part 1"
+      duration: "9:25"
+      iso: PT9M25S
+      date: 2023-03-25
+      summary: Our soft frog robot, designed to swim like a real frog.
+    - id: BQwTd3ISTW8
+      title: "Bio-Inspired Soft Frog Robot (EXPOG) for Synchronous Swimming"
+      duration: "3:06"
+      iso: PT3M6S
+      date: 2021-08-14
+      summary: A fully 3D printed, multi-material soft frog robot actuated by shape memory alloy, with a dual thrust approach for synchronous underwater swimming.
+    - id: 4wOrM0Popa8
+      title: Mechano-Optical Flexible Wearable Strain Sensor, First Prototype
+      duration: "0:42"
+      iso: PT42S
+      date: 2023-02-24
+      summary: The first prototype of a flexible wearable strain sensor based on mechano-optical sensing, built by my student team.
+    - id: MlF91bzi1uc
+      title: Optical Wearable Flex Sensor Applications
+      duration: "1:45"
+      iso: PT1M45S
+      date: 2021-11-19
+      summary: Applications of a highly sensitive mechano-optical strain sensor based on a 2D material, for gait monitoring and robotics.
+    - id: WSAXCKlsEcc
+      title: NAO Robot Control Using an Optical Flexible Strain Sensor
+      duration: "2:29"
+      iso: PT2M29S
+      date: 2021-11-19
+      summary: Controlling a NAO humanoid robot with feedback from the mechano-optical flexible strain sensor.
+
+- key: student-projects
+  title: Student Projects
+  icon: fas fa-users
+  intro: Earlier student projects with Arduino, myRIO and LabVIEW. Recent projects are on the <a href="/teaching/student-projects/fall-2026/">student project showcase</a>.
+  videos:
+    - id: 33g8OYQfQSY
+      title: Bi-Directional Counter Using Arduino
+      duration: "2:51"
+      iso: PT2M51S
+      date: 2022-03-21
+      summary: Counts objects or people moving in two directions, for example through the entrance and exit of a gate.
+    - id: Qh7KWWc8g14
+      title: Digital Stopwatch
+      duration: "5:03"
+      iso: PT5M3S
+      date: 2022-03-03
+      summary: A student-built digital stopwatch that measures the time interval of an event.
+    - id: ZYjynGZbdv0
+      title: Controlling a Servo Motor with myRIO and LabVIEW
+      duration: "1:10"
+      iso: PT1M10S
+      date: 2022-02-24
+      summary: A servo motor interfaced with a myRIO board and controlled from LabVIEW.
+
+- key: myrio
+  title: LabVIEW and myRIO Tutorials
+  icon: fas fa-laptop-code
+  intro: Step-by-step tutorials for working with the NI myRIO board in LabVIEW.
+  videos:
+    - id: jTdTPPyeyF0
+      title: How to Connect myRIO and Find Its IP Address
+      duration: "2:20"
+      iso: PT2M20S
+      date: 2021-08-17
+      summary: Connecting a myRIO over WiFi and finding its IP address.
+    - id: QqzyFwzuDFg
+      title: Program Your myRIO Wirelessly in LabVIEW
+      duration: "6:36"
+      iso: PT6M36S
+      date: 2021-08-18
+      summary: Using the myRIO WiFi feature to program the board from LabVIEW without a cable.
+    - id: ljUks_-FU_4
+      title: Create a Real-Time Application in LabVIEW and Run It at Startup on myRIO
+      duration: "4:35"
+      iso: PT4M35S
+      date: 2021-08-17
+      summary: Building a real-time application and deploying it so it starts on its own whenever the myRIO restarts.
+    - id: kbnQxkvrjmY
+      title: Create a LabVIEW Installer for myRIO Connected over WiFi
+      duration: "7:09"
+      iso: PT7M9S
+      date: 2021-08-22
+      summary: Building an installer that runs on any PC without LabVIEW and talks to the myRIO over WiFi.
+
+- key: research-skills
+  title: Research Skills
+  icon: fas fa-pen-nib
+  intro: Practical advice for students and early-career researchers on reading, writing and publishing papers.
+  videos:
+    - id: vmwhcgw20Fo
+      title: How to Read a Research Paper
+      duration: "13:13"
+      iso: PT13M13S
+      date: 2022-02-24
+      summary: A simple and effective method for reading and understanding scientific articles.
+    - id: e9obIHJ7rvg
+      title: How to Write a Review Paper from Scratch
+      duration: "28:06"
+      iso: PT28M6S
+      date: 2022-09-18
+      summary: Why review articles matter, and a detailed step-by-step guide to writing one, with examples.
+    - id: OKzJO_h6Uzs
+      title: Why a Table of Comparison Matters in Research Papers
+      duration: "8:11"
+      iso: PT8M11S
+      date: 2022-03-24
+      summary: How a comparison table improves clarity and readability and strengthens the case a paper makes.
+    - id: j6RjPOg76AA
+      title: 3 Simple Ways to Find the Right Journal for Your Paper
+      duration: "8:47"
+      iso: PT8M47S
+      date: 2022-03-20
+      summary: Three methods that help young researchers find the most relevant journal for their work.
+    - id: Yl0AZ4aheMg
+      title: How to Use Journal Finder Tools by Springer, Elsevier, Wiley and Others
+      duration: "4:29"
+      iso: PT4M29S
+      date: 2022-03-20
+      summary: A walkthrough of the Springer Journal Finder, the same tool I used for my first impact factor paper.

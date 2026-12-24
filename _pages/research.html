@@ -241,6 +241,17 @@ description: "Research of Dr. Afaque Manzoor: bio-inspired soft robots, flexible
     </div>
   </section>
 
+  <section class="cv-section" id="videos">
+    <h2><i class="fab fa-youtube" aria-hidden="true"></i> Research on Video</h2>
+    <p class="vd-intro">Short demonstrations of the robots and sensors described above. Tap a video to play it here.</p>
+    {% include video-style.html %}
+    {% assign pick = "BQwTd3ISTW8,m8xZzSnNARI,m7bChemOzog,ONBsn6yWB8Y,WSAXCKlsEcc,wZgHTD6WqEM" | split: "," %}
+    <div class="vd-grid">
+    {% for pid in pick %}{% for g in site.data.videos %}{% for v in g.videos %}{% if v.id == pid %}{% include video-card.html %}{% endif %}{% endfor %}{% endfor %}{% endfor %}
+    </div>
+    <a class="rs-more" href="{{ base_path }}/videos/">See all videos, including lessons and tutorials &rarr;</a>
+  </section>
+
   <section class="cv-section" id="chips">
     <h2><i class="fas fa-vial" aria-hidden="true"></i> Organ-on-a-Chip and Biosensing</h2>
     <div class="rs-theme">
