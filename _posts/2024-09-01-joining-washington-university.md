@@ -11,3 +11,5 @@ I am pleased to share that I joined the McKelvey School of Engineering at Washin
 This role provides an exciting opportunity to contribute to teaching, research, and mentorship in areas including soft robotics, flexible electronics, and intelligent systems.
 
 I look forward to collaborating with colleagues and engaging with students to advance innovation and engineering education.
+
+McKelvey Engineering also announced my appointment in its July 2024 story on new faculty: [Nine new faculty to join McKelvey Engineering for 2024-25](https://engineering.washu.edu/news/2024/Ten-new-faculty-to-join-McKelvey-Engineering-for-2024-25.html).
