@@ -1,0 +1,37 @@
+{% comment %} Cards for Dr. Manzoor's own LinkedIn posts. Set li_limit before including (0 = all). {% endcomment %}
+{% unless li_style_done %}
+<style>
+  .li-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 16px; margin: 12px 0 14px; }
+  .li-card { border: 1px solid var(--cv-line); border-radius: 12px; overflow: hidden; display: flex; flex-direction: column;
+             text-decoration: none !important; color: inherit !important; transition: transform 0.2s, box-shadow 0.2s; background: var(--cv-card, transparent); }
+  .li-card:hover, .li-card:focus-visible { transform: translateY(-3px); box-shadow: 0 8px 20px rgba(0,0,0,0.08); }
+  .li-top { position: relative; height: 92px; display: flex; align-items: center; justify-content: center;
+            background: linear-gradient(135deg, #0a66c2, #0b3f73); color: #fff; }
+  .li-top > i { font-size: 2rem; opacity: 0.95; }
+  .li-badge { position: absolute; top: 10px; right: 10px; width: 26px; height: 26px; border-radius: 6px; background: #fff; color: #0a66c2;
+              display: flex; align-items: center; justify-content: center; font-size: 0.95rem; }
+  .li-body { padding: 14px; display: flex; flex-direction: column; flex: 1; }
+  .li-date { font-size: 0.75rem; font-weight: 700; color: var(--cv-accent); text-transform: uppercase; letter-spacing: 0.05em; }
+  .li-title { font-size: 1rem; font-weight: 700; line-height: 1.35; margin: 6px 0; }
+  .li-ex { font-size: 0.85rem; color: var(--cv-muted); line-height: 1.5; margin: 0 0 10px; flex: 1;
+           display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+  .li-more { font-size: 0.82rem; color: #0a66c2; font-weight: 600; }
+  .li-follow { display: inline-flex; align-items: center; gap: 8px; background: #0a66c2; color: #fff !important; padding: 8px 16px;
+               border-radius: 20px; font-weight: 600; font-size: 0.9rem; text-decoration: none !important; }
+  .li-follow:hover { background: #084e96; }
+</style>
+{% assign li_style_done = true %}
+{% endunless %}
+<div class="li-grid">
+  {% for p in site.data.linkedin_posts %}{% if li_limit > 0 and forloop.index > li_limit %}{% break %}{% endif %}
+  <a class="li-card" href="{{ p.url }}" target="_blank" rel="noopener" aria-label="{{ p.title | escape }}, read the post on LinkedIn (opens in a new tab)">
+    <div class="li-top"><i class="{{ p.icon }}" aria-hidden="true"></i><span class="li-badge"><i class="fab fa-linkedin-in" aria-hidden="true"></i></span></div>
+    <div class="li-body">
+      <span class="li-date">{{ p.date | date: "%B %-d, %Y" }}</span>
+      <span class="li-title">{{ p.title }}</span>
+      <p class="li-ex">{{ p.excerpt }}</p>
+      <span class="li-more">Read on LinkedIn <i class="fas fa-external-link-alt" aria-hidden="true"></i></span>
+    </div>
+  </a>
+  {% endfor %}
+</div>

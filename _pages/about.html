@@ -256,6 +256,13 @@ redirect_from:
     <p class="hm-more"><a href="{{ base_path }}/talks/">All news &rarr;</a></p>
   </section>
 
+  <!-- LinkedIn -->
+  <section class="cv-section" id="linkedin">
+    <h2><i class="fab fa-linkedin" aria-hidden="true"></i> Latest on LinkedIn</h2>
+    {% assign li_limit = 3 %}{% include linkedin-cards.html %}
+    <p class="hm-more"><a class="li-follow" href="https://www.linkedin.com/in/{{ site.author.linkedin }}/" target="_blank" rel="noopener"><i class="fab fa-linkedin-in" aria-hidden="true"></i> Follow me on LinkedIn</a> &nbsp; <a href="{{ base_path }}/talks/#linkedin">More posts &rarr;</a></p>
+  </section>
+
   <!-- Teaching -->
   <section class="cv-section" id="teaching">
     <h2><i class="fas fa-chalkboard-teacher" aria-hidden="true"></i> Teaching at WashU</h2>

@@ -70,6 +70,13 @@ author_profile: true
       </a>
     {% endfor %}
   </div>
+
+  <section class="cv-section" id="linkedin" style="margin-top:2.2em">
+    <h2><i class="fab fa-linkedin" aria-hidden="true"></i> On LinkedIn</h2>
+    <p style="margin-top:0; color: var(--cv-muted); font-size: 0.92rem;">Selected posts from my LinkedIn. Each card opens the full post on LinkedIn.</p>
+    {% assign li_limit = 0 %}{% include linkedin-cards.html %}
+    <p><a class="li-follow" href="https://www.linkedin.com/in/{{ site.author.linkedin }}/" target="_blank" rel="noopener"><i class="fab fa-linkedin-in" aria-hidden="true"></i> Follow me on LinkedIn</a></p>
+  </section>
 </div>
 
 <script>

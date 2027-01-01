@@ -1,0 +1,32 @@
+# Dr. Manzoor's own LinkedIn posts shown on the website (newest first).
+# Add a new post at the top: url, date, title, icon, excerpt (his own words, lightly trimmed).
+- url: https://www.linkedin.com/feed/update/urn:li:activity:7486633406529814528/
+  date: 2026-07-25
+  title: Robotics sessions for kids at McKelvey
+  icon: fas fa-robot
+  excerpt: "I conducted two fun robotics sessions for kids aged 7 to 17 at the McKelvey School of Engineering, WashU. Each kid got a STEM kit to build and control their own robot."
+- url: https://www.linkedin.com/feed/update/urn:li:activity:7443467311052746752/
+  date: 2026-03-28
+  title: IEEE Region 5 Congress 2026 in Boulder
+  icon: fas fa-users
+  excerpt: "Arrived in Boulder for the IEEE Region 5 Congress and Student Competitions 2026, representing the St. Louis Section as a Primary Section Delegate."
+- url: https://www.linkedin.com/feed/update/urn:li:activity:7367210875474071553/
+  date: 2025-08-29
+  title: Rising Star 2025 Ambassador in Robotics
+  icon: fas fa-star
+  excerpt: "Glad to be named a Rising Star 2025 Ambassador in Robotics. To young researchers: opportunities like this are a chance to share your ideas and connect with others."
+- url: https://www.linkedin.com/feed/update/urn:li:activity:7360911016139890689/
+  date: 2025-08-12
+  title: IEEE Senior Member plaque
+  icon: fas fa-award
+  excerpt: "Pleased to finally receive my IEEE Senior Member plaque this week, a year after being elevated to this grade."
+- url: https://www.linkedin.com/feed/update/urn:li:activity:7353120758971215873/
+  date: 2025-07-21
+  title: Robotics sessions for kids, summer 2025
+  icon: fas fa-puzzle-piece
+  excerpt: "Two robotics sessions for kids aged 7 to 17 at McKelvey: a short talk on robotics and its uses, then each kid built and controlled their own robot. The winners in each session got prizes."
+- url: https://www.linkedin.com/feed/update/urn:li:activity:7238388205186670592/
+  date: 2024-09-08
+  title: Starting at Washington University in St. Louis
+  icon: fas fa-university
+  excerpt: "I am happy to share that I am starting a new position as Senior Lecturer at the McKelvey School of Engineering, Washington University in St. Louis."
